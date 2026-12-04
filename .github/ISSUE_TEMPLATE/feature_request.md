@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a new component, page, or improvement for Astro Flightdeck
+about: Suggest a new component, page, or improvement for Astro Lumetric
 title: "[Feature] "
 labels: enhancement
 assignees: ''

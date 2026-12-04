@@ -93,7 +93,7 @@ const ways = [
                 data-spot
               >
                 <span class="flex items-center gap-4">
-                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--lime) text-(--on-lime)" aria-hidden="true">
                     <Icon name={w.icon} size="md" />
                   </span>
                   <span>
@@ -108,7 +108,7 @@ const ways = [
         <li>
           <Card variant="elevated" padding="sm" class="rk-glass" data-spot>
             <span class="flex items-center gap-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--lime) text-(--on-lime)" aria-hidden="true">
                 <Icon name="clock" size="md" />
               </span>
               <span class="font-semibold text-foreground">{t('contact.other.hours')}</span>
@@ -120,14 +120,3 @@ const ways = [
   </Section>
 </LandingLayout>
 
-<style>
-  /* In light mode the form's send button is the brand's colour instead of
-     black; in dark mode it stays the white primary button. */
-  :global(html:not(.dark) .ct__form #submit-button) {
-    background-color: var(--brand-600);
-    color: #fff;
-  }
-  :global(html:not(.dark) .ct__form #submit-button:hover) {
-    background-color: var(--brand-700);
-  }
-</style>

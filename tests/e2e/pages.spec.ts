@@ -366,17 +366,19 @@ test('speculation rules ship only when site.config opts in', async ({ page }) =>
   await expect(page.locator('script[type="speculationrules"]')).toHaveCount(optedIn ? 1 : 0);
 });
 
-test('the colour switch in the footer recolours the page and keeps the choice', async ({ page }) => {
-  await page.goto('/');
-  const html = page.locator('html');
-  test.skip((await html.getAttribute('data-color-switch')) === null, 'this site has no colour switch');
-  const group = page.getByRole('group', { name: 'Colour' });
-  const start = await html.getAttribute('data-color');
-  const other = start === 'violet' ? 'Blue' : 'Violet';
-  await group.getByRole('button', { name: other }).click();
-  await expect(html).toHaveAttribute('data-color', other.toLowerCase());
-  await expect(group.getByRole('button', { name: other })).toHaveAttribute('aria-pressed', 'true');
-  await page.goto('/about/');
-  await expect(html).toHaveAttribute('data-color', other.toLowerCase());
-  await expect(page.getByRole('group', { name: 'Colour' }).getByRole('button', { name: other })).toHaveAttribute('aria-pressed', 'true');
+test('the sign-in form sends nothing until signIn.action is set', async ({ page }) => {
+  const config = readFileSync(nodePath.join(process.cwd(), 'src/config/theme.config.mjs'), 'utf8');
+  test.skip(!/signIn:\s*\{\s*show:\s*true/.test(config), 'sign in is off');
+  const action = config.match(/signIn:\s*\{[^}]*action:\s*'([^']*)'/)?.[1] ?? '';
+  await page.goto('/login/');
+  const form = page.locator('main form');
+  if (action) {
+    await expect(form).toHaveAttribute('action', action);
+    await expect(form.locator('input[name="email"]')).toBeEnabled();
+  } else {
+    await expect(form).not.toHaveAttribute('action', /.+/);
+    await expect(form.locator('input[name="email"]')).toBeDisabled();
+    await expect(form.getByRole('button')).toBeDisabled();
+    await expect(form.getByRole('note')).toBeVisible();
+  }
 });

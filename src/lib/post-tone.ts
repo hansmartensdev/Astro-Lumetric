@@ -1,7 +1,7 @@
 /**
- * A post's colour by category, for the cover the theme draws: product is in
- * the site's colour (the `violet` tone is the brand's 500 shade), engineering
- * emerald, writing magenta.
+ * Where the lime glow sits on a post's drawn cover, by category (the tone
+ * names are Astro Rocket's): product at the foot, engineering at the bottom
+ * left, writing at the top right. See fx/ProjectCover.astro.
  */
 export type PostCategory = 'product' | 'engineering' | 'writing';
 

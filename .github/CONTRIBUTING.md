@@ -1,6 +1,6 @@
-# Contributing to Astro Flightdeck
+# Contributing to Astro Lumetric
 
-Thank you for your interest in contributing. Astro Flightdeck is a free, open-source Astro 7 starter theme — every improvement, however small, makes it better for everyone who builds with it.
+Thank you for your interest in contributing. Astro Lumetric is a free, open-source Astro 7 starter theme — every improvement, however small, makes it better for everyone who builds with it.
 
 ## Ways to contribute
 
@@ -12,7 +12,7 @@ Thank you for your interest in contributing. Astro Flightdeck is a free, open-so
 
 ## Before you start
 
-- Check the [open issues](https://github.com/hansmartensdev/Astro-Flightdeck/issues) to avoid duplicating work
+- Check the [open issues](https://github.com/hansmartensdev/Astro-Lumetric/issues) to avoid duplicating work
 - For significant changes, open an issue first to discuss the approach before writing code
 - All contributions are released under the [MIT License](../LICENSE)
 
@@ -22,8 +22,8 @@ Thank you for your interest in contributing. Astro Flightdeck is a free, open-so
 
 ```bash
 # Fork and clone the repo
-git clone https://github.com/YOUR_USERNAME/Astro-Flightdeck.git
-cd Astro-Flightdeck
+git clone https://github.com/YOUR_USERNAME/Astro-Lumetric.git
+cd Astro-Lumetric
 
 # Copy the environment file
 cp .env.example .env
@@ -90,4 +90,4 @@ changes
 
 ## Questions
 
-Open a [GitHub Discussion](https://github.com/hansmartensdev/Astro-Flightdeck/discussions) or reach out on X at [@hansmartens_dev](https://x.com/hansmartens_dev).
+Open a [GitHub Discussion](https://github.com/hansmartensdev/Astro-Lumetric/discussions) or reach out on X at [@hansmartens_dev](https://x.com/hansmartens_dev).

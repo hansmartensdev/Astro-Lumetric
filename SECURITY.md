@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are released for the latest published version of Astro Flightdeck.
+Security fixes are released for the latest published version of Astro Lumetric.
 The theme is distributed by cloning the repository, so the way to receive a fix
 is to update from upstream.
 

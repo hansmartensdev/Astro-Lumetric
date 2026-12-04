@@ -19,7 +19,7 @@ const projects = defineCollection({
       title: z.string().max(100),
       /** One sentence for the card, the page and the meta description. */
       description: z.string().max(200),
-      /** The filter it falls under on the overview. */
+      /** The kind of customer, shown on the story's card and page. */
       category: z.enum(['agency', 'shop', 'software']),
       year: z.number().int(),
       /** The colour of the cover the theme draws when there's no `cover`. */
@@ -92,10 +92,10 @@ const docs = defineCollection({
 export const siteCollections = { projects, docs };
 
 /**
- * Extra blog fields. `category` sets the filter a post falls under on the
- * blog and the colour of the cover the theme draws for it: product is in
- * the site's colour, engineering emerald, writing magenta. `cover` is the word on that
- * drawn cover; without it the category's name is used.
+ * Extra blog fields. `category` is shown on a post's card and page, and
+ * sets the default icon of the cover the theme draws for it and where its
+ * lime glow sits (src/lib/post-tone.ts). `cover` is the word on that drawn
+ * cover; without it the category's name is used.
  */
 export const blogFields = () => ({
   category: z.enum(['product', 'engineering', 'writing']).default('product'),

@@ -24,7 +24,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const plans = en.plans.items.map((_, i) => t(`plans.items.${i}.name` as never));
-const cols = ['starter', 'team', 'agency'] as const;
+const cols = ['free', 'growth', 'scale'] as const;
 const rows = en.pricingPage.compare.rows.map((_, i) => ({
   label: t(`pricingPage.compare.rows.${i}.label` as never),
   cells: cols.map((c) => t(`pricingPage.compare.rows.${i}.${c}` as never)),
@@ -56,7 +56,7 @@ const top = 1;
               {r.cells.map((c, i) => (
                 <td class:list={[i === top && 'is-top']}>
                   {c === '+' ? (
-                    <><Icon name="check" size="sm" class="mx-auto text-brand-500" /><span class="sr-only">{t('pricingPage.compare.included')}</span></>
+                    <><Icon name="check" size="sm" class="mx-auto text-lime" /><span class="sr-only">{t('pricingPage.compare.included')}</span></>
                   ) : c === '-' ? (
                     <><span class="fd-none" aria-hidden="true">—</span><span class="sr-only">{t('pricingPage.compare.notIncluded')}</span></>
                   ) : (
@@ -91,7 +91,7 @@ const top = 1;
     overflow-x: auto;
   }
   .fd-table:focus-visible {
-    outline: 2px solid var(--brand-500);
+    outline: 2px solid var(--color-ring);
     outline-offset: 3px;
   }
   .fd-table table {
@@ -122,13 +122,10 @@ const top = 1;
     color: var(--color-foreground);
   }
   .fd-table .is-top {
-    background: color-mix(in oklch, var(--brand-500) 8%, transparent);
+    background: color-mix(in oklch, var(--lime) 9%, transparent);
   }
   .fd-table thead .is-top {
-    color: var(--brand-700);
-  }
-  :global(.dark) .fd-table thead .is-top {
-    color: var(--brand-300);
+    color: var(--lime-ink);
   }
   .fd-none {
     color: var(--color-foreground-subtle);

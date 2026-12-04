@@ -2,12 +2,11 @@
  * Astro Lumetric: the favicon, written after every build.
  *
  * The first letter of the site's name (or, while the name is still the
- * theme's own, Lucide's gauge: src/config/brand-mark.mjs), white on a
- * rounded square in the site's colour: the same badge as the logo in the header
- * (site/Monogram.astro). The name and the colour come from the built
- * homepage (its og:site_name and the data-color on <html>), so they are the
- * ones in site.config.ts and theme.config.mjs, and the favicon follows them
- * without a setting of its own. With your own logo (site.config.ts →
+ * theme's own, Lucide's chart-no-axes-column: src/config/brand-mark.mjs), in
+ * the dark text colour on a lime square: the same badge as the logo in the
+ * header (site/Monogram.astro). The name comes from the built homepage (its
+ * og:site_name) and the lime from src/config/colors.mjs, so the favicon
+ * follows them without a setting of its own. With your own logo (site.config.ts →
  * branding.logo.letter: false) the page has no letter badge, and this leaves
  * your public/favicon.svg as it is.
  *

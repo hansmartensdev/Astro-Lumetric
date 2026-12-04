@@ -10,7 +10,7 @@
  */
 const en = {
   site: {
-    tagline: 'Uptime, speed and visitors for your sites',
+    tagline: 'Product analytics without cookies',
   },
 
   meta: {
@@ -24,15 +24,15 @@ const en = {
     },
     contact: {
       title: 'Contact',
-      description: 'Questions about Flightdeck, its plans or a trial for your agency? Send a message and get an answer within one working day.',
+      description: 'Questions about Lumetric, its plans or a trial of Growth? Send a message and get an answer within one working day.',
     },
     home: {
-      title: 'Uptime, speed and visitors for your sites',
-      description: 'Flightdeck checks your sites every 30 seconds, measures how fast they feel to real visitors, and tells you the moment something breaks.',
+      title: 'Product analytics without cookies',
+      description: 'Lumetric shows where people leave your site and app as funnels, cohorts and paths, without cookies or a consent banner.',
     },
     pricing: {
       title: 'Pricing',
-      description: 'Start free with one site. Every plan has uptime checks and alerts; pay per month or per year.',
+      description: 'Start free with one site and 10,000 events a month. Every plan has funnels and live visitors; pay per month or per year.',
     },
   },
 
@@ -57,7 +57,7 @@ const en = {
     getInTouch: 'Get in touch',
     projects: 'Customers',
     services: 'Services',
-    github: 'Astro Flightdeck on GitHub',
+    github: 'Astro Lumetric on GitHub',
     features: 'Features',
     pricing: 'Pricing',
     startFree: 'Start free',
@@ -65,11 +65,8 @@ const en = {
   },
 
   footer: {
-    /** The colour switch (site/ColorSwitch.astro). */
-    colour: 'Colour',
-    colours: { blue: 'Blue', violet: 'Violet' },
     backToTop: 'Back to top',
-    /** The credit beside the copyright: "Built with Astro Flightdeck by Hans Martens".
+    /** The credit beside the copyright: "Built with Astro Lumetric by Hans Martens".
      *  It links to the theme and to its maker; MIT lets you remove it. */
     creditWith: 'Built with',
     creditBy: 'by',
@@ -113,7 +110,7 @@ const en = {
     button: 'Confirm',
     done: 'Subscription confirmed',
     doneText: "Thanks. You'll get an email when a new post is published.",
-    expired: "This link has expired or isn't valid. Subscribe again in the footer of any page to get a new link.",
+    expired: "This link has expired or isn't valid. Subscribe again under any blog post to get a new link.",
     failed: 'Something went wrong. Please try again later.',
     busy: 'Too many attempts from your connection. Please try again in a minute.',
     back: 'To the blog',
@@ -136,7 +133,6 @@ const en = {
     loadError: "The comments couldn't be loaded. Please try again later.",
   },
 
-  // With theme.config.mjs → pricing off, the closing band uses these.
   home: {
     footerTagline: 'Product analytics without cookies: funnels, cohorts and paths anyone on the team can read.',
     hero: {
@@ -408,20 +404,22 @@ const en = {
 
   pricingPage: {
     badge: 'Pricing',
-    line1: 'Simple plans,',
-    line2: 'no surprises',
-    lead: 'Start free with one site. Every plan has uptime checks and alerts; pay per month or per year and cancel at any time.',
+    line1: 'Plans that grow',
+    line2: 'with your product',
+    lead: 'Start free with one site and 10,000 events a month. Every plan has funnels and live visitors; pay per month or per year and cancel at any time.',
     billing: 'Billing',
     monthly: 'Monthly',
     yearly: 'Yearly',
     yearlyNote: '2 months free',
     closing: {
       eyebrow: 'Not sure yet?',
-      title: 'Try Team free for 14 days',
-      lead: 'Every feature of Team for 14 days. At the end, choose a plan or stay on Starter.',
+      title: 'Try Growth free for 14 days',
+      lead: 'Every feature of Growth for 14 days. At the end, choose a plan or stay on Free.',
       primary: 'Start the trial',
       secondary: 'Ask a question',
     },
+    /** The table under the plans: one row per feature, one column per plan
+     *  (free, growth, scale). '+' shows a check, '-' a dash. */
     compare: {
       eyebrow: 'Compare',
       title: 'What each plan includes',
@@ -429,78 +427,17 @@ const en = {
       included: 'Included',
       notIncluded: 'Not included',
       rows: [
-        {
-          label: 'Sites',
-          starter: '1',
-          team: '10',
-          agency: '50',
-        },
-        {
-          label: 'Time between checks',
-          starter: '5 minutes',
-          team: '30 seconds',
-          agency: '30 seconds',
-        },
-        {
-          label: 'Regions',
-          starter: '3',
-          team: '12',
-          agency: '12',
-        },
-        {
-          label: 'Email alerts',
-          starter: '+',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Slack and webhooks',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Core Web Vitals',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Visitors without cookies',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Status pages',
-          starter: '-',
-          team: '1 per site',
-          agency: '1 per site',
-        },
-        {
-          label: 'Status pages on your own domain',
-          starter: '-',
-          team: '-',
-          agency: '+',
-        },
-        {
-          label: 'Monthly client reports',
-          starter: '-',
-          team: '-',
-          agency: '+',
-        },
-        {
-          label: 'History',
-          starter: '7 days',
-          team: '1 year',
-          agency: '2 years',
-        },
-        {
-          label: 'Team members',
-          starter: '1',
-          team: '5',
-          agency: 'Unlimited',
-        },
+        { label: 'Sites and apps', free: '1', growth: '10', scale: 'Unlimited' },
+        { label: 'Events a month', free: '10,000', growth: '500,000', scale: '5 million' },
+        { label: 'History', free: '30 days', growth: '2 years', scale: '2 years' },
+        { label: 'Funnels and live visitors', free: '+', growth: '+', scale: '+' },
+        { label: 'No cookies, data kept in the EU', free: '+', growth: '+', scale: '+' },
+        { label: 'Cohorts and paths', free: '-', growth: '+', scale: '+' },
+        { label: 'Custom events and goals', free: '-', growth: '+', scale: '+' },
+        { label: 'A weekly email for the team', free: '-', growth: '+', scale: '+' },
+        { label: 'Team members', free: '1', growth: '10', scale: 'Unlimited' },
+        { label: 'Single sign-on', free: '-', growth: '-', scale: '+' },
+        { label: 'Export to your warehouse', free: '-', growth: '-', scale: '+' },
       ],
     },
   },
@@ -510,22 +447,11 @@ const en = {
   closingContact: {
     eyebrow: 'Start today',
     title: 'Your first site is free',
-    lead: 'Add a site in a minute and see its uptime, speed and visitors.',
+    lead: 'Add one line to your site and see your first funnel this afternoon.',
     primary: 'Start free',
     secondary: 'Ask a question',
     /** Three short points under the buttons. */
-    points: ['Free for one site', 'No card needed', 'Set up in five minutes'],
-    /** The status panel beside the text (decorative): the demo's sites and
-     *  their uptime, as on the homepage's dashboard. */
-    panel: {
-      status: 'All checks passing',
-      period: 'Last 30 days',
-      sites: [
-        { name: 'northwind.io', uptime: '100%' },
-        { name: 'api.northwind.io', uptime: '99.98%' },
-        { name: 'shop.northwind.io', uptime: '99.99%' },
-      ],
-    },
+    points: ['Free up to 10,000 events', 'No card needed', 'No cookie banner'],
   },
 
   /** The projects overview and a project's page (views/ProjectsIndexView.astro,
@@ -544,12 +470,12 @@ const en = {
       label: '{title}: pictures',
     },
     title: 'Customers',
-    description: 'How studios, shops and software teams use Flightdeck: customer stories.',
+    description: 'How product teams, shops and studios use Lumetric: customer stories.',
     heroBadge: 'Customer stories',
-    heroDescription: 'How studios, shops and software teams keep their sites up and fast.',
+    heroDescription: 'How product teams, shops and studios find out where people leave, and what they changed.',
     tags: 'Stories by topic',
     pageTitle: 'Customers — Page {page}',
-    pageDescription: 'Page {page} of {total} — how studios, shops and software teams use Flightdeck.',
+    pageDescription: 'Page {page} of {total} — how product teams, shops and studios use Lumetric.',
     pageBadge: 'Page {page} of {total}',
     pagination: 'More pages of stories',
     tagTitle: '#{tag} — Customers',
@@ -572,13 +498,13 @@ const en = {
     cta: {
       badge: 'Start today',
       heading: 'Your first site is free',
-      lead: 'Add a site in a minute and see its uptime, speed and visitors.',
+      lead: 'Add one line to your site and see your first funnel this afternoon.',
       primary: 'Start free',
       secondary: 'Ask a question',
     },
     closing: {
       heading: 'Your first site is free',
-      lead: 'Add a site in a minute and see its uptime, speed and visitors.',
+      lead: 'Add one line to your site and see your first funnel this afternoon.',
     },
     categories: {
       all: 'All',
@@ -610,14 +536,14 @@ const en = {
   },
   blogPage: {
     readMore: 'Read the post',
-    description: 'The Astro Flightdeck blog: practical guides to setting up, configuring, and building with the theme.',
+    description: 'The Astro Lumetric blog: practical guides to setting up, configuring and building with the theme.',
     heroBadge: 'All posts',
-    heroDescription: 'Everything you need to know about Astro Flightdeck, explained in practical guides.',
+    heroDescription: 'Everything you need to know about Astro Lumetric, explained in practical guides.',
     featured: 'Featured',
     allPosts: 'All posts',
     newestPosts: 'Newest posts',
     pageTitle: 'Blog — Page {page}',
-    pageDescription: 'Page {page} of {total} — practical guides to setting up, configuring, and building with Astro Flightdeck.',
+    pageDescription: 'Page {page} of {total} — practical guides to setting up, configuring and building with Astro Lumetric.',
     pageBadge: 'Page {page} of {total}',
     pagination: 'More pages of posts',
     tags: 'Posts by topic',
@@ -631,7 +557,7 @@ const en = {
     toc: 'On this page',
     cta: {
       badge: 'Get started',
-      heading: 'New to Astro Flightdeck?',
+      heading: 'New to Astro Lumetric?',
       lead: 'The first guide installs the theme, runs it on your computer and puts it online.',
       button: 'Read the guide',
     },
@@ -647,28 +573,28 @@ const en = {
    *  figures, what it holds to and its timeline. The demo's are examples. */
   about: {
     title: 'About',
-    description: 'Why Flightdeck exists, what it holds to, and how it grew.',
+    description: 'Why Lumetric exists, what it holds to, and how it grew.',
     hero: {
-      badge: 'About Flightdeck',
-      line1: 'Made by people who',
-      line2: 'look after websites',
-      lead: 'Flightdeck started as the tool a small web agency needed for its own client sites. Now it watches sites for teams of every size.',
+      badge: 'About Lumetric',
+      line1: 'Analytics that',
+      line2: 'anyone can read',
+      lead: 'Lumetric started as the page a small product team built for itself. Now product teams of every size use it to see where people leave.',
     },
     story: {
       eyebrow: 'The story',
-      title: 'Three tools became one page',
+      title: 'One question, every Monday',
       /** One paragraph each; add or remove lines as you like. */
       body: [
-        'In 2023 a small agency looked after forty client sites with three tools: one for uptime, one for speed and one for visitors. A broken site meant checking all three.',
-        'Flightdeck put the three side by side, per site and per client, and sent one alert with everything in it. The agency\'s clients asked for it next.',
-        'Today Flightdeck checks sites from twelve regions, hosts its data in the EU, and counts visitors without cookies.',
+        'In 2022 a team of four built an app for booking rehearsal rooms. Every Monday someone asked where people left the sign-up, and every Monday the answer took a morning in a spreadsheet.',
+        "So they built a page that showed the sign-up as a funnel, counted without cookies so the app needed no banner. Their friends at other start-ups asked for it next.",
+        'Today Lumetric counts visits for sites and apps of every size, keeps its data in Frankfurt, and still sets no cookies.',
       ],
-      factsIntro: 'Flightdeck in numbers',
+      factsIntro: 'Lumetric in numbers',
       /** `value` counts up; `icon` (a Lucide name) shows an icon instead. */
       facts: [
-        { value: '12', label: 'Regions checking your sites' },
-        { value: '30', label: 'Seconds between checks' },
-        { icon: 'server', label: 'Data hosted in the EU' },
+        { value: '5', label: 'Minutes from sign-up to the first visit' },
+        { value: '30', label: 'Days of history on the free plan' },
+        { icon: 'server', label: 'Data kept in Frankfurt' },
         { icon: 'cookie', label: 'No cookies, no banner' },
       ],
     },
@@ -676,19 +602,19 @@ const en = {
       eyebrow: 'What it holds to',
       title: 'Three rules for every feature',
       items: [
-        { icon: 'bell-off', title: 'Calm alerts', body: 'An alert goes out only when two regions agree a site is down, so a slow network never wakes anyone at night.' },
-        { icon: 'shield-check', title: 'Visitors\' privacy', body: 'Visitors are counted without cookies and without storing their addresses, so a site needs no cookie banner for it.' },
-        { icon: 'download', title: 'Your data stays yours', body: 'Every check and every visit can be downloaded as CSV, and deleting an account deletes its data.' },
+        { icon: 'eye-off', title: 'People, not profiles', body: 'Lumetric counts what visitors do, never who they are: no cookies, no IP addresses, no profiles across sites.' },
+        { icon: 'book-open', title: 'Readable by anyone', body: 'Every view is a funnel, a cohort or a path with plain labels, so a designer can read it without asking for a report.' },
+        { icon: 'download', title: 'Your data stays yours', body: 'Every event can be downloaded as CSV, and deleting an account deletes its data.' },
       ],
     },
     timeline: {
       eyebrow: 'Timeline',
-      title: 'How Flightdeck grew',
+      title: 'How Lumetric grew',
       items: [
-        { year: '2023', title: 'One agency, forty sites', body: 'Uptime, speed and visitors on one page, built for the agency\'s own clients.' },
-        { year: '2024', title: 'Open to everyone', body: 'The Starter plan made one site free, for good.' },
-        { year: '2025', title: 'Status pages', body: 'A public page per site, on the site\'s own domain.' },
-        { year: '2026', title: 'Flightdeck 2.0', body: 'Alerts in Slack, monthly reports for clients, and checks from twelve regions.' },
+        { year: '2022', title: 'A page for one team', body: 'The sign-up funnel of one booking app, counted without cookies.' },
+        { year: '2023', title: 'Open to everyone', body: 'The Free plan made one site free, for good.' },
+        { year: '2024', title: 'Cohorts and paths', body: 'Who comes back, and which pages people visit on the way to paying.' },
+        { year: '2026', title: 'Lumetric 2.4', body: 'Funnels split by plan, and a weekly email for the whole team.' },
       ],
     },
   },
@@ -712,7 +638,7 @@ const en = {
     hero: {
       badge: 'Contact',
       title: 'Ask a question',
-      description: 'About the plans, a trial for your agency, or anything else. Send a message and you\'ll get an answer within one working day.',
+      description: 'About the plans, a trial of Growth, or anything else. Send a message and you\'ll get an answer within one working day.',
     },
     form: {
       title: 'Your message',
@@ -760,7 +686,7 @@ const en = {
   notFound: {
     title: 'Page not found',
     description: "The page you're looking for doesn't exist.",
-    heading: "Looks like you've drifted off course",
+    heading: "This page isn't here",
     text: "The page you're looking for has been moved, deleted or never existed.",
     backHome: 'Back to home',
     browseBlog: 'Browse the blog',
