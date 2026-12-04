@@ -101,8 +101,8 @@ test('only the Latin face of the body and heading font is preloaded, and other s
   await page.goto('/');
   const preloads = page.locator('link[rel="preload"][as="font"]');
   await expect(preloads).toHaveCount(1);
-  // BaseLayout preloads the first face of the first family, Geist (the body
-  // and heading font), which the config sorts Latin first: the preloaded
+  // BaseLayout preloads the first face of the first family, the design's
+  // face (the body and heading font), which the config sorts Latin first: the preloaded
   // file is a face whose range starts with Latin (U+0000).
   const preloadRanges = await page.evaluate(() => {
     const files = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]')].map((l) => new URL(l.href).pathname);

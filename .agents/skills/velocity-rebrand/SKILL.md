@@ -50,7 +50,7 @@ To use another face:
 
 3. Remove the package you stopped using. Restart the dev server: the config is read once.
 
-The share images and the favicon's letter are drawn in Geist at build time (`@fontsource/geist`, `src/lib/favicon/font-data.ts`), not in the design's face.
+The share images and the favicon's letter are drawn in the design's face when the site builds, from its static `@fontsource` package (WOFF, which they need): `src/config/design-font.mjs` names it. For another face, install its `@fontsource` package too and change `design-font.mjs`.
 
 Don't `@import` font CSS or add `<link>` tags for font services. CSP only allows styles from the site itself, and the preload depends on the Fonts API.
 

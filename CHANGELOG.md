@@ -21,7 +21,7 @@ The first version of Astro Lumetric, a theme for a software product, made from A
 - **Six feature cards** with a small picture each (`Bento`): funnels, cohorts, live visitors, paths, no cookies and the weekly email.
 - **A section on privacy** on the homepage, with the one line of code a site adds.
 - **Covers in lime on near-black:** the covers the theme draws for posts and stories have a lime glow, a fine grid and a lime icon, the same in light and dark mode.
-- **Fonts:** Inter Tight for Stage, Space Grotesk for Grid, and JetBrains Mono for the small labels in both, served from the site.
+- **Fonts:** Inter Tight for Stage, Space Grotesk for Grid, and JetBrains Mono for the small labels in both, served from the site. The share images and the favicon's letter are drawn in the design's face.
 - **A chart as the theme's mark:** the logo badge and the favicon show Lucide's `chart-no-axes-column` while the site is called Astro Lumetric, and the first letter of your own name once you change it.
 
 ### Changed from Astro Flightdeck
@@ -34,5 +34,5 @@ The first version of Astro Lumetric, a theme for a software product, made from A
 ### Removed
 
 - The colour setting and the colour switch: `color`, `colorSwitch`, the blue and violet scales and `ColorSwitch.astro`. The theme has one colour scheme; change the lime in `lime.css` and `colors.mjs`.
-- Geist and Geist Mono as the site's fonts. The share images and the favicon's letter are still drawn in Geist (`@fontsource/geist`, `src/lib/favicon/font-data.ts`).
+- Geist and Geist Mono. The share images and the favicon's letter are drawn in the design's face too (`src/config/design-font.mjs`).
 - Flightdeck's demo content: its six customer stories, the post about choosing a colour and the uptime figures.
