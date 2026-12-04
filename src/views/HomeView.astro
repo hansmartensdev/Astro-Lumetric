@@ -29,6 +29,7 @@ import Faq from '@/components/saas/Faq.astro';
 import en from '@/i18n/translations/en';
 import { settings } from '@/config/theme.config.mjs';
 import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 interface Props {
   locale: Locale;
@@ -65,6 +66,8 @@ const initials = (name: string) =>
     .join('')
     .slice(0, 2);
 const pricing = localizeRoute('pricing', locale);
+// "Start free": the sign-up page (theme.config.mjs → signUp) or Pricing.
+const signUp = signUpHref(locale);
 const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog/', locale);
 // The one line a site adds: shown in the privacy card as code, the same in
 // every language.
@@ -82,7 +85,7 @@ const snippet = '<script defer src="https://cdn.lumetric.example/l.js" data-site
       lead={t('home.hero.lead')}
     >
       <div slot="actions" class="lm-hero-actions">
-        <Button size="lg" href={pricing} trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
+        <Button size="lg" href={signUp} trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
         <Button size="lg" variant="outline" href={`${localizeRoute('home', locale)}#how-it-works`}>{t('home.hero.secondary')}</Button>
       </div>
       <p slot="row" class="lm-fig">
@@ -98,7 +101,7 @@ const snippet = '<script defer src="https://cdn.lumetric.example/l.js" data-site
   ) : (
     <RocketHero badge={t('home.hero.badge')} pulse highlight lines={[t('home.hero.line1'), t('home.hero.line2')]} lead={t('home.hero.lead')}>
       <div slot="actions" class="lm-hero-actions">
-        <Button size="lg" href={pricing} trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
+        <Button size="lg" href={signUp} trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
         <Button size="lg" variant="outline" href={`${localizeRoute('home', locale)}#how-it-works`}>{t('home.hero.secondary')}</Button>
       </div>
       <p class="lm-hero-note">{t('home.hero.note')}</p>
@@ -205,7 +208,7 @@ const snippet = '<script defer src="https://cdn.lumetric.example/l.js" data-site
     eyebrow={t('home.closing.eyebrow')}
     title={t('home.closing.title')}
     lead={t('home.closing.lead')}
-    primary={{ label: t('home.closing.primary'), href: pricing }}
+    primary={{ label: t('home.closing.primary'), href: signUp }}
     secondary={{ label: t('home.closing.secondary'), href: docs }}
   />
 </LandingLayout>

@@ -5,12 +5,15 @@
  * with the host's name. Translate this file to src/i18n/privacy/<code>.astro
  * for another language.
  *
- * Checked against Astro Rocket's code:
+ * Checked against Astro Lumetric's code:
  *   contact form   name, email, subject, message; sent by email through
  *                  Resend (src/actions/index.ts, src/lib/resend.ts), not stored
  *   newsletter     email address, added to Resend's contacts only once the
  *                  subscriber clicks the link in the confirmation email
  *                  (src/pages/api/newsletter.ts); theme.config → newsletter
+ *   sign-in        only with theme.config → signIn.action: the form posts
+ *                  straight to the app's own address; the site gets nothing
+ *   sign-up        theme.config → signUp is a plain link; nothing is sent
  *   comments       only with theme.config → comments.enabled: Giscus (GitHub)
  *                  or Artalk (the owner's own server)
  *   analytics      none, unless PUBLIC_GA_MEASUREMENT_ID or PUBLIC_GTM_ID is
@@ -36,11 +39,11 @@ interface Props {
 const { host } = Astro.props;
 const mail = `mailto:${siteConfig.email}`;
 const comments = settings.comments.enabled ? settings.comments.provider : undefined;
-// The bar's close button keeps a closed bar in the browser; with closable: false
-// there's no button and nothing is kept.
 // The app's sign-in address, when the sign-in form posts there
 // (theme.config.mjs → signIn).
 const signInHost = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).host : '';
+// The bar's close button keeps a closed bar in the browser; with closable: false
+// there's no button and nothing is kept.
 const barClosable = settings.announcement.show && settings.announcement.closable !== false;
 ---
 

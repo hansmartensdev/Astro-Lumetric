@@ -14,7 +14,7 @@ Astro Lumetric keeps its pages calm: the backgrounds, the lime glows and the lin
 
 ## What moves
 
-The animations come from Astro Rocket, by way of Astro Flightdeck, the theme Astro Lumetric started from, and live in `src/components/fx/Motion.astro`. They share one easing curve, `cubic-bezier(0.16, 1, 0.3, 1)`: it starts fast and comes to rest without bouncing.
+The animations live in `src/components/fx/Motion.astro`. They share one easing curve, `cubic-bezier(0.16, 1, 0.3, 1)`: it starts fast and comes to rest without bouncing.
 
 - **The hero.** Its parts slide up 80px one after another, 90ms apart: the pill, the heading, the line under it, the buttons, and what comes under them, such as the dashboard in the Stage design or the bar chart in Grid. The heading only rises and doesn't fade, so the page's largest text is there at once.
 - **The header.** It drops in from above, 150ms after the hero starts, when you arrive on the site. Moving between its pages, it stays where it is.

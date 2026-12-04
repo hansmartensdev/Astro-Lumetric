@@ -21,6 +21,7 @@ import MobileMenu from '@/components/site/MobileMenu.astro';
 import { settings } from '@/config/theme.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 type Props = ComponentProps<typeof Header>;
 
@@ -39,11 +40,14 @@ const actions = [
   // upright phone the phone menu has it.
   ...(settings.signIn.show ? [{ icon: '', href: localizeRoute('login' as never, getLocale(Astro)), label: 'nav.signIn', class: 'fd-signin' }] : []),
 ];
+// "Start free": your app's sign-up page (theme.config.mjs → signUp), in the
+// same tab, or the Pricing page without one.
+const cta = { label: 'nav.startFree', href: signUpHref(getLocale(Astro)), target: '_self' };
 ---
 
 <div class="fd-top">
   {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
-  <Header position="static" shape="bar" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="fd-header">
+  <Header position="static" shape="bar" size="lg" showActiveState showCta cta={cta} actions={actions} {...Astro.props} class="fd-header">
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />
   </Header>

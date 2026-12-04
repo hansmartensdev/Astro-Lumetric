@@ -11,7 +11,8 @@
  */
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
-import { getNavItems, headerConfig } from '@/config/nav.config';
+import { getNavItems } from '@/config/nav.config';
+import { signUpHref } from '@/lib/sign-up';
 import { settings } from '@/config/theme.config.mjs';
 import { getLocale, localizePath, localizeRoute, useTranslations } from '@/i18n';
 
@@ -34,7 +35,8 @@ const items = [
   { label: t('nav.contact'), href: localizeRoute('contact', locale), icon: 'mail' },
 ];
 
-const cta = headerConfig.cta;
+// "Start free", as in the header (theme.config.mjs → signUp).
+const cta = { label: 'nav.startFree', href: signUpHref(locale) };
 // Sign in, beside the button (theme.config.mjs → signIn.show).
 const signIn = settings.signIn.show ? localizeRoute('login' as never, locale) : undefined;
 const search = localizeRoute('search', locale);
@@ -73,7 +75,7 @@ const search = localizeRoute('search', locale);
           </Button>
         )}
         {cta && (
-          <Button fullWidth href={localizePath(cta.href, locale)}>
+          <Button fullWidth href={cta.href}>
             {t(cta.label)}
           </Button>
         )}

@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', design: 'stage' | 'grid', signIn: { show: boolean, action: string }, projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', design: 'stage' | 'grid', signIn: { show: boolean, action: string }, signUp: string, projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
 export const settings = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -50,6 +50,17 @@ export const settings = {
    * isn't connected yet. `show: false` removes the link and the page.
    */
   signIn: { show: true, action: '' },
+
+  /**
+   * Sign up: the full address of your app's own sign-up page, such as
+   * 'https://app.example.com/signup'. The "Start free" buttons lead there:
+   * the header's and the phone menu's, the homepage hero's first button, the
+   * closing bands' first button, and the Free and Growth plans. They open it
+   * in the same tab. Without an address ('') they lead to the Pricing page.
+   * "Compare plans" always leads to Pricing, and the last plan to Contact.
+   * It's a plain link: the site sends nothing there.
+   */
+  signUp: '',
 
   /**
    * The customer stories: a /customers overview and a page per story, from

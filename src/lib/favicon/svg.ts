@@ -6,10 +6,12 @@
  * web font. Search-engine crawlers (and other renderers) do not load
  * external fonts, so the letter never drew and Google fell back to its default
  * globe icon in the SERP. The letter is outlined to a real vector `<path>`
- * against an embedded Geist subset instead, so the SVG is self-contained.
+ * instead, in the design's typeface at weight 700 (src/config/design-font.mjs,
+ * read from its @fontsource package when the site builds), so the SVG is
+ * self-contained and matches the logo badge.
  *
  * This file imports nothing native, but it is still not workerd-safe: it
- * decodes the embedded font with `Buffer` and parses it with fontkit, neither
+ * reads the font file from disk and parses it with fontkit, neither
  * of which exists there without `nodejs_compat`. So it belongs in the build
  * hook alongside `raster.ts`, not in a route — as a route it emitted a 0-byte
  * favicon on Cloudflare while the build reported success.
@@ -21,7 +23,8 @@
 // fontkit ships no type declarations; declare the minimal surface we use.
 // @ts-expect-error - no types published for fontkit
 import * as fontkit from 'fontkit';
-import { GEIST_700_SUBSET_BASE64 } from './font-data.ts';
+import { readFileSync } from 'node:fs';
+import { designFontFile } from '../../config/design-font.mjs';
 
 interface Glyph {
   bbox: { minX: number; minY: number; maxX: number; maxY: number };
@@ -32,11 +35,11 @@ interface Font {
   glyphForCodePoint(codePoint: number): Glyph;
 }
 
-// Parse the embedded font once and reuse across routes.
+// Parse the font once and reuse it.
 let cachedFont: Font | null = null;
 function getFont(): Font {
   if (!cachedFont) {
-    const buf = Buffer.from(GEIST_700_SUBSET_BASE64, 'base64');
+    const buf = readFileSync(designFontFile(process.cwd(), 700));
     cachedFont = (fontkit as { create(buf: Buffer): Font }).create(buf);
   }
   return cachedFont;
@@ -50,7 +53,7 @@ const CORNER_RADIUS = 0.1667;
 /**
  * Build a self-contained favicon SVG: a rounded square filled with `bgColor`
  * and the outlined `letter` in `fgColor`, centred. Falls back to an empty
- * square if the embedded subset has no glyph for the character.
+ * square if the font's Latin file has no glyph for the character.
  */
 export function buildFaviconSvg(
   letter: string,
@@ -72,9 +75,9 @@ export function buildFaviconSvg(
   const codePoint = letter.codePointAt(0);
   if (codePoint === undefined || !font.hasGlyphForCodePoint(codePoint)) {
     console.warn(
-      `[favicon] No embedded glyph for "${letter}". Emitting a plain square. ` +
-        `The embedded Geist subset covers A-Z and 0-9; regenerate it if your ` +
-        `site name starts with a different character.`
+      `[favicon] No glyph for "${letter}" in the design's Latin font file. ` +
+        `Emitting a plain square; set branding.logo.letter to false and use ` +
+        `your own public/favicon.svg instead.`
     );
     return wrapSvg(size, rect);
   }

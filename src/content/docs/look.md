@@ -54,7 +54,7 @@ The typefaces are served from the site itself, through Astro's Fonts API. `fonts
 
 For another typeface: install its `@fontsource-variable` package and change the design's line in `fonts` in `astro.config.mjs` to it, keeping `cssVariable: '--font-face'`. Don't `@import` font CSS.
 
-The share images are drawn in Geist, from `@fontsource/geist` (`integrations/og-images.mjs`), and the favicon's letter from a Geist subset in `src/lib/favicon/font-data.ts`; neither follows the design's typeface.
+The share images (`integrations/og-images.mjs`) and the favicon's letter (`src/lib/favicon/svg.ts`) are drawn in the design's face too, when the site builds: `src/config/design-font.mjs` names it and reads it from its static `@fontsource` package (`@fontsource/inter-tight` or `@fontsource/space-grotesk`), because they need WOFF files rather than the pages' WOFF2. For another typeface, install its `@fontsource` package as well and add it to `design-font.mjs`.
 
 ## The logo and the favicon
 

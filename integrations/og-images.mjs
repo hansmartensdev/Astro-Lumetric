@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
+import { designFont, designFontFile } from '../src/config/design-font.mjs';
 
 /**
  * Social share images.
@@ -84,9 +85,9 @@ const shorten = (text, limit) => {
 export async function renderCard({ title, description, siteName, hostname, themeColor, root = process.cwd() }) {
   const accent = cardAccent(themeColor);
   const logo = loadLogo(root, accent);
-  // Geist, the site's font, from @fontsource/geist (satori reads WOFF, not WOFF2).
-  const geist = (weight) =>
-    fs.readFileSync(path.join(root, `node_modules/@fontsource/geist/files/geist-latin-${weight}-normal.woff`));
+  // The design's typeface (src/config/design-font.mjs): Inter Tight for
+  // 'stage', Space Grotesk for 'grid'. Satori reads WOFF, not WOFF2.
+  const face = (weight) => fs.readFileSync(designFontFile(root, weight));
   const longTitle = title.length > 42;
 
   const brand = element('div', { alignItems: 'center', gap: 16 }, [
@@ -132,7 +133,7 @@ export async function renderCard({ title, description, siteName, hostname, theme
   const svg = await satori(card, {
     width: WIDTH,
     height: HEIGHT,
-    fonts: [400, 500, 600, 700].map((weight) => ({ name: 'Geist', data: geist(weight), weight, style: 'normal' })),
+    fonts: [400, 500, 600, 700].map((weight) => ({ name: designFont.name, data: face(weight), weight, style: 'normal' })),
   });
   return sharp(Buffer.from(svg)).png().toBuffer();
 }

@@ -18,8 +18,8 @@
 @import './theme.css';
 
 /* Fonts are self-hosted via the Astro Fonts API — see `fonts` in astro.config.mjs
-   and <Font /> in BaseLayout. Themes reference --font-geist /
-   --font-geist-mono. */
+   and <Font /> in BaseLayout. The theme (themes/lime.css) references --font-face,
+   the design's face, and --font-face-mono, JetBrains Mono. */
 
 /* Native cross-document view transitions (replaces <ClientRouter />).
    Zero JavaScript and CSP-compatible: supporting browsers cross-fade between

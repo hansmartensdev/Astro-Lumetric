@@ -16,6 +16,7 @@ import ClosingCta from '@/components/fx/ClosingCta.astro';
 import Section from '@/components/site/Section.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 import {
   getProjects,
   getProjectsPageUrl,
@@ -110,7 +111,7 @@ const lead = tag
     eyebrow={k('cta.badge')}
     title={k('cta.heading')}
     lead={k('cta.lead')}
-    primary={{ label: k('cta.primary'), href: localizeRoute('pricing', locale) }}
+    primary={{ label: k('cta.primary'), href: signUpHref(locale) }}
     secondary={{ label: k('cta.secondary'), href: localizeRoute('contact', locale) }}
   />
 </LandingLayout>
