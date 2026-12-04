@@ -20,6 +20,9 @@ const mail = `mailto:${siteConfig.email}`;
 const comments = settings.comments.enabled ? settings.comments.provider : undefined;
 // The bar's close button keeps a closed bar in the browser; with closable: false
 // there's no button and nothing is kept.
+// The app's sign-in address, when the sign-in form posts there
+// (theme.config.mjs → signIn).
+const signInHost = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).host : '';
 const barClosable = settings.announcement.show && settings.announcement.closable !== false;
 ---
 
@@ -92,6 +95,15 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   solo lo uso para responderte.
 </p>
 
+{signInHost && (
+  <>
+    <h2>Acceder</h2>
+    <p>
+      El formulario de acceso envía el correo y la contraseña que escribes directamente al servicio de acceso de la propia aplicación, en {signInHost}. Este sitio web no los recibe ni los guarda.
+    </p>
+  </>
+)}
+
 <h2>Visitas</h2>
 <p>
   Este sitio web no usa herramientas de analítica. No cuenta ni sigue a los visitantes, y no tiene
@@ -113,11 +125,6 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   en el mismo modo. La elección se queda en tu dispositivo y no se me envía ni a mí ni a nadie.
   Puedes borrarla eliminando los datos de este sitio web en tu navegador.
 </p>
-{settings.colorSwitch && (
-  <p>
-    Si eliges un color con los puntos al pie de la página, tu navegador lo recuerda de la misma manera, para que la siguiente página se abra en ese color.
-  </p>
-)}
 {barClosable && (
   <p>
     Si cierras la barra de la parte superior de la página, tu navegador también lo recuerda, para que

@@ -1,69 +1,19 @@
 /* =============================================================================
    Active theme
    =============================================================================
-   Change this import to switch themes. Upgrades never overwrite this file.
-   To use the midnight theme:
-     @import './themes/midnight.css';
+   The colours are in ./themes/lime.css. Below are the rules both designs
+   share, then each design's own (theme.config.mjs → design, on
+   <html data-design>).
    ============================================================================= */
 
-@import './themes/midnight.css';
-
-/* Two colours: blue (Tailwind CSS's blue scale, v4, the default) and
-   violet. The site's colour is `color` in
-   src/config/theme.config.mjs; BaseLayout puts it on <html> as data-color,
-   and the matching scale below colours the whole site. */
-:root,
-[data-color="blue"] {
-  /* Astro Flightdeck's blue: Tailwind CSS's blue scale (v4), bright and
-     saturated, as many software products use. White text keeps at least
-     4.5:1 on the 600 (buttons) and the 700 (hover). */
-  /* The colour's hue, for the places that mix their own tint of it: the
-     zebra's second background, the hero's dark ground and the covers. */
-  --rk-hue: 263;
-  --brand-50: oklch(97% 0.014 254.604);
-  --brand-100: oklch(93.2% 0.032 255.585);
-  --brand-200: oklch(88.2% 0.059 254.128);
-  --brand-300: oklch(80.9% 0.105 251.813);
-  --brand-400: oklch(70.7% 0.165 254.624);
-  --brand-500: oklch(62.3% 0.214 259.815);
-  --brand-600: oklch(54.6% 0.245 262.881);
-  --brand-700: oklch(48.8% 0.243 264.376);
-  --brand-800: oklch(42.4% 0.199 265.638);
-  --brand-900: oklch(37.9% 0.146 265.522);
-  --brand-950: oklch(28.2% 0.091 267.935);
-}
-/* The dots of the colour switch in the footer (site/ColorSwitch.astro): each
-   colour's 500 shade, whichever colour the page is in. */
-:root {
-  --rk-swatch-blue: oklch(62.3% 0.214 259.815);
-  --rk-swatch-violet: oklch(63% 0.25 295);
-}
-
-[data-color="violet"] {
-  /* Violet (themes/midnight.css), a true purple. */
-  --rk-hue: 295;
-  --brand-50: oklch(97% 0.015 295);
-  --brand-100: oklch(94% 0.035 295);
-  --brand-200: oklch(87% 0.07 295);
-  --brand-300: oklch(77% 0.13 295);
-  --brand-400: oklch(68% 0.2 295);
-  --brand-500: oklch(63% 0.25 295);
-  --brand-600: oklch(50% 0.22 295);
-  --brand-700: oklch(42% 0.18 295);
-  --brand-800: oklch(34% 0.14 295);
-  --brand-900: oklch(24% 0.1 295);
-  --brand-950: oklch(17% 0.075 295);
-}
+@import './themes/lime.css';
 
 /*
  * A dark island on any page: give an element the classes `dark rk-dark-scope`
  * and everything in it takes the dark-mode colours, also when the page is
- * light. RocketHero is one; the header is one while it floats over the hero.
+ * light. The announcement bar and the product's dashboard are dark islands.
  */
 .rk-dark-scope {
-  /* Tailwind's colour names point at the theme's tokens where <html>
-     declares them; point them again here, so they take the dark values
-     the `dark` class gives this section. */
   --color-background: var(--background);
   --color-background-secondary: var(--background-secondary);
   --color-foreground: var(--foreground);
@@ -89,220 +39,135 @@
   --color-brand-ink: var(--brand-ink);
 }
 
-/*
- * The zebra's second background: a quiet shade with a hint of the site's
- * colour, solid in both modes, so the sections take turns clearly in dark
- * mode too. Section tone="secondary" uses it.
- */
+/* The second background, for the few places that take turns with the page's
+   own (a card inside a card, a table's header). */
 :root {
-  --rk-alt: color-mix(in oklch, var(--brand-500) 6%, oklch(98% 0.004 var(--rk-hue)));
-}
-:root.dark {
-  --rk-alt: color-mix(in oklch, var(--brand-500) 9%, oklch(17% 0.012 var(--rk-hue)));
+  --rk-alt: var(--background-secondary);
 }
 
-/*
- * Dark mode: the page's own background (the 'default' sections of the zebra)
- * is a dark blue-grey instead of near-black, still darker than --rk-alt and
- * the cards, so the sections keep taking turns. Grey text on it keeps 7.6:1.
- */
-html.dark:root {
-  --background: oklch(17% 0.03 var(--rk-hue));
-}
-
-/*
- * One primary button wherever the ground is dark: in dark mode, in the hero,
- * the header over it and the closing band. The hero's soft silver, flat, with
- * a thin edge and dark text (16.3:1); a step lighter on hover.
- */
-html.dark:root {
-  --primary: oklch(94% 0.012 var(--rk-hue));
-  --primary-hover: oklch(96.5% 0.01 var(--rk-hue));
-  --primary-foreground: oklch(16% 0.03 var(--rk-hue));
-}
-html.dark .bg-primary[class~="hover:bg-primary/90"],
-.fx-band .bg-primary[class~="hover:bg-primary/90"] {
-  border-color: oklch(82% 0.018 var(--rk-hue));
-}
-html.dark .bg-primary[class~="hover:bg-primary/90"]:hover,
-.fx-band .bg-primary[class~="hover:bg-primary/90"]:hover {
-  background-color: oklch(96.5% 0.01 var(--rk-hue));
-}
-
-/*
- * The dividers that stand on their own in the content: above the footer's
- * copyright, under a post's or a project's text, and above the related
- * posts. 2px in the stronger border colour, so they read as a line, not a
- * hairline. Sections have no line between them; lines
- * inside cards and tables stay as their components draw them.
- */
-:root {
-  --rk-divider: 2px solid var(--color-border-strong);
+/* The dividers that stand on their own in the content: above the footer's
+   copyright, under a post's text and above the related posts. */
+:root,
+.rk-dark-scope {
+  --rk-divider: 1px solid var(--color-border);
 }
 .rk-divider {
   border-top: var(--rk-divider);
 }
-/* In a dark island (the footer is one, in both modes), work the divider out
-   again, so it takes the dark border colour, not the page's light one. */
-.rk-dark-scope {
-  --rk-divider: 2px solid var(--color-border-strong);
-}
 
-/* The glass card (ProofTile `glass`, and `.rk-glass` on the project and
-   post cards and the About facts card), after the cards on
-   deployvelocity.com: clearly see-through, so the light behind it shows,
-   blurred. A faint sheen from the top, a lit top edge on the inside, a fine
-   neutral border and a deep soft shadow make it read as a pane of glass.
-   The rules beat the cards' own solid grounds (!important). */
-.rk-glass {
-  border: 1px solid rgb(255 255 255 / 0.12) !important;
-  background-color: oklch(13% 0.005 var(--rk-hue) / 0.5) !important;
-  background-image: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.024)) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    0 24px 60px -28px rgb(0 0 0 / 0.8) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
+/* Lime text: the accent as words or a thin line. */
+.text-lime {
+  color: var(--lime-ink);
 }
-.rk-glass:hover {
-  border-color: rgb(255 255 255 / 0.2) !important;
+/* The grey second half of a heading. */
+.text-soft {
+  color: var(--color-foreground-subtle);
 }
-html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
-  background-color: color-mix(in oklch, var(--color-card) 55%, transparent) !important;
-}
-/* Light mode: frosted white glass, a white top edge and a shadow in the
-   site's colour. */
-:root:not(.dark) .rk-glass {
-  border-color: rgb(255 255 255 / 0.7) !important;
-  background-color: color-mix(in oklch, var(--color-card) 55%, transparent) !important;
-  background-image: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.25)) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.95),
-    0 22px 50px -30px color-mix(in oklch, var(--brand-900) 50%, transparent) !important;
-}
-:root:not(.dark) .rk-glass:hover {
-  border-color: color-mix(in oklch, var(--brand-500) 35%, transparent) !important;
-}
-
-/* Text on the see-through glass in dark mode is a step lighter, so it keeps
-   4.5:1 over the brightest light that shows through the card. */
-.dark .rk-glass {
-  --foreground-muted: oklch(84% 0.015 285);
-  --color-foreground-muted: oklch(84% 0.015 285);
-}
-
-/* The announcement bar darker than the hero's top below it (the 700): the
-   brand's 900 at the sides and 800 in the middle, with a soft glow, so it
-   stays in the site's colour and reads as its own strip. */
-:is([data-color="violet"], [data-color="blue"]) .fx-announce {
-  background:
-    radial-gradient(50% 160% at 50% 0%, color-mix(in oklch, var(--brand-500) 18%, transparent), transparent 75%),
-    linear-gradient(90deg, var(--brand-900), var(--brand-800) 50%, var(--brand-900)) !important;
+/* Small labels in the mono face. */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /*
- * Buttons are pills: every Button (and the buttons that read the same
- * token) has fully rounded ends.
+ * Buttons. The primary is lime with dark text in both modes, a step deeper on
+ * hover (not see-through, which would turn it grey). The secondary and the
+ * outline are an outline in the stronger border colour, with the page's text.
  */
-:root {
-  --theme-radius-button: 9999px;
-}
-
-/*
- * In light mode the primary colour is the brand's 600 instead of near-black,
- * so every primary button (and the labels and icons that use the colour) is
- * in the site's colour, with white text and the 700 on hover. Dark mode, and
- * the parts that stay dark in both modes (the hero, the header over it), keep
- * their own primary.
- */
-:root:not(.dark) {
-  --primary: var(--brand-600);
-  --primary-hover: var(--brand-700);
-  --primary-foreground: oklch(99% 0.005 var(--rk-hue));
-}
-/* Their hover goes a step darker (the 700) instead of see-through, which
-   would lighten them and lower the contrast. */
-:root:not(.dark) [class~="hover:bg-primary/90"]:not(.dark *, .fx-band *):hover {
+:root [class~="hover:bg-primary/90"]:hover {
   background-color: var(--primary-hover);
 }
-
-/* --- The buttons under a project's or post's title (a `post-buttons` row) ---
-   The main button is solid: in dark mode the hero's soft silver button
-   (flat, a thin edge, dark text), in light mode the
-   brand's 600 (the primary colour). The second one is an outline (Button's
-   `secondary`). */
-.dark .post-buttons .bg-primary {
-  background-color: oklch(94% 0.012 var(--rk-hue));
-  border-color: oklch(82% 0.018 var(--rk-hue));
-  color: oklch(16% 0.03 var(--rk-hue));
+:is(a, button).bg-transparent.border[class~="hover:bg-secondary"] {
+  border-color: var(--color-border-strong);
+  color: var(--color-foreground);
 }
-.dark .post-buttons .bg-primary:hover {
-  background-color: oklch(96.5% 0.01 var(--rk-hue));
+:is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:hover {
+  border-color: var(--color-foreground-subtle);
+  background-color: transparent;
 }
 
-/*
- * Cards (Velocity's Card with data-spot, and the tiles) have an edge in the
- * site's colour, so they stand out from the zebra in both modes.
- */
-html.dark [data-spot] {
-  border-color: color-mix(in oklch, var(--brand-400) 55%, transparent) !important;
-}
-html:not(.dark) [data-spot] {
-  border-color: var(--brand-300) !important;
+/* Glass is gone in this theme: the old class reads as a plain card. */
+.rk-glass {
+  background-color: var(--color-card);
 }
 
-/*
- * Cards follow the zebra: a card is always the other of the two
- * backgrounds from what's behind it, in both modes. On the page's own
- * background (a 'default' section, a post or a project) a card is
- * --rk-alt; in a 'secondary' section (.rk-section--alt) it's the page's
- * --background; a card inside a card (the tiles in About's facts card)
- * turns again. Solid, with no glass or sheen, so the two colours read
- * clearly. The "On this page" box (.toc) and the docs' "All docs pages" panel (.docs-menu) are cards too. The workspace's
- * fact tiles keep their own look in its dark hero. The :not(#rk-zebra)
- * outweighs the glass rules above.
- */
-html :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra) {
-  background-color: var(--rk-alt) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+/* =============================================================================
+   Cards: Velocity's Card with data-spot, the tiles, the "On this page" box
+   and the docs' menu.
+   ============================================================================= */
+:is([data-spot], .rk-glass, .toc, .docs-menu) {
+  background-color: var(--color-card) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: none !important;
 }
-html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra),
-html :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra) {
-  background-color: var(--background) !important;
-}
-html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra) {
+:is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-spot], .rk-glass) {
   background-color: var(--rk-alt) !important;
 }
+[data-spot]:is(a, :has(> a:only-child)):hover {
+  border-color: var(--color-border-strong) !important;
+}
 
-/*
- * Dark mode: outline buttons on the page (Button's `secondary` and
- * `outline`) have an edge in the site's colour, as the cards do, so they
- * don't fade into the dark ground. In the hero and the closing band they
- * keep their light edge.
- */
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band) *) {
-  border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
+/* =============================================================================
+   Stage: rounded cards on the page, a soft lime glow behind the heroes.
+   ============================================================================= */
+[data-design="stage"] :is([data-spot], .rk-glass, .toc, .docs-menu) {
+  border-radius: var(--theme-radius-xl) !important;
 }
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band) *):hover {
-  border-color: var(--brand-400);
+
+/* =============================================================================
+   Grid: the page ruled into four columns by fine lines, square cards that
+   sit on the lines, and smaller corners on everything but the buttons.
+   ============================================================================= */
+[data-design="grid"] {
+  --theme-radius-sm: 0.25rem;
+  --theme-radius-md: 0.375rem;
+  --theme-radius-lg: 0.375rem;
+  --theme-radius-xl: 0.5rem;
+  /* The width of the ruled column: max-w-6xl with its 24px either side. */
+  --grid-w: min(72rem, calc(100vw - 48px));
+  --grid-left: calc((100% - var(--grid-w)) / 2);
 }
-/* Wherever the ground is dark (dark mode, the hero, the closing band), an
-   outline button's text and icon are the hero's soft silver, the same as
-   the primary button beside it. Not in Velocity's bright brand and invert
-   bands, which keep their own dark text. */
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.brand-section, .invert-section) *),
-:is(.rk-hero, .fx-band) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"] {
-  color: oklch(94% 0.012 var(--rk-hue));
+[data-design="grid"] :is([data-spot], .rk-glass, .toc, .docs-menu) {
+  border-radius: 0 !important;
+  background-color: color-mix(in oklch, var(--color-background) 80%, transparent) !important;
 }
-/* Light mode: the same outline buttons have an edge in the site's colour,
-   as the cards (the 300), the 500 on hover, and their text and icon in the
-   brand's 700. */
-html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark) *) {
-  border-color: var(--brand-300);
-  color: var(--brand-700);
+/* The rules: the column's two edges, and three lines between its quarters,
+   behind everything, fixed to the window. On a phone only the edges. */
+[data-design="grid"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0 auto 0 var(--grid-left);
+  width: var(--grid-w);
+  z-index: -1;
+  pointer-events: none;
+  border-inline: 1px solid var(--color-border);
+  background: linear-gradient(
+    to right,
+    transparent calc(25% - 1px),
+    var(--grid-line) calc(25% - 1px) 25%,
+    transparent 25% calc(50% - 1px),
+    var(--grid-line) calc(50% - 1px) 50%,
+    transparent 50% calc(75% - 1px),
+    var(--grid-line) calc(75% - 1px) 75%,
+    transparent 75%
+  );
 }
-html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark) *):hover {
-  border-color: var(--brand-500);
+[data-design="grid"] {
+  --grid-line: color-mix(in oklch, var(--border) 55%, transparent);
+}
+@media (max-width: 767px) {
+  [data-design="grid"] body::before {
+    background: none;
+  }
+}
+
+/* Form fields: an edge strong enough to find the field on every ground
+   (3:1 against the card in both modes), lime when focused. */
+:is(input, textarea, select):not([type='checkbox'], [type='radio'], [type='range']) {
+  border-color: color-mix(in oklch, var(--color-foreground) 34%, transparent);
+}
+:is(input, textarea, select):not([type='checkbox'], [type='radio'], [type='range']):focus-visible {
+  border-color: var(--lime-ink);
 }

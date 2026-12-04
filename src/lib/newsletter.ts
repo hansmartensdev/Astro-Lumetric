@@ -41,7 +41,7 @@ function key(secret: string): Promise<CryptoKey> {
   // The prefix keeps this key apart from any other use of the same secret.
   return crypto.subtle.importKey(
     'raw',
-    encoder.encode(`astro-flightdeck-newsletter:${secret}`),
+    encoder.encode(`astro-lumetric-newsletter:${secret}`),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['sign', 'verify']

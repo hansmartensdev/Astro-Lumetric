@@ -46,22 +46,22 @@ const href = (i: number) => localizeRoute(i === plans.length - 1 ? 'contact' : '
   )}
   <div class="grid items-stretch gap-6 md:grid-cols-3">
     {plans.map((p, i) => (
-      <Card variant="elevated" padding="lg" class:list={['rk-glass relative flex h-full flex-col', i === top && 'fd-plan--top']} data-spot data-reveal data-reveal-delay={i || undefined}>
+      <Card variant="elevated" padding="lg" class:list={['relative flex h-full flex-col', i === top && 'fd-plan--top']} data-spot data-reveal data-reveal-delay={i || undefined}>
         {i === top && <span class="fd-plan__flag">{t('plans.flag')}</span>}
-        <h3 class="font-display text-xl font-bold text-foreground">{p.name}</h3>
+        <h3 class="font-display text-xl font-medium text-foreground">{p.name}</h3>
         <p class="mt-1 text-sm text-foreground-muted">{p.lead}</p>
         <p class="mt-6 flex items-baseline gap-2" data-price="monthly">
-          <span class="font-display text-5xl font-bold tracking-tight text-foreground">{p.monthly}</span>
+          <span class="font-display text-5xl font-medium tracking-[-0.04em] text-foreground">{p.monthly}</span>
           <span class="text-sm text-foreground-muted">{p.free ? t('plans.free') : t('plans.perMonth')}</span>
         </p>
         <p class="mt-6 flex items-baseline gap-2" data-price="yearly">
-          <span class="font-display text-5xl font-bold tracking-tight text-foreground">{p.yearly}</span>
+          <span class="font-display text-5xl font-medium tracking-[-0.04em] text-foreground">{p.yearly}</span>
           <span class="text-sm text-foreground-muted">{p.free ? t('plans.free') : t('plans.perYear')}</span>
         </p>
         <ul class="mt-6 flex flex-1 flex-col gap-3" role="list">
           {p.features.map((f) => (
             <li class="flex items-start gap-3 text-sm text-foreground-secondary">
-              <Icon name="check" size="sm" class="mt-0.5 shrink-0 text-brand-500" />{f}
+              <Icon name="check" size="sm" class="mt-0.5 shrink-0 text-lime" />{f}
             </li>
           ))}
         </ul>
@@ -100,8 +100,8 @@ const href = (i: number) => localizeRoute(i === plans.length - 1 ? 'contact' : '
     margin: 0 auto 40px;
     padding: 4px;
     border-radius: 999px;
-    border: 1px solid color-mix(in oklch, var(--brand-500) 40%, transparent);
-    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-background);
   }
   .fd-billing button {
     padding: 8px 18px;
@@ -112,8 +112,8 @@ const href = (i: number) => localizeRoute(i === plans.length - 1 ? 'contact' : '
     cursor: pointer;
   }
   .fd-billing button[aria-pressed='true'] {
-    background: var(--brand-600);
-    color: white;
+    background: var(--lime);
+    color: var(--on-lime);
   }
   .fd-billing__note {
     margin-left: 4px;
@@ -121,11 +121,16 @@ const href = (i: number) => localizeRoute(i === plans.length - 1 ? 'contact' : '
     font-weight: 500;
     opacity: 0.85;
   }
+  /* The plan most people choose: a lime edge, and a soft lime glow under
+     it in 'stage'. */
   :global(.fd-plan--top) {
-    border-color: var(--brand-500) !important;
+    border-color: var(--lime-ink) !important;
+    box-shadow: 0 0 0 1px var(--lime-ink) !important;
+  }
+  :global([data-design='stage'] .fd-plan--top) {
     box-shadow:
-      0 0 0 1px var(--brand-500),
-      0 30px 80px -30px color-mix(in oklch, var(--brand-500) 60%, transparent) !important;
+      0 0 0 1px var(--lime-ink),
+      0 30px 80px -30px var(--lime-glow) !important;
   }
   .fd-plan__flag {
     position: absolute;
@@ -134,10 +139,12 @@ const href = (i: number) => localizeRoute(i === plans.length - 1 ? 'contact' : '
     translate: -50% 0;
     padding: 3px 12px;
     border-radius: 999px;
-    background: var(--brand-600);
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
+    background: var(--lime);
+    color: var(--on-lime);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 </style>

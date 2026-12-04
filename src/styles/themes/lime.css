@@ -1,0 +1,170 @@
+/* =============================================================================
+   The theme's colours: one theme, near-white in light mode and near-black in
+   dark mode, with one lime accent for the buttons, badges, highlights and
+   charts. The same lime in both modes, always with dark text on it.
+
+   Imported by src/styles/theme.css, which adds each design's own rules
+   (theme.config.mjs → design).
+   ============================================================================= */
+
+:root {
+  /* The accent. --lime is a fill (buttons, badges, bars, dots): text on it is
+     --on-lime (16:1). It's too pale to read on the light page, so text and
+     thin lines in the accent use --lime-ink there (5.2:1 on the page); in dark
+     mode --lime-ink is the lime itself. */
+  --lime: oklch(91% 0.2 122);
+  --lime-hover: oklch(86% 0.2 122);
+  --on-lime: oklch(18% 0.03 122);
+  --lime-ink: oklch(50% 0.15 124);
+  --lime-glow: color-mix(in oklch, var(--lime) 40%, transparent);
+  /* The hue, for the few places that mix their own tint. */
+  --rk-hue: 122;
+
+  /* The brand scale, for Velocity's components: the 300 to 500 are the lime
+     (fills), the 600 and darker are --lime-ink and deeper (text and lines on
+     a light ground). In dark mode, components use the 400 for text: the lime. */
+  --brand-50: oklch(98.5% 0.035 122);
+  --brand-100: oklch(97% 0.07 122);
+  --brand-200: oklch(95% 0.12 122);
+  --brand-300: oklch(93% 0.17 122);
+  --brand-400: oklch(91% 0.2 122);
+  --brand-500: oklch(91% 0.2 122);
+  --brand-600: oklch(50% 0.15 124);
+  --brand-700: oklch(44% 0.13 124);
+  --brand-800: oklch(36% 0.1 124);
+  --brand-900: oklch(27% 0.07 124);
+  --brand-950: oklch(18% 0.03 122);
+
+  --background: oklch(98.6% 0.003 160);
+  --background-secondary: oklch(96.6% 0.004 160);
+  --background-tertiary: oklch(93.8% 0.005 160);
+  --background-elevated: oklch(100% 0 0);
+
+  --foreground: oklch(17% 0.008 260);
+  --foreground-secondary: oklch(30% 0.008 260);
+  --foreground-muted: oklch(44% 0.01 260);
+  --foreground-subtle: oklch(51% 0.01 260);
+
+  --border: oklch(90.5% 0.005 260);
+  --border-strong: oklch(83% 0.006 260);
+  --border-subtle: oklch(94.5% 0.004 260);
+
+  --primary: var(--lime);
+  --primary-hover: var(--lime-hover);
+  --primary-foreground: var(--on-lime);
+
+  --secondary: oklch(94% 0.004 260);
+  --secondary-hover: oklch(90.5% 0.005 260);
+  --secondary-foreground: oklch(17% 0.008 260);
+
+  --accent: var(--lime-ink);
+  --accent-hover: var(--brand-700);
+  --accent-light: var(--brand-100);
+
+  --muted: oklch(94% 0.004 260);
+  --muted-foreground: oklch(51% 0.01 260);
+
+  --card: oklch(100% 0 0);
+  --card-border: oklch(90.5% 0.005 260);
+
+  --input-bg: oklch(100% 0 0);
+  --input-border: oklch(83% 0.006 260);
+  --input-focus: var(--lime-ink);
+
+  --ring: var(--lime-ink);
+
+  --destructive: oklch(52% 0.2 27);
+  --destructive-foreground: oklch(99% 0 0);
+
+  --gradient-start: var(--background);
+  --gradient-end: var(--background-secondary);
+
+  /* Velocity's contrast band and the parts that stay dark in both modes. */
+  --surface-invert: oklch(12.5% 0.005 260);
+  --surface-invert-secondary: oklch(16% 0.005 260);
+  --surface-invert-tertiary: oklch(21% 0.006 260);
+  --on-invert: oklch(96.5% 0.003 260);
+  --on-invert-secondary: oklch(82% 0.005 260);
+  --on-invert-muted: oklch(70% 0.006 260);
+  --border-invert: oklch(24% 0.006 260);
+  --border-invert-strong: oklch(31% 0.006 260);
+
+  /* Type: the design's face (astro.config.mjs loads Inter Tight for 'stage',
+     Space Grotesk for 'grid') and JetBrains Mono for labels, figures and code. */
+  --theme-font-sans: var(--font-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --theme-font-display: var(--font-face), var(--theme-font-sans);
+  --theme-font-mono: var(--font-face-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', monospace;
+  --theme-heading-weight: 500;
+  --theme-heading-tracking: -0.035em;
+  --theme-body-leading: 1.6;
+
+  --theme-shadow-sm: 0 1px 2px oklch(17% 0.008 260 / 0.06);
+  --theme-shadow-md: 0 4px 14px oklch(17% 0.008 260 / 0.07);
+  --theme-shadow-lg: 0 12px 32px oklch(17% 0.008 260 / 0.09);
+  --theme-shadow-xl: 0 28px 64px oklch(17% 0.008 260 / 0.12);
+
+  --theme-radius-sm: 0.375rem;
+  --theme-radius-md: 0.625rem;
+  --theme-radius-lg: 0.875rem;
+  --theme-radius-xl: 1.25rem;
+  --theme-radius-full: 9999px;
+  --theme-radius-button: 9999px;
+}
+
+.dark {
+  --lime-ink: var(--lime);
+  --lime-glow: color-mix(in oklch, var(--lime) 22%, transparent);
+
+  --background: oklch(12.5% 0.005 260);
+  --background-secondary: oklch(15% 0.005 260);
+  --background-tertiary: oklch(19% 0.006 260);
+  --background-elevated: oklch(16% 0.005 260);
+
+  --foreground: oklch(96.5% 0.003 260);
+  --foreground-secondary: oklch(85% 0.004 260);
+  --foreground-muted: oklch(73% 0.006 260);
+  --foreground-subtle: oklch(66% 0.006 260);
+
+  --border: oklch(24% 0.006 260);
+  --border-strong: oklch(31% 0.006 260);
+  --border-subtle: oklch(18% 0.005 260);
+
+  --secondary: oklch(19% 0.006 260);
+  --secondary-hover: oklch(23% 0.006 260);
+  --secondary-foreground: oklch(96.5% 0.003 260);
+
+  --accent: var(--lime);
+  --accent-hover: var(--lime-hover);
+  --accent-light: oklch(24% 0.06 122);
+
+  --muted: oklch(19% 0.006 260);
+  --muted-foreground: oklch(66% 0.006 260);
+
+  --card: oklch(16% 0.005 260);
+  --card-border: oklch(24% 0.006 260);
+
+  --input-bg: oklch(15% 0.005 260);
+  --input-border: oklch(31% 0.006 260);
+  --input-focus: var(--lime);
+
+  --ring: var(--lime);
+
+  --destructive: oklch(72% 0.17 25);
+  --destructive-foreground: oklch(18% 0.03 25);
+
+  --success-light: oklch(20% 0.05 145);
+  --warning-light: oklch(20% 0.05 85);
+  --error-light: oklch(20% 0.05 25);
+  --info-light: oklch(20% 0.05 260);
+  --success-foreground: oklch(85% 0.12 145);
+  --warning-foreground: oklch(88% 0.12 85);
+  --error-foreground: oklch(85% 0.09 25);
+  --info-foreground: oklch(85% 0.08 260);
+
+  --theme-shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.4);
+  --theme-shadow-md: 0 4px 14px oklch(0% 0 0 / 0.45);
+  --theme-shadow-lg: 0 12px 32px oklch(0% 0 0 / 0.5);
+  --theme-shadow-xl: 0 28px 64px oklch(0% 0 0 / 0.55);
+}

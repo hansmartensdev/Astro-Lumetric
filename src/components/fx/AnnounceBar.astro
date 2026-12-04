@@ -2,7 +2,7 @@
 /**
  * AnnounceBar: the bar above the header for launches and news.
  *
- * A gradient in the site's colour with one or two announcements side by side,
+ * A near-black strip in both modes, with one or two announcements side by side,
  * divided by a thin line. Each is one link: an optional label ("New"), a bold
  * title, a short line and an arrow. On a phone only the label and title show,
  * and only the first announcement, centred like the rest. With `closable`, a
@@ -72,10 +72,8 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
 <style>
   .fx-announce {
     position: relative;
-    color: #fff;
-    background:
-      radial-gradient(60% 140% at 50% 0%, rgb(255 255 255 / 0.14), transparent 70%),
-      linear-gradient(90deg, var(--brand-800), var(--brand-600) 50%, var(--brand-800));
+    color: oklch(96.5% 0.003 260);
+    background: oklch(9% 0.004 260);
     font-size: 14px;
   }
   .fx-announce[hidden] {
@@ -116,15 +114,18 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     flex: none;
     padding: 2px 9px;
     border-radius: 999px;
-    /* The hero's soft silver, as its heading and light button. */
-    background: oklch(94% 0.012 var(--rk-hue));
-    box-shadow: inset 0 0 0 1px oklch(82% 0.018 var(--rk-hue));
-    color: oklch(16% 0.03 var(--rk-hue));
-    font-size: 12px;
-    font-weight: 700;
+    /* The lime, with its dark text. */
+    background: var(--lime);
+    color: var(--on-lime);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .fx-announce__link b {
+    font-weight: 500;
   }
   .fx-announce__more {
-    color: rgb(255 255 255 / 0.9);
+    color: oklch(80% 0.005 260);
   }
   .fx-announce__link :global(.fx-announce__arrow) {
     flex: none;
@@ -136,7 +137,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
   .fx-announce__divider {
     width: 1px;
     height: 18px;
-    background: rgb(255 255 255 / 0.35);
+    background: rgb(255 255 255 / 0.2);
   }
   .fx-announce__close {
     position: absolute;

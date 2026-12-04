@@ -14,6 +14,10 @@ const en = {
   },
 
   meta: {
+    login: {
+      title: 'Sign in',
+      description: 'Sign in to your Lumetric account.',
+    },
     newsletter: {
       title: 'Confirm your subscription',
       description: 'Confirm that you want new posts by email.',
@@ -37,12 +41,12 @@ const en = {
     /** The demo's bar: switch it off in theme.config.mjs → announcement.show. */
     first: {
       tag: 'New',
-      title: 'Flightdeck 2.0',
-      text: 'Alerts in Slack, and a status page for every site.',
+      title: 'Astro Lumetric',
+      text: 'A free Astro theme for a software product, in two designs.',
     },
     docs: {
       title: 'Docs',
-      text: 'Set up your first site in five minutes.',
+      text: 'Make the theme yours in five minutes.',
     },
   },
 
@@ -57,6 +61,7 @@ const en = {
     features: 'Features',
     pricing: 'Pricing',
     startFree: 'Start free',
+    signIn: 'Sign in',
   },
 
   footer: {
@@ -133,194 +138,202 @@ const en = {
 
   // With theme.config.mjs → pricing off, the closing band uses these.
   home: {
-    footerTagline: 'Uptime, speed and visitors for every site you look after, on one page.',
+    footerTagline: 'Product analytics without cookies: funnels, cohorts and paths anyone on the team can read.',
     hero: {
-      badge: 'New: alerts in Slack',
-      line1: 'Know your sites are',
-      line2: 'up, fast and found',
-      lead: 'Flightdeck checks your sites every 30 seconds, measures how fast they feel to real visitors, and tells you the moment something breaks.',
+      badge: '2.4 · Funnels by plan',
+      line1: 'See where people leave,',
+      line2: 'and why they do.',
+      lead: 'Lumetric records what visitors do on your site and in your app, without cookies, and shows it as funnels, cohorts and paths anyone on the team can read.',
       primary: 'Start free',
       secondary: 'See how it works',
-      note: 'Free for one site. No card needed.',
+      note: 'Free up to 10,000 events a month. No card needed.',
     },
+    /** The 'grid' design's hero: its own heading, the label above it and
+     *  the two figures beside the buttons. The line and buttons are `hero`'s. */
+    heroGrid: {
+      badge: 'Product analytics · no cookies',
+      line1: 'Every visit counted.',
+      line2: 'Nothing sold.',
+      live: '1,284',
+      liveLabel: 'People on the demo site now',
+      conversion: '3.82%',
+      conversionLabel: 'Conversion, 7 days',
+      conversionChange: '+0.6 pt',
+      chart: 'Visitors per day · last 6 weeks',
+      chartTotal: '48,210 this week',
+      chartChange: '+12.4%',
+      weeks: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'This week'],
+    },
+    /** The dashboard under the 'stage' hero (saas/AppMock.astro). */
     mock: {
-      label: 'The Flightdeck dashboard',
-      /** The demo customer whose dashboard the mock shows. */
-      site: 'Northwind',
-      sub: '4 sites · checked every 30 seconds from 12 regions',
-      d30: '30 days',
-      d7: '7 days',
-      h24: '24 hours',
-      uptime: 'Uptime, 30 days',
-      response: 'Response time',
-      visitors: 'Visitors',
-      vitals: 'Web Vitals',
-      passing: 'Passing',
-      chartVisitors: 'Visitors',
-      chartResponse: 'Response time by day',
+      label: 'The Lumetric dashboard',
+      /** The demo site whose dashboard the mock shows. */
+      site: 'shop.example.com',
+      live: '1,284 people on the site now',
+      ranges: ['24h', '7d', '30d', '12m'],
+      kpis: [
+        { label: 'Visitors', value: '48,210', change: '+12.4%' },
+        { label: 'Conversion', value: '3.82%', change: '+0.6 pt' },
+        { label: 'Time on site', value: '2m 41s', change: '+8 s' },
+        { label: 'Bounce rate', value: '38.1%', change: '+1.2 pt' },
+      ],
+      chart: 'Visitors, this week against last',
+      funnel: 'Checkout funnel',
+      period: '7 days',
+      steps: [
+        { label: 'Product page', value: '100%' },
+        { label: 'Added to cart', value: '41%' },
+        { label: 'Checkout', value: '18%' },
+        { label: 'Paid', value: '3.8%' },
+      ],
     },
     logos: {
-      title: 'Used by teams at',
-      names: ['Northwind', 'Lumora', 'Peakline', 'Fernhill', 'Harbour', 'Quanta'],
+      title: 'Used by product teams at',
+      names: ['Northfold', 'Quaybridge', 'Larkspur', 'Tessellate', 'Fenwick & Row', 'Halcyra'],
     },
     features: {
-      eyebrow: 'Features',
-      title: 'Everything about your sites, on one page',
-      lead: 'Uptime, speed and visitors used to be three tools. Flightdeck puts them side by side, per site and per client.',
+      eyebrow: "What's in it",
+      title: 'Every question about your users,',
+      titleSoft: 'answered on one screen.',
+      lead: 'Funnels, cohorts, paths and live visitors, from one small script that weighs less than 2 kB.',
       items: [
         {
-          icon: 'activity',
-          title: 'Uptime every 30 seconds',
-          body: 'Checks from twelve regions, so one slow network never wakes you at night.',
+          icon: 'filter',
+          title: 'Funnels',
+          body: 'Pick the steps, see how many people reach each one, and split them by plan, country or device.',
         },
         {
-          icon: 'gauge',
-          title: 'Core Web Vitals',
-          body: 'LCP, INP and CLS from real visitors, per page, with the change since last week.',
+          icon: 'grid-3x3',
+          title: 'Cohorts',
+          body: 'See who comes back in week two, week four and week eight.',
         },
         {
-          icon: 'bell-ring',
-          title: 'Alerts where you are',
-          body: 'Email, Slack or a webhook, with the first error and the region it came from.',
+          icon: 'radio',
+          title: 'Live',
+          body: "Who's on the site right now, and on which page.",
         },
         {
-          icon: 'users',
-          title: 'Visitors without cookies',
-          body: 'Pages, sources and countries, counted without cookies or a banner.',
+          icon: 'route',
+          title: 'Paths',
+          body: 'The pages people visit on their way to paying, in order.',
         },
         {
-          icon: 'globe',
-          title: 'A status page per site',
-          body: 'A public page for your clients, on your own domain, updated by itself.',
+          icon: 'cookie',
+          title: 'No cookies, no banner',
+          body: 'Lumetric counts visits without cookies and stores nothing in the browser.',
         },
         {
-          icon: 'file-text',
-          title: 'Monthly reports',
-          body: 'A PDF per client with uptime, speed and visitors, sent on the first of the month.',
+          icon: 'mail',
+          title: 'A weekly email',
+          body: 'Every Monday, the week in five figures, for everyone on the team.',
         },
       ],
     },
-    alerts: {
-      eyebrow: 'Alerts',
-      title: 'Hear about it before',
-      titleHighlight: 'your client does',
-      body: 'When a site stops answering, Flightdeck checks again from two other regions. Only when they agree does it send the alert, with the error, the region and a link to the check.',
-      points: [
-        'Confirmed from three regions',
-        'Quiet hours per person',
-        'A second alert when it is fixed',
-      ],
-      items: [
-        {
-          title: 'api.northwind.io is down',
-          detail: '502 Bad Gateway · Frankfurt, London, Virginia',
-          time: '09:41',
-        },
-        {
-          title: 'shop.northwind.io is slow',
-          detail: 'LCP 3.8 s on /checkout · was 1.9 s',
-          time: '09:12',
-        },
-        {
-          title: 'api.northwind.io is up again',
-          detail: 'Down for 4 minutes',
-          time: '09:45',
-        },
+    privacy: {
+      eyebrow: 'Privacy',
+      title: 'Count people,',
+      titleSoft: 'not cookies.',
+      body: 'Lumetric works out a visit from the page, the time and a hash that changes every day. It never stores an IP address, so there is nothing to ask consent for and no banner to show.',
+      points: ['No cookies or local storage', 'No IP addresses kept', 'Data kept in the EU'],
+      /** The card beside the text: the one line to add, and what it does. */
+      snippet: 'The one line to add',
+      rows: [
+        { label: 'Cookies', value: '0' },
+        { label: 'Script size', value: '1.8 kB' },
+        { label: 'IP addresses stored', value: 'None' },
+        { label: 'Data kept in', value: 'Frankfurt' },
       ],
     },
     steps: {
       eyebrow: 'How it works',
-      title: 'Set up in five minutes',
+      title: 'Up and running',
+      titleSoft: 'in five minutes.',
       items: [
         {
-          title: 'Add your site',
-          body: 'Paste the address. Flightdeck starts checking it at once.',
+          title: 'Add the script',
+          body: 'One line in the head of your site or app. Visits start showing at once.',
         },
         {
-          title: 'Add one line',
-          body: 'The script for Web Vitals and visitors is 1 kB, with no cookies.',
+          title: 'Name your goals',
+          body: 'A sign-up, a payment, a click on a button: pick the pages or events that count.',
         },
         {
-          title: 'Choose your alerts',
-          body: 'Pick who hears about what, and where: email, Slack or a webhook.',
+          title: 'Read the funnels',
+          body: 'See where people leave, split by plan, country or device, and share the view with a link.',
         },
       ],
     },
     numbers: {
       eyebrow: 'In numbers',
-      title: 'Checking the web, around the clock',
+      title: 'Small script,',
+      titleSoft: 'large sites.',
       items: [
-        {
-          value: '12',
-          label: 'regions',
-        },
-        {
-          value: '2,880',
-          label: 'checks a day per site',
-        },
-        {
-          value: '1 kB',
-          label: 'script, no cookies',
-        },
-        {
-          value: '30 s',
-          label: 'between checks',
-        },
+        { value: '1.8 kB', label: 'script, loaded after the page' },
+        { value: '0', label: 'cookies set' },
+        { value: '2 yrs', label: 'of history on Growth' },
+        { value: '5 min', label: 'from sign-up to first visit' },
       ],
     },
     pricing: {
       eyebrow: 'Pricing',
-      title: 'Start free, grow when you need to',
-      lead: 'Every plan has uptime checks and alerts. Pay per month or per year, and cancel at any time.',
+      title: 'Start free,',
+      titleSoft: 'pay as you grow.',
+      lead: 'Every plan has funnels and live visitors. Pay per month or per year, and cancel at any time.',
       compare: 'Compare the plans',
     },
     quotes: {
       eyebrow: 'What people say',
-      title: 'Studios and shops use it every day',
+      title: 'Product teams',
+      titleSoft: 'read it every day.',
       items: [
         {
-          quote: 'We had three monitoring tools and a spreadsheet. Now we have one page per client, and the clients read it themselves.',
-          name: 'Mara Jensen',
-          role: 'Studio lead, Fernhill',
+          quote: 'We dropped the cookie banner the week we moved to Lumetric. Sign-ups went up, and we still see every step of the funnel.',
+          name: 'Priya Natarajan',
+          role: 'Head of product, Northfold',
         },
         {
-          quote: 'The Web Vitals per page showed us the one template that made the whole shop slow. Fixed in an afternoon.',
-          name: 'Tom Okafor',
-          role: 'Developer, Peakline',
+          quote: 'The cohort view showed us that people who invite a teammate in week one stay. We built the onboarding around it.',
+          name: 'Jonas Weber',
+          role: 'Founder, Tessellate',
         },
         {
-          quote: 'The status page answered our clients before they emailed us. That alone pays for the plan.',
-          name: 'Lina Berg',
-          role: 'Founder, Harbour',
+          quote: 'Our designers read the paths themselves now. Nobody asks me for a report on Monday any more.',
+          name: 'Elise Moreau',
+          role: 'Data lead, Larkspur',
         },
       ],
     },
     faq: {
       eyebrow: 'Questions',
-      title: 'Questions and answers',
+      title: 'Questions',
+      titleSoft: 'and answers.',
       items: [
         {
           question: 'Is there a free plan?',
-          answer: 'Yes. Starter is free for one site, with checks every five minutes and email alerts.',
+          answer: 'Yes. Free covers one site and 10,000 events a month, with funnels, live visitors and 30 days of history.',
         },
         {
-          question: 'Do I need a cookie banner for the visitor counts?',
-          answer: 'No. Flightdeck counts visits without cookies and without storing anything in the browser.',
+          question: 'Do I need a cookie banner?',
+          answer: 'No. Lumetric sets no cookies, stores nothing in the browser and keeps no IP addresses.',
+        },
+        {
+          question: 'What counts as an event?',
+          answer: 'A page view, or a custom event you send, such as a sign-up or a click on a button.',
         },
         {
           question: 'Can I cancel at any time?',
-          answer: 'Yes. Cancelling stops the next payment, and your sites stay on Starter.',
+          answer: 'Yes. Cancelling stops the next payment, and your sites move to Free.',
         },
         {
           question: 'Where is my data kept?',
-          answer: 'In the EU, on servers in Frankfurt and Amsterdam.',
+          answer: 'In the EU, on servers in Frankfurt.',
         },
       ],
     },
     closing: {
       eyebrow: 'Start today',
-      title: 'Your sites, watched while you sleep',
-      lead: 'Flightdeck checks your sites from twelve regions and tells you the moment one breaks.',
+      title: 'See your first funnel this afternoon',
+      lead: 'Add one line to your site and Lumetric shows where people leave, without a cookie banner.',
       primary: 'Start free',
       secondary: 'Read the docs',
     },
@@ -328,18 +341,23 @@ const en = {
 
   /** The pictures in the features' cards (saas/Bento.astro). */
   bento: {
-    topPages: 'Top pages this week',
-    visitors: 'Visitors',
-    statusAll: 'All systems up',
-    parts: ['Website', 'API', 'Checkout'],
-    /** The alert in the "Alerts" card. */
-    alertDown: 'api.northwind.io is down',
-    alertDetail: 'Timeout after 10 s, seen from Frankfurt and Ashburn',
-    alertUp: 'api.northwind.io is up again after 4 min',
-    alertNow: 'now',
-    /** The report in the "Monthly reports" card. */
-    reportTitle: 'Northwind, November',
-    reportRows: ['Uptime', 'LCP, median', 'Visitors'],
+    funnel: ['Signed up', 'Created a project', 'Invited a teammate'],
+    funnelValues: ['100%', '64%', '29%'],
+    weeks: ['Week 1', 'Week 2', 'Week 4', 'Week 8'],
+    weekValues: ['100%', '58%', '41%', '33%'],
+    live: '1,284',
+    liveLabel: 'People in the last 5 minutes',
+    paths: ['/', '/pricing', '/signup', 'paid'],
+    /** The pages in the 'grid' design's Live cell. */
+    pages: ['/pricing', '/blog/funnels', '/', '/docs'],
+    pageValues: ['312', '207', '188', '96'],
+    cookies: 'Cookies set',
+    storage: 'Local storage',
+    banner: 'Consent banner',
+    none: 'None',
+    mailSubject: 'Your week on shop.example.com',
+    mailRows: ['Visitors', 'Sign-ups', 'Conversion'],
+    mailValues: ['48,210', '1,842', '3.82%'],
   },
 
   plans: {
@@ -349,40 +367,40 @@ const en = {
     free: 'for ever',
     items: [
       {
-        name: 'Starter',
+        name: 'Free',
         lead: 'For one site and a side project.',
         cta: 'Start free',
         monthly: '€0',
         yearly: '€0',
-        features: ['1 site', 'Checks every 5 minutes', 'Email alerts', '7 days of history'],
+        features: ['1 site', '10,000 events a month', 'Funnels and live visitors', '30 days of history'],
       },
       {
-        name: 'Team',
-        lead: 'For a studio with a handful of client sites.',
-        cta: 'Try Team for 14 days',
-        monthly: '€19',
-        yearly: '€190',
+        name: 'Growth',
+        lead: 'For a product team with a site and an app.',
+        cta: 'Try Growth for 14 days',
+        monthly: '€29',
+        yearly: '€290',
         features: [
           '10 sites',
-          'Checks every 30 seconds',
-          'Slack and email alerts',
-          'Web Vitals and visitors',
-          'A status page per site',
-          '1 year of history',
+          '500,000 events a month',
+          'Cohorts and paths',
+          'Custom events and goals',
+          'A weekly email for the team',
+          '2 years of history',
         ],
       },
       {
-        name: 'Agency',
-        lead: 'For agencies that look after many sites.',
+        name: 'Scale',
+        lead: 'For companies with many products.',
         cta: 'Get in touch',
-        monthly: '€59',
-        yearly: '€590',
+        monthly: '€99',
+        yearly: '€990',
         features: [
-          '50 sites',
-          'Everything in Team',
-          'Status pages on your own domain',
-          'Reports for clients',
-          'Unlimited team members',
+          'Unlimited sites',
+          '5 million events a month',
+          'Everything in Growth',
+          'Single sign-on',
+          'Export to your warehouse',
         ],
       },
     ],
@@ -677,6 +695,19 @@ const en = {
 
   /** The Contact page (views/ContactView.astro): the form beside the other
    *  channels. One person answers, so it never says "we". */
+  /** The sign-in page (views/LoginView.astro). */
+  login: {
+    eyebrow: 'Welcome back',
+    title: 'Sign in',
+    lead: 'Use the email address and password you signed up with.',
+    email: 'Email address',
+    password: 'Password',
+    submit: 'Sign in',
+    noAccount: 'No account yet?',
+    startFree: 'Start free',
+    notConnected: "Sign-in isn't connected on this site yet, so this form sends nothing.",
+  },
+
   contact: {
     hero: {
       badge: 'Contact',

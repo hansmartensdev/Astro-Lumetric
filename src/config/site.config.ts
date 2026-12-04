@@ -51,7 +51,7 @@ export interface SiteConfig {
     logo: {
       alt: string;
       /** true: the first letter of `name` in a badge (logo and favicon); a
-       *  gauge while `name` is still "Astro Flightdeck".
+       *  bar chart while `name` is still "Astro Lumetric".
        *  false: your own logo files from src/assets/branding/ and your own
        *  public/favicon.svg. */
       letter: boolean;
@@ -71,9 +71,9 @@ export interface SiteConfig {
 }
 
 const siteConfig: SiteConfig = {
-  name: 'Astro Flightdeck',
+  name: 'Astro Lumetric',
   description: 'A free Astro 7 theme for a software product: a homepage, pricing, docs and a blog.',
-  url: SITE_URL || 'https://astro-flightdeck.vercel.app',
+  url: SITE_URL || 'https://astro-lumetric.vercel.app',
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',
   author: 'Hans Martens',
@@ -93,21 +93,21 @@ const siteConfig: SiteConfig = {
   },
   // Branding. The logo is the first letter of `name` in a badge in the
   // site's colour, and so is the favicon (drawn when the site builds).
-  // While `name` is still "Astro Flightdeck" the badge shows a gauge instead. For
+  // While `name` is still "Astro Lumetric" the badge shows a bar chart instead. For
   // your own logo: set `letter` to false, put your SVG files in
   // src/assets/branding/ (logo-full.svg and logo-full-dark.svg, with the
   // name in them) and your own icon in public/favicon.svg.
   branding: {
     logo: {
-      alt: 'Astro Flightdeck',
+      alt: 'Astro Lumetric',
       letter: true,
     },
     favicon: {
       svg: '/favicon.svg',
     },
     colors: {
-      // The site's colour (theme.config.mjs → color), for the browser and the share images.
-      themeColor: colorHex[settings.color][600],
+      // The site's lime, for the browser and the share images.
+      themeColor: colorHex.lime,
       backgroundColor: '#ffffff',
     },
   },

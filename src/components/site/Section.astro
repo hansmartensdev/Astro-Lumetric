@@ -1,20 +1,20 @@
 ---
 /**
- * Section: Astro Rocket 2.7's section, the same on every page. Full width,
- * the same space above and below, and one of the two page backgrounds, which sections take in turns (the zebra). Inside, one width:
- * max-w-6xl. The same in dark and light mode: only the colour tokens differ.
+ * Section: a part of the page below the hero, the same on every page. Inside,
+ * one width: max-w-6xl.
  *
- * The zebra, in both modes: a 'default' section is the page's own
- * background, a 'secondary' one the second background (--rk-alt in
- * theme.css, a quiet shade with a hint of the site's colour). Nothing moves
- * or glows behind them, and no line between them: the change of background
- * is the border.
+ * stage  Sections sit on the page's own ground with room between them.
+ * grid   Each section starts with a fine rule across the ruled column, and
+ *        its heading (SectionHead) has a numbered label on that rule.
+ *
+ * `tone` is kept for pages written for Astro Rocket's zebra: 'secondary' gives
+ * the section the second background in 'stage'; 'grid' keeps one ground.
  */
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
 
 interface Props extends HTMLAttributes<'section'> {
-  /** 'default' is the page background, 'secondary' the other one. */
+  /** 'default' is the page's ground, 'secondary' the second background. */
   tone?: 'default' | 'secondary';
   /** Classes for the inner column. */
   inner?: string;
@@ -23,17 +23,45 @@ interface Props extends HTMLAttributes<'section'> {
 const { tone = 'default', inner = 'flex flex-col gap-8', class: className, ...attrs } = Astro.props;
 ---
 
-<section
-  class={cn(
-    'relative z-10 py-[var(--space-section-md)]',
-    'rk-section',
-    tone === 'secondary' ? 'rk-section--alt bg-[var(--rk-alt)]' : 'bg-transparent',
-    className,
-  )}
-  {...attrs}
->
-  <div class={cn('mx-auto max-w-6xl px-6', inner)}>
+<section class={cn('rk-section relative z-10', tone === 'secondary' && 'rk-section--alt', className)} {...attrs}>
+  <div class={cn('rk-section__inner mx-auto max-w-6xl px-6', inner)}>
     <slot />
   </div>
 </section>
 
+<style is:global>
+  .rk-section {
+    padding-block: var(--space-section-md);
+  }
+  [data-design='stage'] .rk-section--alt {
+    background: var(--color-background-secondary);
+  }
+  /* Grid: the rule, and the room under it. A section whose heading carries
+     the label starts right on the rule; any other gets room above. */
+  [data-design='grid'] .rk-section {
+    padding-top: 0;
+  }
+  [data-design='grid'] .rk-section__inner {
+    border-top: 1px solid var(--color-border);
+    max-width: none;
+    width: var(--grid-w);
+    padding-inline: 32px;
+  }
+  [data-design='grid'] .rk-section__inner:not(:has(> .sh:first-child)) {
+    padding-top: 48px;
+  }
+  /* Under a hero that ends in its own rule, the section doesn't draw a
+     second one. */
+  [data-design='grid'] .rk-hero:has(.rk-hero__row) + .rk-section > .rk-section__inner {
+    border-top: 0;
+  }
+  @media (max-width: 639px) {
+    [data-design='grid'] .rk-section__inner {
+      padding-inline: 20px;
+    }
+  }
+  /* Grid numbers its section labels in order down the page: 01, 02 … */
+  [data-design='grid'] main {
+    counter-reset: rk-section;
+  }
+</style>

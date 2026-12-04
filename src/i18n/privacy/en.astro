@@ -18,8 +18,7 @@
  *                  ever set, this page must say so.
  *   storage        localStorage: the light/dark choice (theme), a closed
  *                  announcement bar unless announcement.closable is false,
- *                  and with theme.config → colorSwitch the chosen colour
- *                  (color); no cookies
+ *                  no cookies
  *   fonts          self-hosted through Astro's Fonts API
  *
  * Read the whole text before you publish it, and change what doesn't match
@@ -39,6 +38,9 @@ const mail = `mailto:${siteConfig.email}`;
 const comments = settings.comments.enabled ? settings.comments.provider : undefined;
 // The bar's close button keeps a closed bar in the browser; with closable: false
 // there's no button and nothing is kept.
+// The app's sign-in address, when the sign-in form posts there
+// (theme.config.mjs → signIn).
+const signInHost = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).host : '';
 const barClosable = settings.announcement.show && settings.announcement.closable !== false;
 ---
 
@@ -106,6 +108,15 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   answer you.
 </p>
 
+{signInHost && (
+  <>
+    <h2>Signing in</h2>
+    <p>
+      The sign-in form sends the email address and password you type straight to the app's own sign-in service at {signInHost}. This website doesn't receive or keep them.
+    </p>
+  </>
+)}
+
 <h2>Visits</h2>
 <p>
   This website doesn't use analytics. It doesn't count or follow visitors, and there are no
@@ -131,11 +142,6 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   <p>
     If you close the bar at the top of the page, your browser remembers that too, so the bar stays
     closed. That stays on your device as well, and you can delete it the same way.
-  </p>
-)}
-{settings.colorSwitch && (
-  <p>
-    If you choose a colour with the dots at the bottom of the page, your browser remembers it in the same way, so the next page opens in that colour.
   </p>
 )}
 <p>

@@ -1,32 +1,134 @@
 ---
 /**
- * SectionHead: Astro Rocket 2.7's section heading, the same on every page.
- * Centred: a brand pill with an icon, the heading, and one line under it.
+ * SectionHead: a section's heading, the same on every page. Left-aligned: a
+ * small label, the heading (with an optional grey second half, `soft`) and
+ * one line under it. Anything in the `action` slot (a link such as "All
+ * stories") sits on the right.
+ *
+ * stage  The label in lime capitals above the heading.
+ * grid   The label on the section's rule, numbered in order down the page
+ *        (01 — FEATURES), with the action at the other end of the rule.
  */
-import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { settings } from '@/config/theme.config.mjs';
 
 interface Props {
-  /** The pill above the heading; leave both out for a heading on its own. */
+  /** Kept for Astro Rocket's pages; the label shows no icon. */
   icon?: string;
+  /** The small label above the heading. */
   badge?: string;
   title: string;
+  /** The heading's grey second half. */
+  soft?: string;
   lead?: string;
   id?: string;
+  /** Centred, for a section that stands on its own (stage only). */
+  center?: boolean;
 }
 
-const { icon, badge, title, lead, id } = Astro.props;
+const { badge, title, soft, lead, id, center = false } = Astro.props;
+const grid = settings.design === 'grid';
+const hasAction = Astro.slots.has('action');
 ---
 
-<div class="flex flex-col items-center gap-4 text-center" data-reveal>
-  <div class="flex flex-col items-center gap-6">
-    {badge && (
-      <Badge variant="brand" pill>
-        {icon && <Icon name={icon} size="sm" />}
-        {badge}
-      </Badge>
-    )}
-    <h2 id={id} class="font-display text-3xl font-bold text-balance text-foreground md:text-4xl">{title}</h2>
+<div class:list={['sh', grid ? 'sh--grid' : 'sh--stage', center && !grid && 'sh--center', !badge && 'sh--bare']} data-reveal>
+  {grid ? (
+    <div class="sh__rule label-mono">
+      <span class="sh__label">{badge}</span>
+      {hasAction && <span class="sh__action"><slot name="action" /></span>}
+    </div>
+  ) : (
+    badge && <p class="sh__kicker label-mono">{badge}</p>
+  )}
+  <div class="sh__main">
+    <div>
+      <h2 id={id} class="sh__title">{title}{soft && <> <span class="text-soft">{soft}</span></>}</h2>
+      {lead && <p class="sh__lead">{lead}</p>}
+    </div>
+    {!grid && hasAction && <div class="sh__action"><slot name="action" /></div>}
   </div>
-  {lead && <p class="mx-auto max-w-2xl text-lg text-balance text-foreground-muted">{lead}</p>}
 </div>
+
+<style>
+  .sh__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--color-foreground);
+    text-wrap: balance;
+  }
+  .sh__lead {
+    margin-top: 18px;
+    max-width: 38rem;
+    color: var(--color-foreground-muted);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .sh__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+  .sh__action :global(a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-foreground);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-border-strong);
+  }
+  .sh__action :global(a:hover) {
+    text-decoration-color: currentColor;
+  }
+
+  /* Stage */
+  .sh--stage .sh__kicker {
+    margin-bottom: 16px;
+    color: var(--lime-ink);
+  }
+  .sh--stage .sh__title {
+    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+    max-width: 22ch;
+  }
+  .sh--center {
+    text-align: center;
+  }
+  .sh--center .sh__main {
+    justify-content: center;
+  }
+  .sh--center .sh__title,
+  .sh--center .sh__lead {
+    margin-inline: auto;
+  }
+
+  /* Grid */
+  .sh--grid .sh__rule {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px;
+    color: var(--color-foreground-subtle);
+  }
+  .sh--grid .sh__label::before {
+    counter-increment: rk-section;
+    content: counter(rk-section, decimal-leading-zero) ' — ';
+    color: var(--lime-ink);
+  }
+  .sh--grid .sh__action :global(a) {
+    font-size: 0.75rem;
+  }
+  .sh--grid .sh__main {
+    padding-block: 28px 16px;
+  }
+  .sh--grid .sh__title {
+    font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+    letter-spacing: -0.05em;
+    max-width: 20ch;
+  }
+</style>

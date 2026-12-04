@@ -17,6 +17,9 @@ const mail = `mailto:${siteConfig.email}`;
 const comments = settings.comments.enabled ? settings.comments.provider : undefined;
 // The bar's close button keeps a closed bar in the browser; with closable: false
 // there's no button and nothing is kept.
+// The app's sign-in address, when the sign-in form posts there
+// (theme.config.mjs → signIn).
+const signInHost = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).host : '';
 const barClosable = settings.announcement.show && settings.announcement.closable !== false;
 ---
 
@@ -89,6 +92,15 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   je te antwoorden.
 </p>
 
+{signInHost && (
+  <>
+    <h2>Inloggen</h2>
+    <p>
+      Het inlogformulier stuurt het e-mailadres en wachtwoord die je invult rechtstreeks naar de eigen inlogdienst van de app, op {signInHost}. Deze website ontvangt en bewaart ze niet.
+    </p>
+  </>
+)}
+
 <h2>Bezoeken</h2>
 <p>
   Deze website gebruikt geen analytics. Ze telt of volgt geen bezoekers, en er staan geen trackers
@@ -110,11 +122,6 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   dezelfde modus opent. De keuze blijft op je apparaat en wordt niet naar mij of iemand anders
   gestuurd. Je verwijdert hem door de gegevens van deze website in je browser te wissen.
 </p>
-{settings.colorSwitch && (
-  <p>
-    Als je met de bolletjes onderaan de pagina een kleur kiest, onthoudt je browser die op dezelfde manier, zodat de volgende pagina in die kleur opent.
-  </p>
-)}
 {barClosable && (
   <p>
     Als je de balk bovenaan de pagina sluit, onthoudt je browser dat ook, zodat de balk gesloten
