@@ -58,11 +58,6 @@ const headings = all.filter((h) => h.depth === 2 || h.depth === 3);
     background: var(--color-card);
     font-size: 14px;
   }
-  /* In dark mode the card's edge is in the site's colour, so the table of
-     contents stands out from the dark page. */
-  :global(.dark) .toc {
-    border-color: color-mix(in oklch, var(--brand-500) 55%, transparent);
-  }
   .toc--aside {
     position: sticky;
     top: calc(var(--sw-nav-h, 72px) + 24px);
@@ -102,8 +97,8 @@ const headings = all.filter((h) => h.depth === 2 || h.depth === 3);
     color: var(--color-foreground);
   }
   .toc a[aria-current='true'] {
-    border-left-color: var(--brand-500);
-    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
+    border-left-color: var(--lime-ink);
+    background: color-mix(in oklch, var(--lime) 14%, transparent);
     color: var(--color-foreground);
     font-weight: 600;
   }

@@ -10,18 +10,42 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 | Setting | What it does |
 |---------|--------------|
 | `language` | `'en'`, `'es'`, `'fr'` or `'nl'`: the language of the whole site. See [Languages](/docs/languages/). |
-| `color` | `'blue'` (the default) or `'violet'`: the site's colour. See [Colour, fonts and logo](/docs/look/). |
-| `colorSwitch` | `true` shows two dots in the footer for visitors to choose blue or violet; `false` keeps the one colour. The demo has it on. |
+| `design` | `'stage'` (the default) or `'grid'`: two designs of the same site. Restart `pnpm dev` after changing it. See [Designs and colours](/docs/look/). |
+| `signIn` | `show` and `action`: the Sign in link and the `/login/` page. See [Sign in](#sign-in) below. |
 | `projects` | `false` removes the customer stories at `/customers/` and their links in the menus and the footer. See [Customer stories](/docs/projects/). |
 | `docs` | `false` removes these docs and the links to them in the header's menu and the footer, and the homepage's closing band links to the blog instead. The announcement bar's link to `/docs/` stays until you take it out of `announcement.items`. The docs are for the theme's demo; turn them off on your own site, or write your product's own docs in their place. |
-| `docsGroups` | The docs' groups, in the order the sidebar shows them. Each page in `src/content/docs/` names its group in `group`; a page with a group that isn't in the list stops the build. |
-| `motion` | `false` turns the animations off. See [The page, the cards and the animations](/docs/light/). |
-| `newsletter` | `false` removes the newsletter signup under each blog post. |
-| `readingProgress` | `false` removes the reading bar from blog posts. |
-| `backToTop` | `false` removes the round button in the bottom-right corner that goes back to the top, with a ring that fills as the page scrolls. |
-| `comments` | Comments under posts, from Giscus or Artalk. See [Posts](/docs/posts/). |
+| `docsGroups` | The docs' groups, in the order the sidebar shows them. Each page in `src/content/docs/` names its group in `group`; a page with a group that isn't in the list stops the build, and a group with no pages doesn't show. |
 | `showcase` | `false` removes the [components page](/components/) and the footer's "The theme" links from the built site. `pnpm dev` still shows the page. |
+| `motion` | `false` turns the animations off. See [Effects and animations](/docs/light/). |
+| `readingProgress` | `false` removes the thin lime bar along the top of the window that fills as a reader goes through a blog post. |
+| `backToTop` | `false` removes the round button in the bottom-right corner that goes back to the top. It shows once the page has scrolled 400px, with a ring that fills as the page scrolls. |
+| `newsletter` | `false` removes the newsletter signup under each blog post, and its part of the privacy page. See [Forms](/docs/forms/). |
+| `comments` | Comments under posts, from Giscus or Artalk. See [Posts](/docs/posts/). |
 | `announcement` | The bar above the header. See [The header and the bar](/docs/header-and-bar/). |
+
+There's no colour setting: the site has one set of colours, with a lime accent, in `src/styles/themes/lime.css`. [Designs and colours](/docs/look/) says how to change it.
+
+## Sign in
+
+`signIn` is for the people who use your product: a "Sign in" link in the header and the phone menu, and a sign-in page at `/login/` with an email address and password form (`src/views/LoginView.astro`, its words under `login` in the translations).
+
+```js
+signIn: { show: true, action: '' },
+```
+
+| Field | What it does |
+|-------|--------------|
+| `show` | `false` removes the link, the phone menu's button and the page. |
+| `action` | The full address of your app's own sign-in endpoint, such as `'https://app.example.com/session'`. The form posts `email` and `password` there; the site itself never receives or keeps them. |
+
+The site can't sign anyone in by itself. Without an `action` (`''`, as in the demo), the form's fields are switched off, so it sends nothing, and a note under it says sign-in isn't connected yet.
+
+With an `action`, two more things follow it when the site builds:
+
+- the Content Security Policy's `form-action` allows that address's origin beside the site's own (`astro.config.mjs`), so the browser lets the form post there;
+- the privacy page gets a section, "Signing in", that names the address's host and says the site doesn't receive or keep what's typed (`src/i18n/privacy/<language>.astro`).
+
+`action` has to be a full address that starts with `https://`: the build reads its origin from it.
 
 ## Turning a page off
 

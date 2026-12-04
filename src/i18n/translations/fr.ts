@@ -6,7 +6,7 @@ import type { SiteStrings } from './en';
 
 const fr: SiteStrings = {
   site: {
-    tagline: 'Disponibilité, vitesse et visiteurs de vos sites',
+    tagline: 'Analyse produit sans cookies',
   },
   meta: {
     login: {
@@ -19,15 +19,15 @@ const fr: SiteStrings = {
     },
     contact: {
       title: 'Contact',
-      description: "Des questions sur Flightdeck, ses formules ou un essai pour votre agence ? Envoyez un message et recevez une réponse sous un jour ouvré.",
+      description: "Des questions sur Lumetric, ses offres ou un essai de Growth ? Envoyez un message et recevez une réponse sous un jour ouvré.",
     },
     home: {
-      title: 'Disponibilité, vitesse et visites de vos sites',
-      description: 'Flightdeck vérifie vos sites toutes les 30 secondes, mesure leur rapidité pour les vrais visiteurs et vous prévient dès que quelque chose casse.',
+      title: 'Analyse produit sans cookies',
+      description: "Lumetric montre où les gens quittent votre site et votre app sous forme d'entonnoirs, de cohortes et de parcours, sans cookies ni bandeau de consentement.",
     },
     pricing: {
       title: 'Tarifs',
-      description: "Commencez gratuitement avec un site. Chaque formule comprend les vérifications et les alertes ; payez au mois ou à l'année.",
+      description: "Commencez gratuitement avec un site et 10 000 événements par mois. Chaque offre inclut les entonnoirs et les visiteurs en direct ; payez au mois ou à l'année.",
     },
   },
   announcement: {
@@ -49,16 +49,13 @@ const fr: SiteStrings = {
     getInTouch: 'Me contacter',
     projects: 'Clients',
     services: 'Services',
-    github: 'Astro Flightdeck sur GitHub',
+    github: 'Astro Lumetric sur GitHub',
     features: 'Fonctionnalités',
     pricing: 'Tarifs',
     startFree: 'Commencer gratuitement',
     signIn: 'Connexion',
   },
   footer: {
-    /** The colour switch (site/ColorSwitch.astro). */
-    colour: 'Couleur',
-    colours: { blue: 'Bleu', violet: 'Violet' },
     backToTop: 'Retour en haut',
     creditWith: 'Réalisé avec',
     creditBy: 'par',
@@ -93,7 +90,7 @@ const fr: SiteStrings = {
     done: 'Abonnement confirmé',
     doneText: 'Merci. Vous recevrez un e-mail à chaque nouvel article publié.',
     expired:
-      "Ce lien a expiré ou n'est pas valide. Abonnez-vous à nouveau en bas de n'importe quelle page pour recevoir un nouveau lien.",
+      "Ce lien a expiré ou n'est pas valide. Abonnez-vous à nouveau sous n'importe quel article du blog pour recevoir un nouveau lien.",
     failed: "Une erreur s'est produite. Veuillez réessayer plus tard.",
     busy: 'Trop de tentatives depuis votre connexion. Veuillez réessayer dans une minute.',
     back: 'Retour au blog',
@@ -382,99 +379,40 @@ const fr: SiteStrings = {
 
   pricingPage: {
     badge: 'Tarifs',
-    line1: 'Des formules simples,',
-    line2: 'sans surprises',
-    lead: "Commencez gratuitement avec un site. Chaque formule comprend les vérifications et les alertes ; payez au mois ou à l'année et résiliez quand vous voulez.",
+    line1: 'Des offres qui grandissent',
+    line2: 'avec votre produit',
+    lead: "Commencez gratuitement avec un site et 10 000 événements par mois. Chaque offre inclut les entonnoirs et les visiteurs en direct ; payez au mois ou à l'année et résiliez quand vous voulez.",
     billing: 'Facturation',
     monthly: 'Mensuel',
     yearly: 'Annuel',
     yearlyNote: '2 mois offerts',
     closing: {
       eyebrow: 'Pas encore sûr ?',
-      title: 'Essayez Team gratuitement pendant 14 jours',
-      lead: 'Toutes les fonctions de Team pendant 14 jours. À la fin, choisissez une formule ou restez sur Starter.',
+      title: 'Essayez Growth gratuitement pendant 14 jours',
+      lead: 'Toutes les fonctions de Growth pendant 14 jours. À la fin, choisissez une offre ou restez sur Free.',
       primary: "Commencer l'essai",
       secondary: 'Poser une question',
     },
+    /** The table under the plans: one row per feature, one column per plan
+     *  (free, growth, scale). '+' shows a check, '-' a dash. */
     compare: {
       eyebrow: 'Comparer',
-      title: 'Ce que comprend chaque formule',
+      title: 'Ce que comprend chaque offre',
       feature: 'Fonctionnalité',
       included: 'Inclus',
       notIncluded: 'Non inclus',
       rows: [
-        {
-          label: 'Sites',
-          starter: '1',
-          team: '10',
-          agency: '50',
-        },
-        {
-          label: 'Délai entre deux vérifications',
-          starter: '5 minutes',
-          team: '30 secondes',
-          agency: '30 secondes',
-        },
-        {
-          label: 'Régions',
-          starter: '3',
-          team: '12',
-          agency: '12',
-        },
-        {
-          label: 'Alertes par e-mail',
-          starter: '+',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Slack et webhooks',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Core Web Vitals',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Visites sans cookies',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Pages de statut',
-          starter: '-',
-          team: '1 par site',
-          agency: '1 par site',
-        },
-        {
-          label: 'Pages de statut sur votre domaine',
-          starter: '-',
-          team: '-',
-          agency: '+',
-        },
-        {
-          label: 'Rapports mensuels pour les clients',
-          starter: '-',
-          team: '-',
-          agency: '+',
-        },
-        {
-          label: 'Historique',
-          starter: '7 jours',
-          team: '1 an',
-          agency: '2 ans',
-        },
-        {
-          label: "Membres de l'équipe",
-          starter: '1',
-          team: '5',
-          agency: 'Illimités',
-        },
+        { label: 'Sites et apps', free: '1', growth: '10', scale: 'Illimités' },
+        { label: 'Événements par mois', free: '10 000', growth: '500 000', scale: '5 millions' },
+        { label: 'Historique', free: '30 jours', growth: '2 ans', scale: '2 ans' },
+        { label: 'Entonnoirs et visiteurs en direct', free: '+', growth: '+', scale: '+' },
+        { label: "Sans cookies, données conservées dans l'UE", free: '+', growth: '+', scale: '+' },
+        { label: 'Cohortes et parcours', free: '-', growth: '+', scale: '+' },
+        { label: 'Événements et objectifs personnalisés', free: '-', growth: '+', scale: '+' },
+        { label: "Un e-mail hebdomadaire pour l'équipe", free: '-', growth: '+', scale: '+' },
+        { label: "Membres de l'équipe", free: '1', growth: '10', scale: 'Illimités' },
+        { label: 'Authentification unique (SSO)', free: '-', growth: '-', scale: '+' },
+        { label: 'Export vers votre entrepôt de données', free: '-', growth: '-', scale: '+' },
       ],
     },
   },
@@ -482,19 +420,10 @@ const fr: SiteStrings = {
   closingContact: {
     eyebrow: "Commencez aujourd'hui",
     title: 'Votre premier site est gratuit',
-    lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs.',
+    lead: 'Ajoutez une ligne à votre site et voyez votre premier entonnoir cet après-midi.',
     primary: 'Commencer gratuitement',
     secondary: 'Poser une question',
-    points: ['Gratuit pour un site', 'Sans carte bancaire', 'Prêt en cinq minutes'],
-    panel: {
-      status: 'Tout fonctionne',
-      period: '30 derniers jours',
-      sites: [
-        { name: 'northwind.io', uptime: '100%' },
-        { name: 'api.northwind.io', uptime: '99.98%' },
-        { name: 'shop.northwind.io', uptime: '99.99%' },
-      ],
-    },
+    points: ["Gratuit jusqu'à 10 000 événements", 'Sans carte bancaire', 'Pas de bandeau cookies'],
   },
   projectsPage: {
     readMore: 'Lire l\'histoire',
@@ -510,12 +439,12 @@ const fr: SiteStrings = {
       label: '{title} : images',
     },
     title: 'Clients',
-    description: 'Comment studios, boutiques et équipes logicielles utilisent Flightdeck : histoires de clients.',
+    description: 'Comment équipes produit, boutiques et studios utilisent Lumetric : histoires de clients.',
     heroBadge: 'Histoires de clients',
-    heroDescription: 'Comment studios, boutiques et équipes logicielles gardent leurs sites en ligne et rapides.',
+    heroDescription: "Comment équipes produit, boutiques et studios découvrent où les gens partent, et ce qu'ils ont changé.",
     tags: 'Histoires par sujet',
     pageTitle: 'Clients — Page {page}',
-    pageDescription: 'Page {page} sur {total} — comment studios, boutiques et équipes logicielles utilisent Flightdeck.',
+    pageDescription: 'Page {page} sur {total} — comment équipes produit, boutiques et studios utilisent Lumetric.',
     pageBadge: 'Page {page} sur {total}',
     pagination: 'Plus de pages d\'histoires',
     tagTitle: '#{tag} — Clients',
@@ -538,13 +467,13 @@ const fr: SiteStrings = {
     cta: {
       badge: 'Commencez aujourd\'hui',
       heading: 'Votre premier site est gratuit',
-      lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs.',
+      lead: 'Ajoutez une ligne à votre site et voyez votre premier entonnoir cet après-midi.',
       primary: 'Commencer gratuitement',
       secondary: 'Poser une question',
     },
     closing: {
       heading: 'Votre premier site est gratuit',
-      lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs.',
+      lead: 'Ajoutez une ligne à votre site et voyez votre premier entonnoir cet après-midi.',
     },
     categories: {
       all: 'Tous',
@@ -574,16 +503,16 @@ const fr: SiteStrings = {
   blogPage: {
     readMore: 'Lire l\'article',
     description:
-      "Le blog d'Astro Flightdeck : des guides pratiques pour installer, configurer et construire avec le thème.",
+      "Le blog d'Astro Lumetric : des guides pratiques pour installer, configurer et construire avec le thème.",
     heroBadge: 'Tous les articles',
     heroDescription:
-      "Tout ce qu'il faut savoir sur Astro Flightdeck, expliqué dans des guides pratiques.",
+      "Tout ce qu'il faut savoir sur Astro Lumetric, expliqué dans des guides pratiques.",
     featured: 'À la une',
     allPosts: 'Tous les articles',
     newestPosts: 'Articles les plus récents',
     pageTitle: 'Blog — Page {page}',
     pageDescription:
-      'Page {page} sur {total} — des guides pratiques pour installer, configurer et construire avec Astro Flightdeck.',
+      'Page {page} sur {total} — des guides pratiques pour installer, configurer et construire avec Astro Lumetric.',
     pageBadge: 'Page {page} sur {total}',
     pagination: "Plus de pages d'articles",
     tags: 'Articles par thème',
@@ -597,7 +526,7 @@ const fr: SiteStrings = {
     toc: 'Sur cette page',
     cta: {
       badge: 'Démarrer',
-      heading: 'Nouveau sur Astro Flightdeck ?',
+      heading: 'Nouveau sur Astro Lumetric ?',
       lead: 'Le premier guide installe le thème, le lance sur votre ordinateur et le met en ligne.',
       button: 'Lire le guide',
     },
@@ -610,26 +539,26 @@ const fr: SiteStrings = {
   },
   about: {
     title: 'À propos',
-    description: "Pourquoi Flightdeck existe, les principes qu'il suit et comment il a grandi.",
+    description: "Pourquoi Lumetric existe, les principes qu'il suit et comment il a grandi.",
     hero: {
-      badge: 'À propos de Flightdeck',
-      line1: 'Fait par des gens qui',
-      line2: "s'occupent de sites web",
-      lead: "Flightdeck est né comme l'outil dont une petite agence web avait besoin pour les sites de ses clients. Aujourd'hui, il surveille les sites d'équipes de toutes tailles.",
+      badge: 'À propos de Lumetric',
+      line1: 'Des analyses que',
+      line2: 'tout le monde peut lire',
+      lead: "Lumetric est né comme la page qu'une petite équipe produit avait créée pour elle-même. Aujourd'hui, des équipes produit de toutes tailles l'utilisent pour voir où les gens partent.",
     },
     story: {
       eyebrow: "L'histoire",
-      title: 'Trois outils sur une seule page',
+      title: 'Une question, chaque lundi',
       body: [
-        "En 2023, une petite agence s'occupait de quarante sites clients avec trois outils : un pour la disponibilité, un pour la vitesse et un pour les visiteurs. Un site en panne voulait dire vérifier les trois.",
-        "Flightdeck les a mis côte à côte, par site et par client, et a envoyé une seule alerte avec tout dedans. Les clients de l'agence l'ont ensuite demandé à leur tour.",
-        "Aujourd'hui, Flightdeck vérifie les sites depuis douze régions, héberge ses données dans l'UE et compte les visiteurs sans cookies.",
+        "En 2022, une équipe de quatre personnes a créé une app pour réserver des salles de répétition. Chaque lundi, quelqu'un demandait où les gens abandonnaient l'inscription, et chaque lundi la réponse prenait une matinée dans un tableur.",
+        "Elle a donc créé une page qui montrait l'inscription sous forme d'entonnoir, comptée sans cookies pour que l'app n'ait pas besoin de bandeau. Des amis dans d'autres start-up l'ont ensuite demandée à leur tour.",
+        "Aujourd'hui, Lumetric compte les visites de sites et d'apps de toutes tailles, conserve ses données à Frankfurt et ne dépose toujours aucun cookie.",
       ],
-      factsIntro: 'Flightdeck en chiffres',
+      factsIntro: 'Lumetric en chiffres',
       facts: [
-        { value: '12', label: 'Régions qui vérifient vos sites' },
-        { value: '30', label: 'Secondes entre deux vérifications' },
-        { icon: 'server', label: "Données hébergées dans l'UE" },
+        { value: '5', label: "Minutes de l'inscription à la première visite" },
+        { value: '30', label: "Jours d'historique avec l'offre gratuite" },
+        { icon: 'server', label: 'Données conservées à Frankfurt' },
         { icon: 'cookie', label: 'Ni cookies ni bandeau' },
       ],
     },
@@ -637,19 +566,19 @@ const fr: SiteStrings = {
       eyebrow: 'Ses principes',
       title: 'Trois règles pour chaque fonction',
       items: [
-        { icon: 'bell-off', title: 'Des alertes calmes', body: "Une alerte ne part que lorsque deux régions confirment qu'un site est en panne : un réseau lent ne réveille jamais personne la nuit." },
-        { icon: 'shield-check', title: 'La vie privée des visiteurs', body: "Les visiteurs sont comptés sans cookies et sans conserver leurs adresses : un site n'a pas besoin de bandeau de cookies pour cela." },
-        { icon: 'download', title: 'Vos données restent à vous', body: 'Chaque vérification et chaque visite se téléchargent en CSV, et supprimer un compte supprime ses données.' },
+        { icon: 'eye-off', title: 'Des personnes, pas des profils', body: "Lumetric compte ce que font les visiteurs, jamais qui ils sont : ni cookies, ni adresses IP, ni profils d'un site à l'autre." },
+        { icon: 'book-open', title: 'Lisible par tous', body: 'Chaque vue est un entonnoir, une cohorte ou un parcours avec des libellés clairs : un designer peut la lire sans demander de rapport.' },
+        { icon: 'download', title: 'Vos données restent à vous', body: 'Chaque événement se télécharge en CSV, et supprimer un compte supprime ses données.' },
       ],
     },
     timeline: {
       eyebrow: 'Parcours',
-      title: 'Comment Flightdeck a grandi',
+      title: 'Comment Lumetric a grandi',
       items: [
-        { year: '2023', title: 'Une agence, quarante sites', body: "Disponibilité, vitesse et visiteurs sur une page, faite pour les clients de l'agence." },
-        { year: '2024', title: 'Ouvert à tous', body: 'La formule Starter a rendu un site gratuit, pour toujours.' },
-        { year: '2025', title: 'Pages de statut', body: 'Une page publique par site, sur le domaine du site.' },
-        { year: '2026', title: 'Flightdeck 2.0', body: 'Des alertes dans Slack, des rapports mensuels pour les clients et des vérifications depuis douze régions.' },
+        { year: '2022', title: 'Une page pour une équipe', body: "L'entonnoir d'inscription d'une app de réservation, compté sans cookies." },
+        { year: '2023', title: 'Ouvert à tous', body: "L'offre Free a rendu un site gratuit, pour toujours." },
+        { year: '2024', title: 'Cohortes et parcours', body: 'Qui revient, et quelles pages les gens visitent avant de payer.' },
+        { year: '2026', title: 'Lumetric 2.4', body: "Des entonnoirs par offre, et un e-mail hebdomadaire pour toute l'équipe." },
       ],
     },
   },
@@ -670,7 +599,7 @@ const fr: SiteStrings = {
     hero: {
       badge: 'Contact',
       title: 'Posez une question',
-      description: "Sur les formules, un essai pour votre agence ou autre chose. Envoyez un message et vous recevrez une réponse sous un jour ouvré.",
+      description: "Sur les offres, un essai de Growth ou autre chose. Envoyez un message et vous recevrez une réponse sous un jour ouvré.",
     },
     form: {
       title: 'Votre message',
@@ -680,7 +609,7 @@ const fr: SiteStrings = {
       emailLabel: 'Adresse e-mail',
       namePlaceholder: 'Jeanne Dupont',
       emailPlaceholder: 'jeanne@exemple.fr',
-      subjectPlaceholder: 'Une question sur les formules',
+      subjectPlaceholder: 'Une question sur les offres',
       messagePlaceholder: 'Que voulez-vous savoir ?',
     },
     map: {
@@ -717,7 +646,7 @@ const fr: SiteStrings = {
   notFound: {
     title: 'Page introuvable',
     description: "La page que vous cherchez n'existe pas.",
-    heading: 'On dirait que vous vous êtes égaré',
+    heading: "Cette page n'est pas là",
     text: "La page que vous cherchez a été déplacée, supprimée ou n'a jamais existé.",
     backHome: "Retour à l'accueil",
     browseBlog: 'Parcourir le blog',

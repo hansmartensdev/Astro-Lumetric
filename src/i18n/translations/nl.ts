@@ -7,7 +7,7 @@ import type { SiteStrings } from './en';
 
 const nl: SiteStrings & UIStrings = {
   site: {
-    tagline: 'Uptime, snelheid en bezoekers van je sites',
+    tagline: 'Productanalyse zonder cookies',
   },
   meta: {
     login: {
@@ -20,15 +20,15 @@ const nl: SiteStrings & UIStrings = {
     },
     contact: {
       title: 'Contact',
-      description: 'Vragen over Flightdeck, de abonnementen of een proefperiode voor je bureau? Stuur een bericht en krijg binnen één werkdag antwoord.',
+      description: 'Vragen over Lumetric, de abonnementen of een proefperiode van Growth? Stuur een bericht en krijg binnen één werkdag antwoord.',
     },
     home: {
-      title: 'Uptime, snelheid en bezoekers van je sites',
-      description: 'Flightdeck controleert je sites elke 30 seconden, meet hoe snel ze aanvoelen voor echte bezoekers en waarschuwt je zodra er iets misgaat.',
+      title: 'Productanalyse zonder cookies',
+      description: 'Lumetric laat zien waar mensen je site en app verlaten, als funnels, cohorten en paden, zonder cookies of toestemmingsbanner.',
     },
     pricing: {
       title: 'Prijzen',
-      description: 'Begin gratis met één site. Elk abonnement heeft controles en meldingen; betaal per maand of per jaar.',
+      description: 'Begin gratis met één site en 10.000 events per maand. Elk abonnement heeft funnels en live bezoekers; betaal per maand of per jaar.',
     },
   },
   announcement: {
@@ -48,7 +48,7 @@ const nl: SiteStrings & UIStrings = {
     getInTouch: 'Neem contact op',
     projects: 'Klanten',
     services: 'Diensten',
-    github: 'Astro Flightdeck op GitHub',
+    github: 'Astro Lumetric op GitHub',
     home: 'Home',
     blog: 'Blog',
     about: 'Over mij',
@@ -62,9 +62,6 @@ const nl: SiteStrings & UIStrings = {
     signIn: 'Inloggen',
   },
   footer: {
-    /** The colour switch (site/ColorSwitch.astro). */
-    colour: 'Kleur',
-    colours: { blue: 'Blauw', violet: 'Violet' },
     backToTop: 'Terug naar boven',
     creditWith: 'Gemaakt met',
     creditBy: 'door',
@@ -132,7 +129,7 @@ const nl: SiteStrings & UIStrings = {
     done: 'Aanmelding bevestigd',
     doneText: 'Bedankt. Je krijgt een e-mail als er een nieuw bericht verschijnt.',
     expired:
-      'Deze link is verlopen of ongeldig. Schrijf je opnieuw in onderaan een willekeurige pagina om een nieuwe link te krijgen.',
+      'Deze link is verlopen of ongeldig. Schrijf je opnieuw in onder een willekeurig blogbericht om een nieuwe link te krijgen.',
     failed: 'Er ging iets mis. Probeer het later opnieuw.',
     busy: 'Te veel pogingen vanaf je verbinding. Probeer het over een minuut opnieuw.',
     back: 'Naar de blog',
@@ -421,20 +418,22 @@ const nl: SiteStrings & UIStrings = {
 
   pricingPage: {
     badge: 'Prijzen',
-    line1: 'Eenvoudige abonnementen,',
-    line2: 'geen verrassingen',
-    lead: 'Begin gratis met één site. Elk abonnement heeft controles en meldingen; betaal per maand of per jaar en stop wanneer je wilt.',
+    line1: 'Abonnementen die meegroeien',
+    line2: 'met je product',
+    lead: 'Begin gratis met één site en 10.000 events per maand. Elk abonnement heeft funnels en live bezoekers; betaal per maand of per jaar en zeg op wanneer je wilt.',
     billing: 'Betalen',
     monthly: 'Per maand',
     yearly: 'Per jaar',
     yearlyNote: '2 maanden gratis',
     closing: {
       eyebrow: 'Twijfel je nog?',
-      title: 'Probeer Team 14 dagen gratis',
-      lead: 'Alle functies van Team, 14 dagen lang. Kies daarna een abonnement of blijf op Starter.',
+      title: 'Probeer Growth 14 dagen gratis',
+      lead: 'Alle functies van Growth, 14 dagen lang. Kies daarna een abonnement of blijf op Free.',
       primary: 'Begin de proefperiode',
       secondary: 'Stel een vraag',
     },
+    /** The table under the plans: one row per feature, one column per plan
+     *  (free, growth, scale). '+' shows a check, '-' a dash. */
     compare: {
       eyebrow: 'Vergelijken',
       title: 'Wat elk abonnement heeft',
@@ -442,78 +441,17 @@ const nl: SiteStrings & UIStrings = {
       included: 'Inbegrepen',
       notIncluded: 'Niet inbegrepen',
       rows: [
-        {
-          label: 'Sites',
-          starter: '1',
-          team: '10',
-          agency: '50',
-        },
-        {
-          label: 'Tijd tussen controles',
-          starter: '5 minuten',
-          team: '30 seconden',
-          agency: '30 seconden',
-        },
-        {
-          label: "Regio's",
-          starter: '3',
-          team: '12',
-          agency: '12',
-        },
-        {
-          label: 'Meldingen per e-mail',
-          starter: '+',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Slack en webhooks',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Core Web Vitals',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: 'Bezoekers zonder cookies',
-          starter: '-',
-          team: '+',
-          agency: '+',
-        },
-        {
-          label: "Statuspagina's",
-          starter: '-',
-          team: '1 per site',
-          agency: '1 per site',
-        },
-        {
-          label: "Statuspagina's op je eigen domein",
-          starter: '-',
-          team: '-',
-          agency: '+',
-        },
-        {
-          label: 'Maandrapporten voor klanten',
-          starter: '-',
-          team: '-',
-          agency: '+',
-        },
-        {
-          label: 'Geschiedenis',
-          starter: '7 dagen',
-          team: '1 jaar',
-          agency: '2 jaar',
-        },
-        {
-          label: 'Teamleden',
-          starter: '1',
-          team: '5',
-          agency: 'Onbeperkt',
-        },
+        { label: 'Sites en apps', free: '1', growth: '10', scale: 'Onbeperkt' },
+        { label: 'Events per maand', free: '10.000', growth: '500.000', scale: '5 miljoen' },
+        { label: 'Geschiedenis', free: '30 dagen', growth: '2 jaar', scale: '2 jaar' },
+        { label: 'Funnels en live bezoekers', free: '+', growth: '+', scale: '+' },
+        { label: 'Geen cookies, data bewaard in de EU', free: '+', growth: '+', scale: '+' },
+        { label: 'Cohorten en paden', free: '-', growth: '+', scale: '+' },
+        { label: 'Eigen events en doelen', free: '-', growth: '+', scale: '+' },
+        { label: 'Een wekelijkse e-mail voor het team', free: '-', growth: '+', scale: '+' },
+        { label: 'Teamleden', free: '1', growth: '10', scale: 'Onbeperkt' },
+        { label: 'Single sign-on', free: '-', growth: '-', scale: '+' },
+        { label: 'Export naar je datawarehouse', free: '-', growth: '-', scale: '+' },
       ],
     },
   },
@@ -521,19 +459,10 @@ const nl: SiteStrings & UIStrings = {
   closingContact: {
     eyebrow: 'Begin vandaag',
     title: 'Je eerste site is gratis',
-    lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers.',
+    lead: 'Voeg één regel toe aan je site en zie vanmiddag je eerste funnel.',
     primary: 'Gratis beginnen',
     secondary: 'Stel een vraag',
-    points: ['Gratis voor één site', 'Geen creditcard nodig', 'In vijf minuten klaar'],
-    panel: {
-      status: 'Alles werkt',
-      period: 'Laatste 30 dagen',
-      sites: [
-        { name: 'northwind.io', uptime: '100%' },
-        { name: 'api.northwind.io', uptime: '99.98%' },
-        { name: 'shop.northwind.io', uptime: '99.99%' },
-      ],
-    },
+    points: ['Gratis tot 10.000 events', 'Geen creditcard nodig', 'Geen cookiebanner'],
   },
   projectsPage: {
     readMore: 'Lees het verhaal',
@@ -549,12 +478,12 @@ const nl: SiteStrings & UIStrings = {
       label: '{title}: afbeeldingen',
     },
     title: 'Klanten',
-    description: 'Hoe studio’s, winkels en softwareteams Flightdeck gebruiken: klantverhalen.',
+    description: 'Hoe productteams, winkels en studio’s Lumetric gebruiken: klantverhalen.',
     heroBadge: 'Klantverhalen',
-    heroDescription: 'Hoe studio’s, winkels en softwareteams hun sites in de lucht en snel houden.',
+    heroDescription: 'Hoe productteams, winkels en studio’s ontdekken waar mensen afhaken, en wat ze veranderden.',
     tags: 'Verhalen per onderwerp',
     pageTitle: 'Klanten — Pagina {page}',
-    pageDescription: 'Pagina {page} van {total} — hoe studio’s, winkels en softwareteams Flightdeck gebruiken.',
+    pageDescription: 'Pagina {page} van {total} — hoe productteams, winkels en studio’s Lumetric gebruiken.',
     pageBadge: 'Pagina {page} van {total}',
     pagination: 'Meer pagina’s met verhalen',
     tagTitle: '#{tag} — Klanten',
@@ -577,13 +506,13 @@ const nl: SiteStrings & UIStrings = {
     cta: {
       badge: 'Begin vandaag',
       heading: 'Je eerste site is gratis',
-      lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers.',
+      lead: 'Voeg één regel toe aan je site en zie vanmiddag je eerste funnel.',
       primary: 'Gratis beginnen',
       secondary: 'Stel een vraag',
     },
     closing: {
       heading: 'Je eerste site is gratis',
-      lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers.',
+      lead: 'Voeg één regel toe aan je site en zie vanmiddag je eerste funnel.',
     },
     categories: {
       all: 'Alle',
@@ -613,16 +542,16 @@ const nl: SiteStrings & UIStrings = {
   blogPage: {
     readMore: 'Lees het artikel',
     description:
-      'De Astro Flightdeck-blog: praktische gidsen voor het instellen, configureren en bouwen met het thema.',
+      'De Astro Lumetric-blog: praktische gidsen voor het instellen, configureren en bouwen met het thema.',
     heroBadge: 'Alle berichten',
     heroDescription:
-      'Alles wat je moet weten over Astro Flightdeck, uitgelegd in praktische handleidingen.',
+      'Alles wat je moet weten over Astro Lumetric, uitgelegd in praktische handleidingen.',
     featured: 'Uitgelicht',
     allPosts: 'Alle berichten',
     newestPosts: 'Nieuwste berichten',
     pageTitle: 'Blog — Pagina {page}',
     pageDescription:
-      'Pagina {page} van {total} — praktische gidsen voor het instellen, configureren en bouwen met Astro Flightdeck.',
+      'Pagina {page} van {total} — praktische gidsen voor het instellen, configureren en bouwen met Astro Lumetric.',
     pageBadge: 'Pagina {page} van {total}',
     pagination: "Meer pagina's met berichten",
     tags: 'Berichten per onderwerp',
@@ -636,7 +565,7 @@ const nl: SiteStrings & UIStrings = {
     toc: 'Op deze pagina',
     cta: {
       badge: 'Aan de slag',
-      heading: 'Begin je met Astro Flightdeck?',
+      heading: 'Begin je met Astro Lumetric?',
       lead: 'De eerste gids installeert het thema, draait het op je computer en zet het online.',
       button: 'Lees de gids',
     },
@@ -649,26 +578,26 @@ const nl: SiteStrings & UIStrings = {
   },
   about: {
     title: 'Over',
-    description: 'Waarom Flightdeck bestaat, waar het zich aan houdt en hoe het gegroeid is.',
+    description: 'Waarom Lumetric bestaat, waar het zich aan houdt en hoe het gegroeid is.',
     hero: {
-      badge: 'Over Flightdeck',
-      line1: 'Gemaakt door mensen',
-      line2: 'die websites beheren',
-      lead: 'Flightdeck begon als de tool die een klein webbureau nodig had voor de sites van zijn klanten. Nu bewaakt het sites voor teams van elke omvang.',
+      badge: 'Over Lumetric',
+      line1: 'Analyse die',
+      line2: 'iedereen kan lezen',
+      lead: 'Lumetric begon als de pagina die een klein productteam voor zichzelf bouwde. Nu gebruiken productteams van elke omvang het om te zien waar mensen afhaken.',
     },
     story: {
       eyebrow: 'Het verhaal',
-      title: 'Drie tools op één pagina',
+      title: 'Eén vraag, elke maandag',
       body: [
-        'In 2023 beheerde een klein bureau veertig klantsites met drie tools: een voor uptime, een voor snelheid en een voor bezoekers. Ging een site plat, dan moest je ze alle drie nalopen.',
-        'Flightdeck zette ze naast elkaar, per site en per klant, en stuurde één melding met alles erin. Daarna vroegen de klanten van het bureau er ook om.',
-        'Nu controleert Flightdeck sites vanuit twaalf regio\'s, bewaart het zijn gegevens in de EU en telt het bezoekers zonder cookies.',
+        'In 2022 bouwde een team van vier een app om repetitieruimtes te boeken. Elke maandag vroeg iemand waar mensen afhaakten bij het aanmelden, en elke maandag kostte het antwoord een ochtend in een spreadsheet.',
+        'Dus bouwden ze een pagina die de aanmelding als funnel liet zien, geteld zonder cookies, zodat de app geen banner nodig had. Daarna vroegen hun vrienden bij andere start-ups er ook om.',
+        'Nu telt Lumetric bezoeken voor sites en apps van elke omvang, bewaart het zijn data in Frankfurt en plaatst het nog steeds geen cookies.',
       ],
-      factsIntro: 'Flightdeck in cijfers',
+      factsIntro: 'Lumetric in cijfers',
       facts: [
-        { value: '12', label: 'Regio\'s die je sites controleren' },
-        { value: '30', label: 'Seconden tussen controles' },
-        { icon: 'server', label: 'Gegevens in de EU' },
+        { value: '5', label: 'Minuten van aanmelding tot eerste bezoek' },
+        { value: '30', label: 'Dagen geschiedenis op het gratis abonnement' },
+        { icon: 'server', label: 'Data bewaard in Frankfurt' },
         { icon: 'cookie', label: 'Geen cookies, geen banner' },
       ],
     },
@@ -676,19 +605,19 @@ const nl: SiteStrings & UIStrings = {
       eyebrow: 'Waar het zich aan houdt',
       title: 'Drie regels voor elke functie',
       items: [
-        { icon: 'bell-off', title: 'Rustige meldingen', body: 'Een melding gaat pas uit als twee regio\'s het eens zijn dat een site plat ligt, dus een traag netwerk maakt nooit iemand \'s nachts wakker.' },
-        { icon: 'shield-check', title: 'Privacy van bezoekers', body: 'Bezoekers worden geteld zonder cookies en zonder hun adressen te bewaren, dus een site heeft er geen cookiebanner voor nodig.' },
-        { icon: 'download', title: 'Je gegevens blijven van jou', body: 'Elke controle en elk bezoek is als CSV te downloaden, en wie een account verwijdert, verwijdert de gegevens.' },
+        { icon: 'eye-off', title: 'Mensen, geen profielen', body: 'Lumetric telt wat bezoekers doen, nooit wie ze zijn: geen cookies, geen IP-adressen, geen profielen over sites heen.' },
+        { icon: 'book-open', title: 'Voor iedereen leesbaar', body: 'Elke weergave is een funnel, een cohort of een pad met duidelijke labels, dus een designer kan hem lezen zonder om een rapport te vragen.' },
+        { icon: 'download', title: 'Je gegevens blijven van jou', body: 'Elk event is als CSV te downloaden, en wie een account verwijdert, verwijdert de gegevens.' },
       ],
     },
     timeline: {
       eyebrow: 'Tijdlijn',
-      title: 'Hoe Flightdeck groeide',
+      title: 'Hoe Lumetric groeide',
       items: [
-        { year: '2023', title: 'Eén bureau, veertig sites', body: 'Uptime, snelheid en bezoekers op één pagina, gemaakt voor de eigen klanten van het bureau.' },
-        { year: '2024', title: 'Voor iedereen', body: 'Met het Starter-abonnement werd één site gratis, voorgoed.' },
-        { year: '2025', title: 'Statuspagina\'s', body: 'Een openbare pagina per site, op het eigen domein van de site.' },
-        { year: '2026', title: 'Flightdeck 2.0', body: 'Meldingen in Slack, maandrapporten voor klanten en controles vanuit twaalf regio\'s.' },
+        { year: '2022', title: 'Een pagina voor één team', body: 'De aanmeldfunnel van één boekingsapp, geteld zonder cookies.' },
+        { year: '2023', title: 'Voor iedereen', body: 'Met het Free-abonnement werd één site gratis, voorgoed.' },
+        { year: '2024', title: 'Cohorten en paden', body: "Wie terugkomt, en welke pagina's mensen bezoeken op weg naar betalen." },
+        { year: '2026', title: 'Lumetric 2.4', body: 'Funnels per abonnement, en een wekelijkse e-mail voor het hele team.' },
       ],
     },
   },
@@ -709,7 +638,7 @@ const nl: SiteStrings & UIStrings = {
     hero: {
       badge: 'Contact',
       title: 'Stel een vraag',
-      description: 'Over de abonnementen, een proefperiode voor je bureau of iets anders. Stuur een bericht en je krijgt binnen één werkdag antwoord.',
+      description: 'Over de abonnementen, een proefperiode van Growth of iets anders. Stuur een bericht en je krijgt binnen één werkdag antwoord.',
     },
     form: {
       title: 'Je bericht',
@@ -816,7 +745,7 @@ const nl: SiteStrings & UIStrings = {
   notFound: {
     title: 'Pagina niet gevonden',
     description: 'De pagina die je zoekt bestaat niet.',
-    heading: 'Je lijkt van koers te zijn geraakt',
+    heading: 'Deze pagina is er niet',
     text: 'De pagina die je zoekt is verplaatst, verwijderd of heeft nooit bestaan.',
     backHome: 'Terug naar home',
     browseBlog: 'Bekijk de blog',

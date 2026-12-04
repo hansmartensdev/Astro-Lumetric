@@ -1,36 +1,34 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Flightdeck: a free Astro theme for a software product. The homepage, with a dashboard in its blue hero." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Lumetric: a free Astro theme for a software product. The homepage in dark mode, with the dashboard under its hero and a lime accent." width="100%"></p>
 
-# Astro Flightdeck
+# Astro Lumetric
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in one of two colours and one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with the product's dashboard under its hero, a pricing page with a Monthly / Yearly switch and a table of plans, a sign-in page, docs, customer stories, a blog, About, Contact and a privacy page. It comes in two designs, Stage and Grid, near-black in dark mode and near-white in light mode with one lime accent, and in one of four languages. Put your product's name in place of "Astro Lumetric" and change the text.
 
-**Demo:** [astro-flightdeck.vercel.app](https://astro-flightdeck.vercel.app). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
+**Demo:** [astro-lumetric.vercel.app](https://astro-lumetric.vercel.app). The demo's product, Lumetric, is made up, and so are its companies, people, quotes, prices and figures.
 
-Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), Hans's theme for freelancers, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media.
+Astro Lumetric started from [Astro Flightdeck](https://github.com/hansmartensdev/Astro-Flightdeck), Hans's theme for a software product, which is built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket) and on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media.
 
-<p align="center"><img src=".github/screenshot-pricing.webp" alt="The pricing page: three plans, the middle one marked, with a Monthly and Yearly switch above them." width="49%"> <img src=".github/screenshot-features.webp" alt="The features: cards with an uptime strip, Web Vitals rings, an alert, top pages, a status page and a monthly report." width="49%"></p>
-
-<p align="center"><img src=".github/colour-blue.webp" alt="The Astro Flightdeck demo's homepage in blue, the default, in dark mode, on a MacBook and an iPhone." width="49%"> <img src=".github/colour-violet.webp" alt="The same homepage in violet." width="49%"></p>
-<p align="center"><sub>Blue and violet: the colour is one setting in <code>src/config/theme.config.mjs</code>.</sub></p>
+<p align="center"><img src=".github/design-stage.webp" alt="The homepage in the Stage design: a centred heading over a soft lime glow, with the dashboard under it." width="49%"> <img src=".github/design-grid.webp" alt="The homepage in the Grid design: a page ruled into columns, a large heading on the left and a bar chart under it." width="49%"></p>
+<p align="center"><sub>Stage and Grid: the design is one setting in <code>src/config/theme.config.mjs</code>.</sub></p>
 
 ## What's in it
 
-- **A homepage for a product:** a hero with a dashboard drawn in HTML and CSS in the site's colour, a row of customer names, the features as a bento grid of six cards, each with a small picture (uptime, Web Vitals, an alert, top pages, a status page, a monthly report), a split section about alerts, three steps, figures that count up, the plans, quotes, questions and a closing band.
+- **Two designs of one site:** `design: 'stage'` (the default) has a centred hero with a soft lime glow and the dashboard under it, and rounded cards. `design: 'grid'` rules the page into columns with fine lines, numbers its sections, sets its cards as cells that share their borders and puts a bar chart under a large left-aligned heading. Both have the same pages, words and colours.
+- **One colour scheme:** near-black in dark mode, near-white in light mode, and one lime accent for the buttons, badges, highlights and charts, with dark text on the lime in both modes. Dark mode is the default, with a light/dark button in the header.
+- **A homepage for a product:** the hero, the dashboard drawn in HTML and CSS (`AppMock`), a row of customer names, the features as six cards with a small picture each (`Bento`), a section on privacy with the one line of code to add, three steps, figures, the plans (`Plans`), quotes, questions (`Faq`) and a closing band.
 - **Pricing:** three plans with the middle one marked, a Monthly / Yearly switch, a table of what each plan includes, the questions and a closing band. Prices and features are in the translations file.
-- **Questions with structured data:** the FAQ on the homepage and the pricing page sends its questions to search engines as `FAQPage`.
-- **Two colours:** Blue, the default, is Tailwind CSS's blue scale. Violet is the other. One setting colours the whole site: the hero, the dashboard, the buttons, the cards' edges, the covers, the favicon and the share images.
-- **Light and dark mode,** the same layout in both, with a button in the header. The hero stays dark in the site's colour in both.
-- **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour. The footer is dark in both modes.
-- **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls. The menu is Features, Pricing, Docs, Customers and Blog, with a "Start free" button.
-- **Docs** at `/docs/`: one Markdown file per page, in groups.
+- **Sign in:** a "Sign in" link in the header and a `/login/` page with an email and password form that posts to your app's own sign-in address. Without an address the form is switched off and sends nothing.
+- **Questions with structured data:** the questions on the homepage and the pricing page go to search engines as `FAQPage`.
+- **A sticky header** with no background at the top of the page; it takes a see-through background with a fine line under it as soon as the page scrolls. The menu is Features, Pricing, Docs, Customers and Blog, with "Sign in" and a "Start free" button.
+- **Docs** at `/docs/`: one Markdown file per page, in groups, with a sidebar, a table of contents and a copy button on each code block.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, an RSS feed and a newsletter signup under each post.
-- **Customer stories** at `/customers/`: six example stories, each with Before, What changed and The result, a quote and the plan's features it uses. A story can have a gallery of pictures and videos.
+- **Customer stories** at `/customers/`: six example stories, each with Before, What changed and The result. A story can have a gallery of pictures and videos.
 - **Search** with Pagefind, with filters for posts, customer stories and pages.
 - **Forms:** a contact form and a newsletter with double opt-in, both through Resend, with a limit of five submissions a minute per IP address.
 - **Animations:** the hero's parts slide up one after another, and sections and cards rise into view as they're scrolled to. Under reduced motion everything shows at once.
 - **Four languages:** English, Spanish, French and Dutch, every word of the theme included.
 - **70 components** from Velocity, listed in `component-registry.json` and shown live on the components page.
-- **Geist and Geist Mono** by Vercel, served from the site itself.
+- **Fonts served from the site itself:** Inter Tight (Stage) or Space Grotesk (Grid), and JetBrains Mono for the small labels.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, share images made at build time, structured data and a sitemap.
 
 ## Getting started
@@ -38,7 +36,7 @@ Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/As
 You need Node.js 22.23.4 or later and pnpm 10.
 
 ```bash
-git clone https://github.com/hansmartensdev/Astro-Flightdeck.git my-site
+git clone https://github.com/hansmartensdev/Astro-Lumetric.git my-site
 cd my-site
 pnpm install
 cp .env.example .env
@@ -49,13 +47,14 @@ The site runs at http://localhost:4321. Set `SITE_URL` in `.env` and on your hos
 
 ## Make it yours
 
-1. **Your product's name and details:** `name`, `description`, `email` and `socialLinks` in `src/config/site.config.ts`. The name is the logo and the favicon's letter. The GitHub link in `socialLinks` is the GitHub icon in the header.
-2. **Your colour:** `color` in `src/config/theme.config.mjs`.
-3. **Your words:** every word on the pages is in `src/i18n/translations/<language>.ts`, grouped by page: `home` for the homepage, `plans` for the plans and prices, `pricingPage`, `about`, `contact` and so on.
-4. **Your posts:** replace the demo's files in `src/content/blog/en/`.
-5. **Your own logo,** if you have one: set `letter` to `false` under `branding.logo` in `site.config.ts`, put `logo-full.svg` and `logo-full-dark.svg` in `src/assets/branding/`, and your icon in `public/favicon.svg`.
+1. **Your product's name and details:** `name`, `description`, `email` and `socialLinks` in `src/config/site.config.ts`. The first letter of the name is the logo and the favicon. The GitHub link in `socialLinks` is the GitHub icon in the header.
+2. **Your design:** `design` in `src/config/theme.config.mjs`, `'stage'` or `'grid'`. Restart `pnpm dev` after changing it: the config loads only that design's font.
+3. **Sign in:** `signIn.action` in `theme.config.mjs`, your app's sign-in address, or `signIn.show: false` to remove the link and the page.
+4. **Your words:** every word on the pages is in `src/i18n/translations/<language>.ts`, grouped by page: `home` for the homepage, `bento` for the features' pictures, `plans` for the plans and prices, `pricingPage`, `about`, `contact`, `login` and so on.
+5. **Your posts and stories:** replace the demo's files in `src/content/blog/en/` and `src/content/projects/en/`.
+6. **Your own logo,** if you have one: set `letter` to `false` under `branding.logo` in `site.config.ts`, put `logo-full.svg` and `logo-full-dark.svg` in `src/assets/branding/`, and your icon in `public/favicon.svg`.
 
-The demo post "Make Astro Flightdeck yours" goes through the same steps.
+The demo post "Make Astro Lumetric yours" goes through the same steps.
 
 ## Settings
 
@@ -64,10 +63,11 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one is explained
 | Setting | What it does |
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
-| `color` | The site's colour: `'blue'` or `'violet'` |
-| `colorSwitch` | `true` shows two dots in the footer for visitors to choose the colour; `false` keeps one; the demo shows it |
+| `design` | The design: `'stage'` (the default) or `'grid'` |
+| `signIn` | `show` (`false` removes the Sign in link and `/login/`) and `action`, the address the form posts to; empty, the form sends nothing |
 | `projects` | `false` removes the customer stories at `/customers/` and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them |
+| `docsGroups` | The docs' groups, in the order the sidebar shows them |
 | `motion` | `false` turns the animations off |
 | `newsletter` | `false` removes the newsletter signup under each blog post |
 | `readingProgress` | `false` removes the reading bar from blog posts |
@@ -81,7 +81,7 @@ The rest is where Velocity puts it:
 - **The menu, the routes and the header button:** `src/config/nav.config.ts`.
 - **The footer:** `src/components/site/SiteFooter.astro`.
 - **Light or dark on a first visit:** `defaultTheme` in `site.config.ts`: `'dark'` (the demo), `'light'` or `'system'`.
-- **The colour scales:** `src/styles/theme.css`.
+- **The colours:** `src/styles/themes/lime.css`, with the lime and the dark text on it as hex in `src/config/colors.mjs` for the favicon and the share images. Each design's own rules are in `src/styles/theme.css`.
 
 ## Content
 
@@ -107,9 +107,11 @@ Contact messages go to `email` in `site.config.ts`. The newsletter is double opt
 
 Without Resend, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` forward each submission as JSON to your own endpoint. With neither, a live site refuses a submission instead of losing it, and the form shows an error.
 
+The sign-in form isn't one of these: it posts straight to `signIn.action`, your app's own address, and the site never sees what's typed in it.
+
 ## Languages
 
-A site has one language, `language` in `theme.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the plans, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. The demo's posts are in English only, so a site in another language starts with an empty blog.
+A site has one language, `language` in `theme.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the plans, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. The demo's posts and stories are in English only, so a site in another language starts with an empty blog.
 
 For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill in `.agents/skills/` walks through it.
 
@@ -136,6 +138,6 @@ The forms run on a server, so the site needs a host that runs one. The build pic
 
 ## Credits and licence
 
-Astro Flightdeck is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), his theme for freelancers, and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
+Astro Lumetric is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It started from [Astro Flightdeck](https://github.com/hansmartensdev/Astro-Flightdeck) and is built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), his theme for freelancers, and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
 
 MIT licence, see [LICENSE](LICENSE).

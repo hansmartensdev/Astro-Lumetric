@@ -1,6 +1,6 @@
 version: 2
 
-# Astro Flightdeck is cloned rather than installed, so a dependency fixed here
+# Astro Lumetric is cloned rather than installed, so a dependency fixed here
 # reaches a site only when its owner updates from upstream. That makes an
 # out-of-date dependency in this repository the starting point for every new
 # site built on the theme, and keeping it current the maintainer's job.

@@ -73,7 +73,7 @@ const steps = en.about.timeline.items.map((_, i) => ({
       {paragraphs.map((p) => <p class="text-lg leading-relaxed text-foreground-muted">{p}</p>)}
     </div>
     <Card variant="elevated" padding="lg" class="rk-glass flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
-      <p class="mb-5 text-center text-sm font-bold text-brand-600 dark:text-brand-300">{k('story.factsIntro')}</p>
+      <p class="mb-5 text-center text-sm font-bold text-lime">{k('story.factsIntro')}</p>
       <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
         {facts.map((f) => (
           <ProofTile size="sm" icon={f.icon} titleTag="p" title={f.label}>
@@ -124,9 +124,6 @@ const steps = en.about.timeline.items.map((_, i) => ({
     font-family: var(--font-display, inherit);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: var(--brand-700);
-  }
-  :global(.dark) .ab-timeline__year {
-    color: var(--brand-300);
+    color: var(--lime-ink);
   }
 </style>

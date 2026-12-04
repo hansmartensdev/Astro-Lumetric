@@ -1,5 +1,4 @@
 import { SITE_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } from 'astro:env/server';
-import { settings } from './theme.config.mjs';
 import { colorHex } from './colors.mjs';
 
 export interface SiteConfig {

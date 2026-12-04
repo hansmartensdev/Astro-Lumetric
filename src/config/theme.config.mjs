@@ -157,8 +157,8 @@ export const settings = {
 
   /**
    * The bar above the header for launches and news (fx/AnnounceBar): one or
-   * two announcements on a gradient in the site's colour. Each `items` entry links to
-   * `href` (a path on this site or a full URL) and takes its words from the
+   * two announcements on a near-black strip, in both modes. Each `items` entry
+   * links to `href` (a path on this site or a full URL) and takes its words from the
    * translations under `key`: .tag (a small label such as "New"), .title and
    * .text. `icon` (a Lucide name) replaces the label. Visitors can close the
    * bar, and it stays closed for this `id`: give each new announcement a new

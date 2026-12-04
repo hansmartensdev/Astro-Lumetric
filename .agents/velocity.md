@@ -48,7 +48,7 @@ If `.agents/site.md` exists, read it before changing pages, copy or styles: it r
 
 ## Velocity's files
 
-Astro Flightdeck is built on Velocity, through Astro Rocket, but isn't upgraded with `create-velocity-astro`, so nothing here is overwritten. These folders hold Velocity's code, which the theme uses as it is: `src/components/ui/`, `src/components/blocks/`, `src/components/layout/`, `src/layouts/`, `src/lib/`, `src/styles/tokens/`, `src/styles/themes/`, `src/styles/global.css`, `src/i18n/ui.ts`, `src/content.config.ts` and `integrations/`. Change them when you need to; `npm run check:agent` leaves hardcoded text in them to Velocity.
+Astro Lumetric is built on Velocity, through Astro Flightdeck and Astro Rocket, but isn't upgraded with `create-velocity-astro`, so nothing here is overwritten. These folders hold Velocity's code, which the theme uses as it is: `src/components/ui/`, `src/components/blocks/`, `src/components/layout/`, `src/layouts/`, `src/lib/`, `src/styles/tokens/`, `src/styles/themes/`, `src/styles/global.css`, `src/i18n/ui.ts`, `src/content.config.ts` and `integrations/`. Change them when you need to; `npm run check:agent` leaves hardcoded text in them to Velocity.
 
 The theme's own work is in `src/components/fx/` (the light effects), `src/views/`, `src/i18n/translations/` and `src/styles/theme.css`.
 
