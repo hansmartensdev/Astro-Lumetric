@@ -13,6 +13,7 @@ import Card from '@/components/ui/data-display/Card/Card.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import en from '@/i18n/translations/en';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 interface Props {
   billing?: boolean;
@@ -30,9 +31,11 @@ const plans = en.plans.items.map((p, i) => ({
   free: p.monthly === '€0',
   features: p.features.map((_, j) => t(`plans.items.${i}.features.${j}` as never)),
 }));
-// The middle plan is the one most people choose; the last one leads to contact.
+// The middle plan is the one most people choose. The last one leads to
+// Contact; the others to the sign-up page (theme.config.mjs → signUp), or to
+// Pricing without one.
 const top = 1;
-const href = (i: number) => localizeRoute(i === plans.length - 1 ? 'contact' : 'pricing', locale);
+const href = (i: number) => (i === plans.length - 1 ? localizeRoute('contact', locale) : signUpHref(locale));
 ---
 
 <div class="fd-plans" data-billing="monthly" data-plans>

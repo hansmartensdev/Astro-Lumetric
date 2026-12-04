@@ -27,6 +27,7 @@ import SectionHead from '@/components/site/SectionHead.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import { getProjectLocale, getProjects, projectIcon, type Project } from '@/lib/projects';
 import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 interface Props {
   project: Project;
@@ -165,7 +166,7 @@ const breadcrumbs = [
     eyebrow={k('cta.badge')}
     title={k('closing.heading')}
     lead={k('closing.lead')}
-    primary={{ label: k('cta.primary'), href: localizeRoute('pricing', locale) }}
+    primary={{ label: k('cta.primary'), href: signUpHref(locale) }}
     secondary={{ label: k('allProjects'), href: projectsHref }}
   />
 </LandingLayout>

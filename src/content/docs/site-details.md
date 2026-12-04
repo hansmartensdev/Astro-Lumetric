@@ -24,9 +24,9 @@ The menu is `navItems` in `src/config/nav.config.ts`: Features, Pricing, Docs, C
 
 There's no Home in the header's menu: the logo leads home. About and Contact aren't in it either; they're in the footer and the phone menu.
 
-`headerConfig` in the same file sets the header's button, "Start free" (`nav.startFree`), which leads to the pricing page, and the width from which the header shows the menu: `breakpoint: 'lg'`, 1024px.
+`headerConfig` in the same file sets the width from which the header shows the menu: `breakpoint: 'lg'`, 1024px.
 
-The header's icons and its Sign in link are set in `src/components/site/SiteHeader.astro`: the search icon, the GitHub icon from `socialLinks`, and Sign in while `signIn.show` is on. [The header and the bar](/docs/header-and-bar/) shows how they sit.
+The header's button and icons are set in `src/components/site/SiteHeader.astro`: the search icon, the GitHub icon from `socialLinks`, Sign in while `signIn.show` is on, and the "Start free" button (`nav.startFree`), which leads to `signUp` in the settings, or to the pricing page without one ([Settings](/docs/settings/#sign-up)). [The header and the bar](/docs/header-and-bar/) shows how they sit.
 
 ## The phone menu
 

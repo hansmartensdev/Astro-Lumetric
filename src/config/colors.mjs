@@ -1,8 +1,8 @@
 /**
  * The colours as plain hex values, for the places that can't read the CSS
- * in src/styles/theme.css: the favicon (drawn at build time) and the
+ * in src/styles/themes/lime.css: the favicon (drawn at build time) and the
  * browser's theme colour and share images (site.config.ts →
- * branding.colors.themeColor). They are theme.css's lime and the dark text
+ * branding.colors.themeColor). They are lime.css's lime and the dark text
  * that sits on it, converted from oklch. If you change the lime there,
  * change it here too.
  */

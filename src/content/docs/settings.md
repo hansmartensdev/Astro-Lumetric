@@ -12,6 +12,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 | `language` | `'en'`, `'es'`, `'fr'` or `'nl'`: the language of the whole site. See [Languages](/docs/languages/). |
 | `design` | `'stage'` (the default) or `'grid'`: two designs of the same site. Restart `pnpm dev` after changing it. See [Designs and colours](/docs/look/). |
 | `signIn` | `show` and `action`: the Sign in link and the `/login/` page. See [Sign in](#sign-in) below. |
+| `signUp` | The address of your app's sign-up page: where the "Start free" buttons lead. See [Sign up](#sign-up) below. |
 | `projects` | `false` removes the customer stories at `/customers/` and their links in the menus and the footer. See [Customer stories](/docs/projects/). |
 | `docs` | `false` removes these docs and the links to them in the header's menu and the footer, and the homepage's closing band links to the blog instead. The announcement bar's link to `/docs/` stays until you take it out of `announcement.items`. The docs are for the theme's demo; turn them off on your own site, or write your product's own docs in their place. |
 | `docsGroups` | The docs' groups, in the order the sidebar shows them. Each page in `src/content/docs/` names its group in `group`; a page with a group that isn't in the list stops the build, and a group with no pages doesn't show. |
@@ -46,6 +47,23 @@ With an `action`, two more things follow it when the site builds:
 - the privacy page gets a section, "Signing in", that names the address's host and says the site doesn't receive or keep what's typed (`src/i18n/privacy/<language>.astro`).
 
 `action` has to be a full address that starts with `https://`: the build reads its origin from it.
+
+## Sign up
+
+`signUp` is the full address of your app's own sign-up page, such as `'https://app.example.com/signup'`.
+
+```js
+signUp: '',
+```
+
+The "Start free" buttons lead there, in the same tab:
+
+- the header's button and the phone menu's;
+- the homepage hero's first button, in both designs;
+- the first button of the closing bands on the homepage, Pricing, About and the customer stories;
+- the Free and Growth plans, on the homepage and on Pricing.
+
+Without an address (`''`, as in the demo), they lead to the Pricing page. "Compare plans" on the homepage always leads to Pricing, and the last plan, Scale, to Contact. It's a plain link: the site sends nothing to the address, so the privacy page doesn't change. The address is read when the site builds (`src/lib/sign-up.ts`).
 
 ## Turning a page off
 

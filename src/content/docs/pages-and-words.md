@@ -30,7 +30,7 @@ The titles and descriptions for search engines of the homepage, Pricing, Contact
 
 From top to bottom:
 
-- The hero. In `stage`: the badge, the heading's two lines, the line under it, the buttons and a note (`home.hero`), with the product's dashboard under them (`home.mock`). In `grid`: its own badge and heading and the two figures beside the buttons (`home.heroGrid`), the line and buttons from `home.hero`, and the bar chart underneath (`home.heroGrid.chart` and `weeks`). The first button leads to Pricing, the second to the steps.
+- The hero. In `stage`: the badge, the heading's two lines, the line under it, the buttons and a note (`home.hero`), with the product's dashboard under them (`home.mock`). In `grid`: its own badge and heading and the two figures beside the buttons (`home.heroGrid`), the line and buttons from `home.hero`, and the bar chart underneath (`home.heroGrid.chart` and `weeks`). The first button leads to the sign-up page (`signUp`) or, without one, to Pricing; the second to the steps.
 - A row of customer names (`home.logos`).
 - The features, six cards with a small picture each (`home.features`, with the id `features` that the menu links to).
 - Privacy: the text and three points beside a card with the one line a site adds and four figures (`home.privacy`). The line of code itself is in `HomeView.astro` (`snippet`), the same in every language.
@@ -52,14 +52,14 @@ The homepage's and Pricing's own parts are in `src/components/saas/`:
 - `AppMock`: the dashboard under the `stage` hero, drawn in HTML, CSS and one SVG: the demo site and its live count, four figures with their change, a chart of this week against last, and a checkout funnel (`home.mock`). It's dark in both modes, and one picture for screen readers.
 - `HeroStrip`: the bar chart under the `grid` hero: six weeks of visitors, one bar a day, this week's bars in lime, with a label row above and the weeks below (`home.heroGrid`). One picture for screen readers.
 - `Bento`: the six features (Funnels, Cohorts, Live, Paths, No cookies and the weekly email), their titles and text under `home.features.items` and the words in their pictures under `bento`. In `stage` they're rounded cards, three to a row on a desktop; in `grid` numbered square cells, four in the first row and two wide ones in the second. A few pictures differ: in `stage` the cohorts are a grid of lime squares and Live a large count over a row of bars, in `grid` the cohorts are rows of weeks and Live the busiest pages.
-- `Plans`: the three plans, the middle one marked "Most chosen" (`plans.flag`). The names, prices, lines, buttons and features are under `plans`. With `billing`, as on Pricing, the Monthly / Yearly switch sits above them; without it, as on the homepage, the cards show the monthly price. The last plan's button leads to Contact, the others' to Pricing.
+- `Plans`: the three plans, the middle one marked "Most chosen" (`plans.flag`). The names, prices, lines, buttons and features are under `plans`. With `billing`, as on Pricing, the Monthly / Yearly switch sits above them; without it, as on the homepage, the cards show the monthly price. The last plan's button leads to Contact, the others' to the sign-up page (`signUp`) or, without one, to Pricing.
 - `Faq`: the questions under `home.faq`, each on a card that opens, the first one open. It also gives them to search engines as `FAQPage` structured data.
 
 The lists on these pages (the customer names, the features, the privacy points and figures, the steps, the numbers, the plans, the quotes, the questions, the table's rows) take their length from `en.ts`. Keep the same number of items in every language's file.
 
 ## The closing band
 
-The call to action at the foot of a page is `src/components/fx/ClosingCta.astro`. Its words come from `closingContact`: the label, the heading, the line, the two buttons (the first to Pricing, the second to Contact) and three short points under them. A page can pass its own words and links; what it leaves out comes from `closingContact`. `secondary={false}` leaves out the second button, and `points={[]}` the points.
+The call to action at the foot of a page is `src/components/fx/ClosingCta.astro`. Its words come from `closingContact`: the label, the heading, the line, the two buttons (the first to the sign-up page, `signUp`, or to Pricing without one; the second to Contact) and three short points under them. A page can pass its own words and links; what it leaves out comes from `closingContact`. `secondary={false}` leaves out the second button, and `points={[]}` the points.
 
 About uses the band as it is. The homepage, Pricing, the customer stories and the blog pass their own heading, line and buttons; the blog's and its posts' have one button and no points. Contact, Sign in, Privacy, Search, the docs and the newsletter confirmation have no band.
 

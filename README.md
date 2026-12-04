@@ -17,7 +17,7 @@ Astro Lumetric started from [Astro Flightdeck](https://github.com/hansmartensdev
 - **One colour scheme:** near-black in dark mode, near-white in light mode, and one lime accent for the buttons, badges, highlights and charts, with dark text on the lime in both modes. Dark mode is the default, with a light/dark button in the header.
 - **A homepage for a product:** the hero, the dashboard drawn in HTML and CSS (`AppMock`), a row of customer names, the features as six cards with a small picture each (`Bento`), a section on privacy with the one line of code to add, three steps, figures, the plans (`Plans`), quotes, questions (`Faq`) and a closing band.
 - **Pricing:** three plans with the middle one marked, a Monthly / Yearly switch, a table of what each plan includes, the questions and a closing band. Prices and features are in the translations file.
-- **Sign in:** a "Sign in" link in the header and a `/login/` page with an email and password form that posts to your app's own sign-in address. Without an address the form is switched off and sends nothing.
+- **Sign in and sign up:** a "Sign in" link in the header and a `/login/` page with an email and password form that posts to your app's own sign-in address. Without an address the form is switched off and sends nothing. The "Start free" buttons lead to your app's sign-up page, or to Pricing until you set one.
 - **Questions with structured data:** the questions on the homepage and the pricing page go to search engines as `FAQPage`.
 - **A sticky header** with no background at the top of the page; it takes a see-through background with a fine line under it as soon as the page scrolls. The menu is Features, Pricing, Docs, Customers and Blog, with "Sign in" and a "Start free" button.
 - **Docs** at `/docs/`: one Markdown file per page, in groups, with a sidebar, a table of contents and a copy button on each code block.
@@ -49,7 +49,7 @@ The site runs at http://localhost:4321. Set `SITE_URL` in `.env` and on your hos
 
 1. **Your product's name and details:** `name`, `description`, `email` and `socialLinks` in `src/config/site.config.ts`. The first letter of the name is the logo and the favicon. The GitHub link in `socialLinks` is the GitHub icon in the header.
 2. **Your design:** `design` in `src/config/theme.config.mjs`, `'stage'` or `'grid'`. Restart `pnpm dev` after changing it: the config loads only that design's font.
-3. **Sign in:** `signIn.action` in `theme.config.mjs`, your app's sign-in address, or `signIn.show: false` to remove the link and the page.
+3. **Sign in and sign up:** `signIn.action` in `theme.config.mjs`, your app's sign-in address, or `signIn.show: false` to remove the link and the page; and `signUp`, your app's sign-up page, where the "Start free" buttons lead (without it, they lead to the Pricing page).
 4. **Your words:** every word on the pages is in `src/i18n/translations/<language>.ts`, grouped by page: `home` for the homepage, `bento` for the features' pictures, `plans` for the plans and prices, `pricingPage`, `about`, `contact`, `login` and so on.
 5. **Your posts and stories:** replace the demo's files in `src/content/blog/en/` and `src/content/projects/en/`.
 6. **Your own logo,** if you have one: set `letter` to `false` under `branding.logo` in `site.config.ts`, put `logo-full.svg` and `logo-full-dark.svg` in `src/assets/branding/`, and your icon in `public/favicon.svg`.
@@ -65,6 +65,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one is explained
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
 | `design` | The design: `'stage'` (the default) or `'grid'` |
 | `signIn` | `show` (`false` removes the Sign in link and `/login/`) and `action`, the address the form posts to; empty, the form sends nothing |
+| `signUp` | The address of your app's sign-up page: the "Start free" buttons lead there (the header, the hero, the closing bands, the Free and Growth plans); empty, they lead to the Pricing page |
 | `projects` | `false` removes the customer stories at `/customers/` and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them |
 | `docsGroups` | The docs' groups, in the order the sidebar shows them |
@@ -78,7 +79,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one is explained
 
 The rest is where Velocity puts it:
 
-- **The menu, the routes and the header button:** `src/config/nav.config.ts`.
+- **The menu and the routes:** `src/config/nav.config.ts`. The header's button and icons: `src/components/site/SiteHeader.astro`.
 - **The footer:** `src/components/site/SiteFooter.astro`.
 - **Light or dark on a first visit:** `defaultTheme` in `site.config.ts`: `'dark'` (the demo), `'light'` or `'system'`.
 - **The colours:** `src/styles/themes/lime.css`, with the lime and the dark text on it as hex in `src/config/colors.mjs` for the favicon and the share images. Each design's own rules are in `src/styles/theme.css`.

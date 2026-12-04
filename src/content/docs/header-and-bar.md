@@ -7,7 +7,7 @@ order: 3
 
 ## The header
 
-The header runs across the top of the page: the logo, the menu (Features, Pricing, Docs, Customers and Blog), then the light/dark button, the search icon, your GitHub icon, the "Sign in" link and the "Start free" button, which leads to the pricing page. The search icon opens the search page (`/search/`), and Sign in the sign-in page (`/login/`, with `signIn.show` on; see [Settings](/docs/settings/#sign-in)).
+The header runs across the top of the page: the logo, the menu (Features, Pricing, Docs, Customers and Blog), then the light/dark button, the search icon, your GitHub icon, the "Sign in" link and the "Start free" button, which leads to your sign-up page (`signUp`, see [Settings](/docs/settings/#sign-up)) or, without one, to the pricing page. The search icon opens the search page (`/search/`), and Sign in the sign-in page (`/login/`, with `signIn.show` on; see [Settings](/docs/settings/#sign-in)).
 
 At the top of the page the header has no background of its own, only a fine line under it. As soon as the page scrolls, it takes the page's background, a little see-through, with the page blurred behind it. In the `grid` design the line runs only across the ruled column. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
 

@@ -9,7 +9,7 @@ Astro Lumetric is a free theme for Astro 7: a ready-made website for a software 
 
 The demo's product, Lumetric, is made up: product analytics without cookies, with funnels, cohorts, paths and live visitors. Its companies, people, quotes, prices and figures are examples. The demo runs at [astro-lumetric.vercel.app](https://astro-lumetric.vercel.app).
 
-Astro Lumetric started as a copy of Astro Flightdeck, Hans Martens's theme for a software product, which is built on Astro Rocket and on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. From Velocity it has 70 components, a strict Content Security Policy, light and dark mode, search with Pagefind, forms with Astro Actions, share images made at build time, structured data and a sitemap.
+Astro Lumetric is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. From Velocity it has 70 components, a strict Content Security Policy, light and dark mode, search with Pagefind, forms with Astro Actions, share images made at build time, structured data and a sitemap.
 
 ## What you need
 

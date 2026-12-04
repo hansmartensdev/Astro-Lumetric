@@ -47,6 +47,16 @@ signIn: { show: true, action: 'https://app.yourproduct.com/session' },
 
 `action` is the full address of your app's own sign-in endpoint. The form posts `email` and `password` there, and the site's Content Security Policy allows that one address. The site itself never sees them. With `action: ''`, the form's fields are switched off and a note says sign-in isn't connected yet, so the page sends nothing. `show: false` removes the link and the page.
 
+## Sign up
+
+The "Start free" buttons, in the header, the hero, the closing bands and on the Free and Growth plans, lead to your app's own sign-up page once you give its address:
+
+```js
+signUp: 'https://app.yourproduct.com/signup',
+```
+
+Without one they lead to the Pricing page, as in the demo.
+
 ## Your text: translations/en.ts
 
 Almost every other line on the site is in `src/i18n/translations/en.ts` (the privacy page's text is in `src/i18n/privacy/en.astro`), grouped by page and section in the order they appear. A comment above many of the groups says where they show.
@@ -57,7 +67,7 @@ The homepage's heading is `home.hero.line1` and `home.hero.line2` in the Stage d
 
 ## The menu
 
-The header's menu is in `src/config/nav.config.ts`, under `navItems`: Features (a link to the homepage's `#features`), Pricing, Docs, Customers and Blog. There's no Home in it, because the logo leads home. About and Contact are in the footer and the phone menu. The button in the header is `cta` under `headerConfig`: Start free, which goes to the pricing page.
+The header's menu is in `src/config/nav.config.ts`, under `navItems`: Features (a link to the homepage's `#features`), Pricing, Docs, Customers and Blog. There's no Home in it, because the logo leads home. About and Contact are in the footer and the phone menu. The button in the header, Start free, goes to `signUp` in `theme.config.mjs`, or to the pricing page without one.
 
 Each item's `label` is a key in the translations, such as `nav.pricing`, and `order` sets its place.
 

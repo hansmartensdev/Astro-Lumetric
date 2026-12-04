@@ -22,6 +22,7 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import en from '@/i18n/translations/en';
 import { settings } from '@/config/theme.config.mjs';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 interface Props {
   eyebrow?: string;
@@ -40,7 +41,7 @@ const own = Astro.props;
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
 const tk = (key: string) => t(`closingContact.${key}` as never);
-const primary = own.primary ?? { label: tk('primary'), href: localizeRoute('pricing', locale) };
+const primary = own.primary ?? { label: tk('primary'), href: signUpHref(locale) };
 const secondary =
   own.secondary === false ? undefined : (own.secondary ?? { label: tk('secondary'), href: localizeRoute('contact', locale) });
 const points = own.points ?? en.closingContact.points.map((_, i) => tk(`points.${i}`));

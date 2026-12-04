@@ -16,6 +16,7 @@ import Plans from '@/components/saas/Plans.astro';
 import Faq from '@/components/saas/Faq.astro';
 import en from '@/i18n/translations/en';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 interface Props {
   locale: Locale;
@@ -80,7 +81,7 @@ const top = 1;
     eyebrow={t('pricingPage.closing.eyebrow')}
     title={t('pricingPage.closing.title')}
     lead={t('pricingPage.closing.lead')}
-    primary={{ label: t('pricingPage.closing.primary'), href: localizeRoute('pricing', locale) }}
+    primary={{ label: t('pricingPage.closing.primary'), href: signUpHref(locale) }}
     secondary={{ label: t('pricingPage.closing.secondary'), href: localizeRoute('contact', locale) }}
   />
 </LandingLayout>
