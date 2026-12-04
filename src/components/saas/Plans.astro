@@ -1,0 +1,143 @@
+---
+/**
+ * Plans: the three plan cards, the middle one marked. The prices and words
+ * are under `plans` in the translations (the demo's prices).
+ *
+ * `billing`: the Monthly / Yearly switch above the cards (the Pricing page).
+ * Without it the cards show the monthly price (the homepage). The switch is
+ * two buttons; its script only sets data-billing on the wrapper, and CSS
+ * shows the matching price. Without the script the monthly price shows.
+ */
+import Button from '@/components/ui/form/Button/Button.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import en from '@/i18n/translations/en';
+import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+
+interface Props {
+  billing?: boolean;
+}
+
+const { billing = false } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const plans = en.plans.items.map((p, i) => ({
+  name: t(`plans.items.${i}.name` as never),
+  lead: t(`plans.items.${i}.lead` as never),
+  cta: t(`plans.items.${i}.cta` as never),
+  monthly: t(`plans.items.${i}.monthly` as never),
+  yearly: t(`plans.items.${i}.yearly` as never),
+  free: p.monthly === '€0',
+  features: p.features.map((_, j) => t(`plans.items.${i}.features.${j}` as never)),
+}));
+// The middle plan is the one most people choose; the last one leads to contact.
+const top = 1;
+const href = (i: number) => localizeRoute(i === plans.length - 1 ? 'contact' : 'pricing', locale);
+---
+
+<div class="fd-plans" data-billing="monthly" data-plans>
+  {billing && (
+    <div class="fd-billing" role="group" aria-label={t('pricingPage.billing')} data-reveal>
+      <button type="button" aria-pressed="true" data-billing-choice="monthly">{t('pricingPage.monthly')}</button>
+      <button type="button" aria-pressed="false" data-billing-choice="yearly">
+        {t('pricingPage.yearly')} <span class="fd-billing__note">{t('pricingPage.yearlyNote')}</span>
+      </button>
+    </div>
+  )}
+  <div class="grid items-stretch gap-6 md:grid-cols-3">
+    {plans.map((p, i) => (
+      <Card variant="elevated" padding="lg" class:list={['rk-glass relative flex h-full flex-col', i === top && 'fd-plan--top']} data-spot data-reveal data-reveal-delay={i || undefined}>
+        {i === top && <span class="fd-plan__flag">{t('plans.flag')}</span>}
+        <h3 class="font-display text-xl font-bold text-foreground">{p.name}</h3>
+        <p class="mt-1 text-sm text-foreground-muted">{p.lead}</p>
+        <p class="mt-6 flex items-baseline gap-2" data-price="monthly">
+          <span class="font-display text-5xl font-bold tracking-tight text-foreground">{p.monthly}</span>
+          <span class="text-sm text-foreground-muted">{p.free ? t('plans.free') : t('plans.perMonth')}</span>
+        </p>
+        <p class="mt-6 flex items-baseline gap-2" data-price="yearly">
+          <span class="font-display text-5xl font-bold tracking-tight text-foreground">{p.yearly}</span>
+          <span class="text-sm text-foreground-muted">{p.free ? t('plans.free') : t('plans.perYear')}</span>
+        </p>
+        <ul class="mt-6 flex flex-1 flex-col gap-3" role="list">
+          {p.features.map((f) => (
+            <li class="flex items-start gap-3 text-sm text-foreground-secondary">
+              <Icon name="check" size="sm" class="mt-0.5 shrink-0 text-brand-500" />{f}
+            </li>
+          ))}
+        </ul>
+        <Button class="mt-8 w-full" variant={i === top ? 'primary' : 'outline'} href={href(i)} trailingIcon="arrow-right">{p.cta}</Button>
+      </Card>
+    ))}
+  </div>
+</div>
+
+<script>
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-plans]:not([data-plans-ready])').forEach((root) => {
+      root.dataset.plansReady = '';
+      const buttons = root.querySelectorAll<HTMLButtonElement>('[data-billing-choice]');
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => {
+          root.dataset.billing = b.dataset.billingChoice;
+          buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        }),
+      );
+    });
+  }
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>
+
+<style>
+  .fd-plans[data-billing='monthly'] [data-price='yearly'],
+  .fd-plans[data-billing='yearly'] [data-price='monthly'] {
+    display: none;
+  }
+  .fd-billing {
+    display: flex;
+    width: fit-content;
+    gap: 4px;
+    margin: 0 auto 40px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklch, var(--brand-500) 40%, transparent);
+    background: var(--color-background-secondary);
+  }
+  .fd-billing button {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-foreground-secondary);
+    cursor: pointer;
+  }
+  .fd-billing button[aria-pressed='true'] {
+    background: var(--brand-600);
+    color: white;
+  }
+  .fd-billing__note {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  :global(.fd-plan--top) {
+    border-color: var(--brand-500) !important;
+    box-shadow:
+      0 0 0 1px var(--brand-500),
+      0 30px 80px -30px color-mix(in oklch, var(--brand-500) 60%, transparent) !important;
+  }
+  .fd-plan__flag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    translate: -50% 0;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--brand-600);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

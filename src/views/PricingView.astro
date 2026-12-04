@@ -1,0 +1,136 @@
+---
+/**
+ * The Pricing page: the hero, the plans with the Monthly / Yearly switch
+ * (saas/Plans), a table of what each plan includes, the questions
+ * (saas/Faq) and the closing band. Copy under `pricingPage` and `plans`.
+ * In the table, '+' is a check and '-' a dash; anything else is shown as
+ * it is.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Plans from '@/components/saas/Plans.astro';
+import Faq from '@/components/saas/Faq.astro';
+import en from '@/i18n/translations/en';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const plans = en.plans.items.map((_, i) => t(`plans.items.${i}.name` as never));
+const cols = ['starter', 'team', 'agency'] as const;
+const rows = en.pricingPage.compare.rows.map((_, i) => ({
+  label: t(`pricingPage.compare.rows.${i}.label` as never),
+  cells: cols.map((c) => t(`pricingPage.compare.rows.${i}.${c}` as never)),
+}));
+const top = 1;
+---
+
+<LandingLayout title={t('meta.pricing.title')} description={t('meta.pricing.description')}>
+  <RocketHero size="page" icon="tag" badge={t('pricingPage.badge')} lines={[t('pricingPage.line1'), t('pricingPage.line2')]} lead={t('pricingPage.lead')} />
+
+  <Section tone="secondary" aria-label={t('pricingPage.badge')}>
+    <Plans billing />
+  </Section>
+
+  <Section aria-labelledby="fd-compare">
+    <SectionHead id="fd-compare" icon="list-checks" badge={t('pricingPage.compare.eyebrow')} title={t('pricingPage.compare.title')} />
+    <div class="fd-table rk-glass" data-spot data-reveal role="region" aria-labelledby="fd-compare" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">{t('pricingPage.compare.feature')}</span></th>
+            {plans.map((p, i) => <th scope="col" class:list={[i === top && 'is-top']}>{p}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {r.cells.map((c, i) => (
+                <td class:list={[i === top && 'is-top']}>
+                  {c === '+' ? (
+                    <><Icon name="check" size="sm" class="mx-auto text-brand-500" /><span class="sr-only">{t('pricingPage.compare.included')}</span></>
+                  ) : c === '-' ? (
+                    <><span class="fd-none" aria-hidden="true">—</span><span class="sr-only">{t('pricingPage.compare.notIncluded')}</span></>
+                  ) : (
+                    c
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section tone="secondary" aria-labelledby="fd-pricing-faq">
+    <SectionHead id="fd-pricing-faq" icon="circle-help" badge={t('home.faq.eyebrow')} title={t('home.faq.title')} />
+    <Faq />
+  </Section>
+
+  <ClosingCta
+    eyebrow={t('pricingPage.closing.eyebrow')}
+    title={t('pricingPage.closing.title')}
+    lead={t('pricingPage.closing.lead')}
+    primary={{ label: t('pricingPage.closing.primary'), href: localizeRoute('pricing', locale) }}
+    secondary={{ label: t('pricingPage.closing.secondary'), href: localizeRoute('contact', locale) }}
+  />
+</LandingLayout>
+
+<style>
+  .fd-table {
+    border-radius: 16px;
+    overflow-x: auto;
+  }
+  .fd-table:focus-visible {
+    outline: 2px solid var(--brand-500);
+    outline-offset: 3px;
+  }
+  .fd-table table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .fd-table th,
+  .fd-table td {
+    padding: 14px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-foreground-secondary);
+  }
+  .fd-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .fd-table thead th {
+    font-family: var(--font-display, inherit);
+    font-size: 17px;
+    color: var(--color-foreground);
+    padding-block: 20px;
+  }
+  .fd-table tbody th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+  .fd-table .is-top {
+    background: color-mix(in oklch, var(--brand-500) 8%, transparent);
+  }
+  .fd-table thead .is-top {
+    color: var(--brand-700);
+  }
+  :global(.dark) .fd-table thead .is-top {
+    color: var(--brand-300);
+  }
+  .fd-none {
+    color: var(--color-foreground-subtle);
+  }
+</style>

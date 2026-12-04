@@ -1,0 +1,340 @@
+---
+/**
+ * ClosingCta
+ *
+ * The call to action at the foot of every page: an inset card on the
+ * closing band (the site's deep colour, glows and grain), with the hero's
+ * grid of fine lines and a light rim along its top edge. On the left a
+ * pill, the heading, a line, two buttons and three short points with a
+ * check; on the right a status panel in the style of the homepage's
+ * dashboard: the demo's sites, their uptime over 30 days, and an alert
+ * that a site is up again. The panel is decorative (aria-hidden) and
+ * hides on a phone, where the text and buttons fill the card.
+ *
+ * Text comes from `closingContact` in the translations: the first button
+ * goes to Pricing, the second to Contact. A page can pass its own words,
+ * links and points; what it leaves out comes from the translations.
+ * `panel={false}` leaves the status panel out and centres the text.
+ */
+import ClosingBand from '@/components/fx/ClosingBand.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import en from '@/i18n/translations/en';
+import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  primary?: { label: string; href: string };
+  /** false: only the first button. */
+  secondary?: { label: string; href: string } | false;
+  /** The short points under the buttons; [] leaves them out. */
+  points?: string[];
+  /** false: no status panel; the text is centred. */
+  panel?: boolean;
+}
+
+const own = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const k = 'closingContact';
+const tk = (key: string) => t(`${k}.${key}` as never);
+const primary = own.primary ?? {
+  label: tk('primary'),
+  href: localizeRoute('pricing', locale),
+};
+const secondary = own.secondary === false ? undefined : own.secondary ?? {
+  label: tk('secondary'),
+  href: localizeRoute('contact', locale),
+};
+const points = own.points ?? en.closingContact.points.map((_, i) => tk(`points.${i}`));
+const showPanel = own.panel !== false;
+
+// The demo's sites with 30 days of checks each: a bar per day, one slow day
+// for the API and one for the shop, to match their uptime.
+const slowDays: Record<number, number> = { 1: 19, 2: 8 };
+const sites = en.closingContact.panel.sites.map((_, i) => ({
+  name: tk(`panel.sites.${i}.name`),
+  uptime: tk(`panel.sites.${i}.uptime`),
+  slow: slowDays[i],
+}));
+const days = Array.from({ length: 30 }, (_, d) => d);
+---
+
+<div class="fd-cta-wrap px-4 py-[var(--space-section)] sm:px-6">
+  <ClosingBand class="fd-cta mx-auto max-w-6xl">
+    <span class="fd-cta__grid" aria-hidden="true"></span>
+    <span class="fd-cta__rim" aria-hidden="true"></span>
+    <section
+      aria-labelledby="closing-heading"
+      class:list={[
+        'fd-cta__inner',
+        showPanel ? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]' : 'fd-cta__inner--centre',
+      ]}
+    >
+      <div class="fd-cta__text">
+        <p class="fd-cta__pill">
+          <span class="fd-cta__dot" aria-hidden="true"></span>
+          {own.eyebrow ?? tk('eyebrow')}
+        </p>
+        <h2
+          id="closing-heading"
+          class="font-display text-foreground mt-5 text-4xl leading-[1.04] font-bold tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.5rem]"
+        >
+          {own.title ?? tk('title')}
+        </h2>
+        <p class="fd-cta__lead text-foreground-secondary mt-5 max-w-xl text-lg">{own.lead ?? tk('lead')}</p>
+        <div class="fd-cta__actions mt-8 flex flex-wrap gap-3">
+          <Button size="lg" href={primary.href}>
+            {primary.label}
+            <Icon name="arrow-right" size="sm" />
+          </Button>
+          {secondary && (
+            <Button size="lg" variant="secondary" href={secondary.href}>
+              {secondary.label}
+            </Button>
+          )}
+        </div>
+        {points.length > 0 && (
+          <ul class="fd-cta__points">
+            {points.map((p) => (
+              <li>
+                <Icon name="circle-check" size="sm" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {showPanel && (
+        <div class="fd-cta__visual" aria-hidden="true">
+          <div class="fd-cta__panel">
+            <div class="fd-cta__head">
+              <span class="fd-cta__live"></span>
+              <b>{tk('panel.status')}</b>
+              <small>{tk('panel.period')}</small>
+            </div>
+            <ul class="fd-cta__sites">
+              {sites.map((s) => (
+                <li>
+                  <span class="fd-cta__name">{s.name}</span>
+                  <span class="fd-cta__uptime">{s.uptime}</span>
+                  <span class="fd-cta__bars">
+                    {days.map((d) => <i class:list={[d === s.slow && 'is-slow']} />)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="fd-cta__toast">
+            <Icon name="circle-check" size="sm" />
+            <span>{t('bento.alertUp')}</span>
+            <time>{t('bento.alertNow')}</time>
+          </p>
+        </div>
+      )}
+    </section>
+  </ClosingBand>
+</div>
+
+<style>
+  /* The card: rounded, with a fine light edge and a deep shadow in the
+     site's colour, so it lifts off the page in both modes. */
+  .fd-cta-wrap :global(.fd-cta) {
+    border-radius: 28px;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 30px 80px -30px color-mix(in oklch, var(--brand-700) 70%, transparent);
+  }
+  /* The hero's grid of fine lines, strongest at the top right, behind the
+     panel, and fading out towards the text. */
+  .fd-cta__grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(80% 90% at 80% 20%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(80% 90% at 80% 20%, #000 0%, transparent 75%);
+  }
+  /* A light rim along the top edge, brightest in the middle. */
+  .fd-cta__rim {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.7), transparent);
+  }
+  .fd-cta__inner {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+    padding: 56px 28px;
+  }
+  @media (min-width: 640px) {
+    .fd-cta__inner {
+      padding: 64px 56px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .fd-cta__inner {
+      padding: 80px 64px;
+      gap: 56px;
+    }
+  }
+  .fd-cta__inner--centre {
+    text-align: center;
+  }
+  .fd-cta__inner--centre .fd-cta__lead {
+    margin-inline: auto;
+  }
+  .fd-cta__inner--centre .fd-cta__actions,
+  .fd-cta__inner--centre .fd-cta__points {
+    justify-content: center;
+  }
+  .fd-cta__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    background: rgb(255 255 255 / 0.08);
+    color: var(--color-foreground-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .fd-cta__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--success) 25%, transparent);
+  }
+  .fd-cta__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 28px;
+    color: var(--color-foreground-secondary);
+    font-size: 15px;
+  }
+  .fd-cta__points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fd-cta__points :global(svg) {
+    color: var(--brand-200);
+  }
+
+  /* The status panel, in the dashboard's style: glass over the band. */
+  .fd-cta__visual {
+    position: relative;
+    display: none;
+    padding-bottom: 36px;
+  }
+  @media (min-width: 640px) {
+    .fd-cta__visual {
+      display: block;
+    }
+  }
+  .fd-cta__panel {
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(8px);
+  }
+  .fd-cta__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    font-size: 14px;
+  }
+  .fd-cta__head b {
+    font-weight: 600;
+  }
+  .fd-cta__head small {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--color-foreground-muted);
+  }
+  .fd-cta__live {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--success) 25%, transparent);
+  }
+  .fd-cta__sites li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    align-items: center;
+    padding: 12px 0;
+    font-size: 13px;
+  }
+  .fd-cta__sites li + li {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+  .fd-cta__name {
+    font-weight: 500;
+  }
+  .fd-cta__uptime {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-foreground-secondary);
+  }
+  .fd-cta__bars {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 3px;
+    height: 18px;
+  }
+  .fd-cta__bars i {
+    flex: 1;
+    border-radius: 2px;
+    background: color-mix(in oklch, var(--success) 70%, var(--brand-200));
+  }
+  .fd-cta__bars i.is-slow {
+    background: var(--color-warning, oklch(0.78 0.15 75));
+  }
+  /* The alert, overlapping the panel's bottom left corner. */
+  .fd-cta__toast {
+    position: absolute;
+    left: -20px;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 92%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--brand-950);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.55);
+  }
+  .fd-cta__toast :global(svg) {
+    flex-shrink: 0;
+    color: oklch(52% 0.15 150);
+  }
+  .fd-cta__toast time {
+    margin-left: 6px;
+    font-weight: 500;
+    color: oklch(45% 0.03 260);
+  }
+</style>

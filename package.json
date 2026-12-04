@@ -1,0 +1,107 @@
+{
+  "name": "astro-flightdeck",
+  "version": "1.0.0",
+  "description": "Astro Flightdeck: a free Astro 7 theme for a software product: a homepage, pricing, docs and a blog, built on Astro Rocket and Velocity by Southwell Media",
+  "type": "module",
+  "author": "Hans Martens",
+  "license": "MIT",
+  "keywords": [
+    "astro",
+    "astro-theme",
+    "theme",
+    "tailwind",
+    "tailwindcss",
+    "typescript",
+    "saas",
+    "landing-page",
+    "pricing",
+    "docs",
+    "blog",
+    "starter",
+    "starter-kit",
+    "seo"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hansmartensdev/Astro-Flightdeck.git"
+  },
+  "homepage": "https://github.com/hansmartensdev/Astro-Flightdeck#readme",
+  "bugs": {
+    "url": "https://github.com/hansmartensdev/Astro-Flightdeck/issues"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:bg": "astro dev --background",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "validate": "eslint . && astro check && vitest run && astro build && node scripts/check-agent.mjs",
+    "check:agent": "node scripts/check-agent.mjs",
+    "check:registry": "node scripts/check-registry.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/netlify": "8.2.14",
+    "@astrojs/node": "11.1.14",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/geist": "^5.3.0",
+    "astro": "7.4.13",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "fontkit": "^3.0.0",
+    "lucide": "^1.83.0",
+    "lucide-react": "^1.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "satori": "^0.63.2",
+    "satori-html": "^0.3.2",
+    "schema-dts": "^2.1.0",
+    "sharp": "^0.35.5",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@emnapi/runtime": "1.11.3",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.2",
+    "globals": "^17.14.0",
+    "pagefind": "^1.6.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@10.28.2"
+}

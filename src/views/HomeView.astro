@@ -1,0 +1,267 @@
+---
+/**
+ * Astro Flightdeck's homepage: a software product's landing page. Rendered
+ * by src/pages/index.astro and src/pages/[lang]/index.astro.
+ *
+ * The hero with the product's dashboard (saas/AppMock) under the buttons,
+ * then the sections, each a <Section> taking turns on the two backgrounds:
+ * the logos, the features (saas/Bento, #features), the alerts beside a card,
+ * how it works (three steps), the numbers, the plans (saas/Plans), the
+ * quotes, the questions (saas/Faq), and the closing band.
+ *
+ * All copy is in src/i18n/translations/<locale>.ts under `home`.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import CountUp from '@/components/fx/CountUp.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ProofTile from '@/components/site/ProofTile.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import AppMock from '@/components/saas/AppMock.astro';
+import Bento from '@/components/saas/Bento.astro';
+import Plans from '@/components/saas/Plans.astro';
+import Faq from '@/components/saas/Faq.astro';
+import en from '@/i18n/translations/en';
+import { settings } from '@/config/theme.config.mjs';
+import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const h = en.home;
+
+const logoIcons = ['wind', 'sun', 'mountain', 'leaf', 'anchor', 'atom'];
+const logos = h.logos.names.map((_, i) => ({ name: t(`home.logos.names.${i}` as never), icon: logoIcons[i] }));
+const alertIcons = ['circle-alert', 'timer', 'circle-check'];
+const alertKinds = ['down', 'slow', 'up'];
+const alerts = h.alerts.items.map((_, i) => ({
+  icon: alertIcons[i],
+  kind: alertKinds[i],
+  title: t(`home.alerts.items.${i}.title` as never),
+  detail: t(`home.alerts.items.${i}.detail` as never),
+  time: t(`home.alerts.items.${i}.time` as never),
+}));
+const points = h.alerts.points.map((_, i) => t(`home.alerts.points.${i}` as never));
+const steps = h.steps.items.map((_, i) => ({
+  title: t(`home.steps.items.${i}.title` as never),
+  body: t(`home.steps.items.${i}.body` as never),
+}));
+const numbers = h.numbers.items.map((_, i) => ({
+  value: t(`home.numbers.items.${i}.value` as never),
+  label: t(`home.numbers.items.${i}.label` as never),
+}));
+const quotes = h.quotes.items.map((_, i) => ({
+  quote: t(`home.quotes.items.${i}.quote` as never),
+  name: t(`home.quotes.items.${i}.name` as never),
+  role: t(`home.quotes.items.${i}.role` as never),
+}));
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2);
+const pricing = localizeRoute('pricing', locale);
+const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog/', locale);
+---
+
+<LandingLayout title={t('meta.home.title')} description={t('meta.home.description')}>
+  {/* ---------- Hero, with the dashboard under the buttons ---------- */}
+  <RocketHero badge={t('home.hero.badge')} pulse highlight lines={[t('home.hero.line1'), t('home.hero.line2')]} lead={t('home.hero.lead')}>
+    <div slot="actions" class="fd-hero-actions">
+      <Button size="lg" href={pricing} leadingIcon="rocket" trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
+      <Button size="lg" variant="secondary" class="fd-hero-secondary" href={`${localizeRoute('home', locale)}#how-it-works`} leadingIcon="play" trailingIcon="arrow-right">{t('home.hero.secondary')}</Button>
+    </div>
+    <p class="fd-hero-note">{t('home.hero.note')}</p>
+    <div class="fd-hero-mock"><AppMock /></div>
+  </RocketHero>
+
+  {/* ---------- Logos ---------- */}
+  <Section tone="secondary" aria-labelledby="fd-logos" inner="flex flex-col gap-8">
+    <h2 id="fd-logos" class="text-center text-sm font-semibold tracking-[0.1em] text-foreground-muted uppercase" data-reveal>{t('home.logos.title')}</h2>
+    <ul class="fd-logos" role="list" data-reveal>
+      {logos.map((l) => <li><Icon name={l.icon} size="md" />{l.name}</li>)}
+    </ul>
+  </Section>
+
+  {/* ---------- Features: the bento grid ---------- */}
+  <Section id="features" aria-labelledby="fd-features">
+    <SectionHead id="fd-features" icon="sparkles" badge={t('home.features.eyebrow')} title={t('home.features.title')} lead={t('home.features.lead')} />
+    <Bento />
+  </Section>
+
+  {/* ---------- Alerts: the text beside a card of alerts ---------- */}
+  <Section tone="secondary" aria-labelledby="fd-alerts" inner="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="flex flex-col items-start gap-6" data-reveal>
+      <Badge variant="brand" pill><Icon name="bell-ring" size="sm" />{t('home.alerts.eyebrow')}</Badge>
+      <h2 id="fd-alerts" class="font-display text-3xl font-bold text-foreground md:text-4xl">
+        {t('home.alerts.title')} <span class="text-brand-600 dark:text-brand-400">{t('home.alerts.titleHighlight')}</span>
+      </h2>
+      <p class="text-lg leading-relaxed text-foreground-muted">{t('home.alerts.body')}</p>
+      <ul class="flex flex-col gap-3" role="list">
+        {points.map((p) => (
+          <li class="flex items-center gap-3 text-foreground-secondary"><Icon name="circle-check" size="sm" class="text-brand-500" />{p}</li>
+        ))}
+      </ul>
+    </div>
+    <Card variant="elevated" padding="lg" class="rk-glass" data-spot data-reveal data-reveal-delay="1">
+      <ul class="flex flex-col gap-3" role="list">
+        {alerts.map((a) => (
+          <li class:list={['fd-alert', `fd-alert--${a.kind}`]}>
+            <Icon name={a.icon} size="md" class="fd-alert__icon" />
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold text-foreground">{a.title}</p>
+              <p class="text-xs text-foreground-muted">{a.detail}</p>
+            </div>
+            <span class="text-xs text-foreground-muted">{a.time}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  </Section>
+
+  {/* ---------- How it works: three steps ---------- */}
+  <Section id="how-it-works" aria-labelledby="fd-steps">
+    <SectionHead id="fd-steps" icon="list-ordered" badge={t('home.steps.eyebrow')} title={t('home.steps.title')} />
+    <div class="grid gap-6 md:grid-cols-3">
+      {steps.map((s, i) => (
+        <ProofTile number={`0${i + 1}`} title={s.title} data-reveal data-reveal-delay={i || undefined}>{s.body}</ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  {/* ---------- Numbers ---------- */}
+  <Section tone="secondary" aria-labelledby="fd-numbers">
+    <SectionHead id="fd-numbers" icon="chart-line" badge={t('home.numbers.eyebrow')} title={t('home.numbers.title')} />
+    <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+      {numbers.map((n, i) => (
+        <ProofTile size="sm" data-reveal data-reveal-delay={i || undefined}>
+          <strong class="block font-display text-4xl font-bold text-foreground"><CountUp value={n.value} /></strong>
+          <span class="mt-1 block">{n.label}</span>
+        </ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  {/* ---------- Pricing: the three plans ---------- */}
+  <Section aria-labelledby="fd-pricing">
+    <SectionHead id="fd-pricing" icon="tag" badge={t('home.pricing.eyebrow')} title={t('home.pricing.title')} lead={t('home.pricing.lead')} />
+    <Plans />
+    <div class="flex justify-center">
+      <Button variant="outline" href={pricing} trailingIcon="arrow-right">{t('home.pricing.compare')}</Button>
+    </div>
+  </Section>
+
+  {/* ---------- Quotes ---------- */}
+  <Section tone="secondary" aria-labelledby="fd-quotes">
+    <SectionHead id="fd-quotes" icon="quote" badge={t('home.quotes.eyebrow')} title={t('home.quotes.title')} />
+    <div class="grid gap-6 md:grid-cols-3">
+      {quotes.map((q, i) => (
+        <Card variant="elevated" padding="lg" class="rk-glass h-full" data-spot data-reveal data-reveal-delay={i || undefined}>
+          <figure class="flex h-full flex-col gap-4">
+            <blockquote class="flex-1 leading-relaxed text-foreground-muted">{q.quote}</blockquote>
+            <figcaption class="flex items-center gap-3 border-t border-border pt-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-600 dark:text-brand-300" aria-hidden="true">{initials(q.name)}</span>
+              <span>
+                <span class="block text-sm font-semibold text-foreground">{q.name}</span>
+                <span class="block text-xs text-foreground-muted">{q.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  {/* ---------- Questions ---------- */}
+  <Section aria-labelledby="fd-faq">
+    <SectionHead id="fd-faq" icon="circle-help" badge={t('home.faq.eyebrow')} title={t('home.faq.title')} />
+    <Faq />
+  </Section>
+
+  <ClosingCta
+    eyebrow={t('home.closing.eyebrow')}
+    title={t('home.closing.title')}
+    lead={t('home.closing.lead')}
+    primary={{ label: t('home.closing.primary'), href: pricing }}
+    secondary={{ label: t('home.closing.secondary'), href: docs }}
+  />
+</LandingLayout>
+
+<style>
+  .fd-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .fd-hero-actions :global(.fd-hero-secondary) {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  }
+  .fd-hero-actions :global(.fd-hero-secondary:hover) {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  }
+  .fd-hero-note {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--color-foreground-muted);
+  }
+  /* The dashboard: wider than the text, up to 68rem, with 16px either side
+     on a phone. */
+  .fd-hero-mock {
+    margin-top: 56px;
+    width: min(68rem, calc(100vw - 32px));
+    margin-inline: calc(50% - min(34rem, 50vw - 16px));
+  }
+  @media (max-width: 639px) {
+    .fd-hero-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    :global(.rk-hero__actions:has(.fd-hero-actions)) {
+      align-self: stretch;
+      width: 100%;
+    }
+  }
+  .fd-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 48px;
+    color: var(--color-foreground-muted);
+    font-family: var(--font-display, inherit);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .fd-logos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fd-alert {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background: color-mix(in oklch, var(--color-background) 60%, transparent);
+  }
+  .fd-alert--down :global(.fd-alert__icon) {
+    color: var(--color-error, oklch(0.63 0.2 25));
+  }
+  .fd-alert--slow :global(.fd-alert__icon) {
+    color: var(--color-warning, oklch(0.72 0.15 70));
+  }
+  .fd-alert--up :global(.fd-alert__icon) {
+    color: var(--color-success, oklch(0.62 0.15 160));
+  }
+</style>

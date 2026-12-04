@@ -1,0 +1,323 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import LightField from '@/components/fx/LightField.astro';
+import Spotlight from '@/components/fx/Spotlight.astro';
+import ProjectCover from '@/components/fx/ProjectCover.astro';
+import PostToc from '@/components/fx/PostToc.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import ReadingProgress from '@/components/site/ReadingProgress.astro';
+import Motion from '@/components/fx/Motion.astro';
+import Comments from '@/components/site/Comments.astro';
+import { settings } from '@/config/theme.config.mjs';
+import { getPostTagUrl } from '@/lib/blog';
+import { iconFor, toneFor, type PostCategory } from '@/lib/post-tone';
+import ShareBar from '@/components/blog/ShareBar.astro';
+import RelatedPosts from '@/components/blog/RelatedPosts.astro';
+import NewsletterSignup from '@/components/blog/NewsletterSignup.astro';
+import { getLocale, localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { createBlogPostSchema } from '@/lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  publishedAt: Date;
+  updatedAt?: Date;
+  author?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  tags?: string[];
+  slug?: string;
+  readingTime?: number;
+  /** hreflang alternates (translations of this post) */
+  alternates?: { locale: Locale; href: string }[];
+  /** The post's category (blogFields): its colour and the cover's word. */
+  category?: PostCategory;
+  /** The word on the cover the theme draws. */
+  cover?: string;
+  /** The icon above that word (iconFor in post-tone.ts). */
+  icon?: string;
+  /** The post's headings, for the table of contents. */
+  headings?: { depth: number; slug: string; text: string }[];
+  /** false hides the comments on this post. */
+  comments?: boolean;
+}
+
+const {
+  title,
+  readingTime,
+  description,
+  publishedAt,
+  updatedAt,
+  author = 'Team',
+  image,
+  imageAlt,
+  tags = [],
+  slug = '',
+  alternates,
+  category = 'product',
+  cover,
+  icon,
+  headings = [],
+  comments = true,
+} = Astro.props;
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const blogHref = localizeRoute('blog', locale);
+
+// A post image becomes the social preview; otherwise SEO.astro uses the generated /og/<path>.png
+const ogImage = image?.src;
+
+const breadcrumbs = [
+  { label: t('nav.home'), href: localizeRoute('home', locale) },
+  { label: t('nav.blog'), href: blogHref },
+  { label: title },
+];
+
+// Get full URL for sharing
+const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+// The post as structured data. Its image is the post's own, or the share card
+// generated for this page (the same address SEO.astro uses for og:image).
+const sharePath = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const postSchema = createBlogPostSchema({
+  title,
+  description,
+  url: fullUrl,
+  image: new URL(ogImage ?? `/og/${sharePath}.png`, Astro.site).toString(),
+  datePublished: publishedAt,
+  dateModified: updatedAt,
+  author: { name: author },
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={ogImage}
+  imageAlt={imageAlt || title}
+  alternates={alternates}
+  article={{
+    publishedTime: publishedAt,
+    modifiedTime: updatedAt,
+    authors: [author],
+    tags,
+  }}
+>
+  <SiteHeader slot="header" alternates={alternates} />
+
+  <JsonLd schema={postSchema} />
+
+  <LightField />
+  <Spotlight />
+  {settings.motion && <Motion />}
+
+  {settings.readingProgress && <ReadingProgress target="[data-pagefind-body]" />}
+
+  {/* The post's head: the breadcrumbs and the cover, then the
+      category, date and reading time, the title, the description and the
+      author, left-aligned, on the page's own background. */}
+  {/* Dark mode: the post sits on a reading veil, the darkest layer over the
+      light (after deployvelocity.com's "dim" sections), so the light glows
+      through it softly and never shines straight behind the text. */}
+  <div class="rk-read">
+  <div class="post-top mx-auto max-w-6xl px-6" data-post-intro>
+    <Breadcrumbs items={breadcrumbs} class="mb-6" />
+    <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" grid class="post-cover" />
+  </div>
+
+  <header class="mx-auto max-w-6xl px-6 pt-10" data-post-intro>
+    <p class="text-foreground-muted font-mono text-xs font-semibold tracking-[0.12em] uppercase">
+      {t(`blogPage.categories.${category}`)} · <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>{readingTime && <> · {t('blog.minRead', { minutes: readingTime })}</>}
+    </p>
+    <h1 id="post-title" class="font-display text-foreground mt-3 max-w-4xl text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-balance md:text-6xl">{title}</h1>
+    <p class="text-foreground-secondary mt-5 max-w-2xl text-lg">{description}</p>
+    <p class="post-author">
+      <span class="post-author__avatar" aria-hidden="true">{author.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
+      {author}
+    </p>
+  </header>
+
+  <div class="mx-auto max-w-6xl px-6 py-12">
+  <article>
+    <div class="post-grid">
+      <div class="post-toc-inline"><PostToc headings={headings} variant="inline" /></div>
+      <div class="min-w-0">
+      <!-- Article Content (indexed by Pagefind) -->
+      <div
+        data-pagefind-body
+        data-pagefind-meta={`title:${title}`}
+        class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-700 prose-pre:border prose-pre:border-border dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 dark:[&_:not(pre)>code]:bg-brand-900/30 dark:[&_:not(pre)>code]:text-brand-300 max-w-none"
+      >
+        <slot />
+      </div>
+
+      <!-- Article Footer: tags, sharing and the way back -->
+      <footer class="rk-divider mt-12 pt-8">
+        {tags.length > 0 && (
+          <ul class="post-tags" role="list" aria-label={t('blogPage.tags')} data-no-reveal>
+            {tags.map((tag) => (
+              <li><a href={getPostTagUrl(tag, locale)}>#{tag}</a></li>
+            ))}
+          </ul>
+        )}
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          {/* The way back, as a project page's "All projects": an outline button. */}
+          <Button href={blogHref} variant="outline" leadingIcon="arrow-left">
+            {t('blog.backToBlog')}
+          </Button>
+        </div>
+      </footer>
+      </div>
+      <aside class="post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
+    </div>
+  </article>
+  {/* New posts by email: the newsletter, under each post only
+      (theme.config.mjs → newsletter). */}
+  {settings.newsletter && (
+    <div class="mt-16">
+      <NewsletterSignup />
+    </div>
+  )}
+  {comments && (
+    <div class="mt-16">
+      <Comments title={title} />
+    </div>
+  )}
+  </div>
+
+  </div>
+
+  <!-- Related Posts -->
+  {
+    tags.length > 0 && (
+      <div class="mx-auto max-w-6xl px-6 pb-16">
+        <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
+      </div>
+    )
+  }
+
+  <ClosingCta
+    eyebrow={t('blogPage.cta.badge')}
+    title={t('blogPage.cta.heading')}
+    lead={t('blogPage.cta.lead')}
+    primary={{ label: t('blogPage.cta.button'), href: localizePath('/blog/getting-started-with-astro-flightdeck/', locale) }}
+    secondary={false}
+    points={[]}
+    panel={false}
+  />
+  {/* Share, floating at the bottom of the screen while reading, as on
+      hansmartens.dev. Outside the sections: each section is a layer of its
+      own (z-10), and a later one would be drawn over the bar. */}
+  {slug && <ShareBar title={title} url={fullUrl} />}
+
+  <SiteFooter slot="footer" background="secondary" showCopyright={false} />
+</BaseLayout>
+
+<style>
+  :global(html.dark:has(.fx-light)) .rk-read {
+    position: relative;
+    background-color: var(--background);
+  }
+  /* The veil reaches up behind the announcement bar and the header too, so
+     no band of the bright light shows above the post (on a phone it was a
+     strip of about 1.5cm). */
+  :global(html.dark:has(.fx-light)) .rk-read::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 240px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--background);
+  }
+  /* Light mode: the post sits on the page's own plain ground, so the dot
+     pattern and the light stay outside it and the text doesn't slide over
+     them while reading. */
+  :global(html:not(.dark)) .rk-read {
+    position: relative;
+    background-color: var(--background);
+  }
+  .post-top {
+    padding-top: 40px;
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .post-tags a {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+  }
+  .post-tags a:hover {
+    border-color: var(--brand-500);
+    color: var(--color-foreground);
+  }
+  :global(.post-cover) {
+    height: clamp(220px, 34vw, 400px);
+    border: 1px solid var(--color-card-border);
+    border-radius: 22px;
+  }
+  .post-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .post-author__avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand-600);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 56px;
+    align-items: start;
+  }
+  /* The column as tall as the text, so the list inside can stay in view. */
+  .post-toc-aside {
+    align-self: stretch;
+  }
+  .post-toc-inline {
+    display: none;
+  }
+  @media (max-width: 1100px) {
+    .post-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .post-toc-aside {
+      display: none;
+    }
+    .post-toc-inline {
+      display: block;
+    }
+  }
+</style>

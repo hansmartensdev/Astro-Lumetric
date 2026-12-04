@@ -1,0 +1,364 @@
+---
+/**
+ * Bento: the homepage's features as a grid of cards of two sizes, three rows
+ * on a desktop, each with one wide card (two columns), on the left, right and
+ * left. Each card has an icon, a title, a line and a picture:
+ * 90 days of uptime as a strip of bars, the three Core Web Vitals as rings,
+ * an alert and the all-clear after it, the top pages with their share of
+ * visitors, a status page and a monthly report. Words under `home.features`
+ * and `bento` in the translations, the icons in en.ts. The pictures are the
+ * demo's figures, decorative.
+ */
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import en from '@/i18n/translations/en';
+import { getLocale, useTranslations } from '@/i18n';
+
+const t = useTranslations(getLocale(Astro));
+const items = en.home.features.items.map((f, i) => ({
+  icon: f.icon,
+  title: t(`home.features.items.${i}.title` as never),
+  body: t(`home.features.items.${i}.body` as never),
+}));
+// 90 days of uptime: two days with a short outage, one slow.
+const days = Array.from({ length: 90 }, (_, i) => (i === 23 || i === 61 ? 'down' : i === 74 ? 'slow' : 'up'));
+const vitals = [
+  { name: 'LCP', value: '1.9 s', share: 0.86 },
+  { name: 'INP', value: '84 ms', share: 0.94 },
+  { name: 'CLS', value: '0.02', share: 0.97 },
+];
+const pages = [
+  { path: '/', share: 100, n: '18.4k' },
+  { path: '/pricing/', share: 46, n: '8.5k' },
+  { path: '/blog/launch-week/', share: 31, n: '5.7k' },
+  { path: '/docs/', share: 22, n: '4.1k' },
+];
+const parts = en.bento.parts.map((_, i) => t(`bento.parts.${i}` as never));
+const report = en.bento.reportRows.map((_, i) => ({ label: t(`bento.reportRows.${i}` as never), value: ['99.98%', '1.9 s', '48.2k'][i] }));
+// Wide cards: the first, the fourth and the fifth.
+const wide = [0, 3, 4];
+const R = 26;
+const C = 2 * Math.PI * R;
+---
+
+<div class="fd-bento">
+  {items.map((f, i) => (
+    <Card variant="elevated" padding="lg" class:list={['rk-glass fd-bento__card', wide.includes(i) && 'fd-bento__card--wide']} data-spot data-reveal data-reveal-delay={(i % 3) || undefined}>
+      <span class="fd-bento__icon"><Icon name={f.icon} size="md" /></span>
+      <h3 class="mt-4 font-display text-lg font-semibold text-foreground">{f.title}</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-foreground-muted">{f.body}</p>
+      {i === 0 && (
+        <div class="fd-uptime" aria-hidden="true">
+          {days.map((d) => <span class={`is-${d}`} />)}
+        </div>
+      )}
+      {i === 1 && (
+        <div class="fd-vitals" aria-hidden="true">
+          {vitals.map((v) => (
+            <div class="fd-vital">
+              <svg viewBox="0 0 64 64" width="64" height="64">
+                <circle cx="32" cy="32" r={R} class="fd-vital__track" />
+                <circle cx="32" cy="32" r={R} class="fd-vital__bar" stroke-dasharray={`${C * v.share} ${C}`} />
+              </svg>
+              <span class="fd-vital__value">{v.value}</span>
+              <span class="fd-vital__name">{v.name}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {i === 2 && (
+        <div class="fd-alerts" aria-hidden="true">
+          <p class="fd-alert is-down"><Icon name="circle-alert" size="sm" /><span><b>{t('bento.alertDown')}</b><small>{t('bento.alertDetail')}</small></span><time>{t('bento.alertNow')}</time></p>
+          <p class="fd-alert is-up"><Icon name="circle-check" size="sm" /><span><b>{t('bento.alertUp')}</b></span></p>
+        </div>
+      )}
+      {i === 3 && (
+        <div class="fd-pages" aria-hidden="true">
+          <p class="fd-pages__head"><span>{t('bento.topPages')}</span><span>{t('bento.visitors')}</span></p>
+          {pages.map((pg) => (
+            <p class="fd-pages__row" style={`--w:${pg.share}%`}><span>{pg.path}</span><span>{pg.n}</span></p>
+          ))}
+        </div>
+      )}
+      {i === 4 && (
+        <div class="fd-status" aria-hidden="true">
+          <p class="fd-status__all"><span class="fd-dot"></span>{t('bento.statusAll')}</p>
+          {parts.map((name, k) => (
+            <div class="fd-status__row">
+              <span>{name}</span>
+              <span class="fd-status__bars">{Array.from({ length: 30 }, (_, d) => <span class:list={[k === 1 && d === 19 && 'is-slow']} />)}</span>
+              <span class="fd-status__pct">{k === 1 ? '99.95%' : '100%'}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {i === 5 && (
+        <div class="fd-report" aria-hidden="true">
+          <p class="fd-report__head"><Icon name="file-text" size="sm" />{t('bento.reportTitle')}<span>PDF</span></p>
+          {report.map((r) => <p class="fd-report__row"><span>{r.label}</span><b>{r.value}</b></p>)}
+        </div>
+      )}
+    </Card>
+  ))}
+</div>
+
+<style>
+  .fd-bento {
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 768px) {
+    .fd-bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .fd-bento {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    :global(.fd-bento__card--wide) {
+      grid-column: span 2;
+    }
+  }
+  :global(.fd-bento__card) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .fd-bento__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: color-mix(in oklch, var(--brand-500) 14%, transparent);
+    color: var(--brand-600);
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--brand-500) 30%, transparent);
+  }
+  :global(.dark) .fd-bento__icon {
+    color: var(--brand-300);
+  }
+  .fd-uptime {
+    display: flex;
+    gap: 3px;
+    height: 44px;
+    margin-top: auto;
+    padding-top: 24px;
+    box-sizing: content-box;
+  }
+  .fd-uptime span {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--brand-500);
+  }
+  /* On a phone, 90 bars are hairlines: show the last 45 days, still with
+     the outage and the slow day. */
+  @media (max-width: 639px) {
+    .fd-uptime {
+      gap: 2px;
+    }
+    .fd-uptime span:nth-child(-n + 45) {
+      display: none;
+    }
+  }
+  .fd-uptime .is-down {
+    background: var(--color-error, oklch(0.63 0.2 25));
+  }
+  .fd-uptime .is-slow {
+    background: var(--color-warning, oklch(0.78 0.15 75));
+  }
+  .fd-alerts {
+    display: grid;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 13px;
+  }
+  .fd-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: color-mix(in oklch, var(--brand-500) 8%, transparent);
+    box-shadow: inset 3px 0 0 var(--alert-c);
+    color: var(--color-foreground);
+  }
+  .fd-alert.is-down {
+    --alert-c: var(--color-error, oklch(0.63 0.2 25));
+  }
+  .fd-alert.is-up {
+    --alert-c: var(--color-success, oklch(0.7 0.16 155));
+  }
+  .fd-alert :global(svg) {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--alert-c);
+  }
+  .fd-alert span {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+  }
+  .fd-alert b {
+    font-weight: 600;
+  }
+  .fd-alert small,
+  .fd-alert time {
+    font-size: 12px;
+    color: var(--color-foreground-muted);
+  }
+  .fd-report {
+    display: grid;
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 13px;
+    color: var(--color-foreground);
+  }
+  .fd-report__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    font-weight: 600;
+  }
+  .fd-report__head :global(svg) {
+    color: var(--brand-600);
+  }
+  :global(.dark) .fd-report__head :global(svg) {
+    color: var(--brand-300);
+  }
+  .fd-report__head span {
+    margin-left: auto;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--color-foreground-muted);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .fd-report__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .fd-report__row span {
+    color: var(--color-foreground-muted);
+  }
+  .fd-report__row b {
+    font-variant-numeric: tabular-nums;
+  }
+  .fd-pages {
+    display: grid;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 13px;
+  }
+  .fd-pages p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .fd-pages__head {
+    color: var(--color-foreground-muted);
+    font-size: 12px;
+  }
+  .fd-pages__row {
+    position: relative;
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: var(--color-foreground);
+    isolation: isolate;
+  }
+  .fd-pages__row::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    border-radius: 6px;
+    background: color-mix(in oklch, var(--brand-500) 16%, transparent);
+    z-index: -1;
+  }
+  .fd-status {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 13px;
+    color: var(--color-foreground);
+  }
+  .fd-status__all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .fd-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success, oklch(0.7 0.16 155));
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-success, oklch(0.7 0.16 155)) 25%, transparent);
+  }
+  .fd-status__row {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .fd-status__bars {
+    display: flex;
+    gap: 2px;
+    height: 20px;
+  }
+  .fd-status__bars span {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--color-success, oklch(0.7 0.16 155));
+    opacity: 0.85;
+  }
+  .fd-status__bars .is-slow {
+    background: var(--color-warning, oklch(0.78 0.15 75));
+  }
+  .fd-status__pct {
+    color: var(--color-foreground-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .fd-vitals {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  .fd-vital {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+  }
+  .fd-vital svg {
+    rotate: -90deg;
+  }
+  .fd-vital__track {
+    fill: none;
+    stroke: color-mix(in oklch, var(--brand-500) 18%, transparent);
+    stroke-width: 6;
+  }
+  .fd-vital__bar {
+    fill: none;
+    stroke: var(--brand-500);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .fd-vital__value {
+    margin-top: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-foreground);
+  }
+  .fd-vital__name {
+    font-size: 12px;
+    color: var(--color-foreground-muted);
+  }
+</style>

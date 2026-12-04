@@ -1,0 +1,132 @@
+---
+/**
+ * The About page: the product and the people behind it, built from the
+ * theme's shared parts (Section, SectionHead, ProofTile, Card), as the
+ * homepage. Rendered by src/pages/about.astro and
+ * src/pages/[lang]/[...about].astro.
+ *
+ * Top to bottom: the hero, the story beside a card of facts, what the
+ * product holds to (three tiles), its timeline, and the closing band, the
+ * sections taking turns on the two backgrounds.
+ *
+ * Copy is under `about` in the translations; the paragraphs, the facts,
+ * the tiles and the timeline are lists, so lines added or taken out there
+ * show here without a change to this file. The demo's story and figures
+ * are examples.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import CountUp from '@/components/fx/CountUp.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ProofTile from '@/components/site/ProofTile.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import en from '@/i18n/translations/en';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const k = (key: string) => t(`about.${key}` as never);
+
+const paragraphs = en.about.story.body.map((_, i) => k(`story.body.${i}`));
+// A fact with a `value` counts up; one with an `icon` shows the icon.
+const facts = en.about.story.facts.map((f, i) => ({
+  value: 'value' in f ? k(`story.facts.${i}.value`) : undefined,
+  icon: 'icon' in f ? f.icon : undefined,
+  label: k(`story.facts.${i}.label`),
+}));
+const values = en.about.values.items.map((item, i) => ({
+  icon: item.icon,
+  title: k(`values.items.${i}.title`),
+  body: k(`values.items.${i}.body`),
+}));
+const steps = en.about.timeline.items.map((_, i) => ({
+  year: k(`timeline.items.${i}.year`),
+  title: k(`timeline.items.${i}.title`),
+  body: k(`timeline.items.${i}.body`),
+}));
+---
+
+<LandingLayout title={k('title')} description={k('description')}>
+  <RocketHero
+    icon="info"
+    size="page"
+    id="ab-title"
+    badge={k('hero.badge')}
+    lines={[k('hero.line1'), k('hero.line2')]}
+    lead={k('hero.lead')}
+  />
+
+  <Section tone="secondary" aria-labelledby="ab-story" inner="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-12">
+    <div class="flex flex-col gap-4" data-reveal>
+      <div class="flex flex-col items-start gap-6">
+        <Badge variant="brand" pill><Icon name="book-open" size="sm" />{k('story.eyebrow')}</Badge>
+        <h2 id="ab-story" class="font-display text-3xl font-bold text-foreground md:text-4xl">{k('story.title')}</h2>
+      </div>
+      {paragraphs.map((p) => <p class="text-lg leading-relaxed text-foreground-muted">{p}</p>)}
+    </div>
+    <Card variant="elevated" padding="lg" class="rk-glass flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
+      <p class="mb-5 text-center text-sm font-bold text-brand-600 dark:text-brand-300">{k('story.factsIntro')}</p>
+      <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
+        {facts.map((f) => (
+          <ProofTile size="sm" icon={f.icon} titleTag="p" title={f.label}>
+            {f.value && <strong class="font-display text-4xl font-bold text-foreground"><CountUp value={f.value} /></strong>}
+          </ProofTile>
+        ))}
+      </div>
+    </Card>
+  </Section>
+
+  <Section aria-labelledby="ab-values">
+    <SectionHead id="ab-values" icon="compass" badge={k('values.eyebrow')} title={k('values.title')} />
+    <div class="rk-glass-stage grid gap-6 sm:grid-cols-3">
+      {values.map((v, i) => (
+        <ProofTile glass icon={v.icon} title={v.title} data-reveal data-reveal-delay={i || undefined}>{v.body}</ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="secondary" aria-labelledby="ab-timeline">
+    <SectionHead id="ab-timeline" icon="milestone" badge={k('timeline.eyebrow')} title={k('timeline.title')} />
+    <ol class="ab-timeline mx-auto flex max-w-3xl flex-col gap-4">
+      {steps.map((s) => (
+        <li class="ab-timeline__item" data-reveal>
+          <span class="ab-timeline__year">{s.year}</span>
+          <Card variant="elevated" padding="md" class="rk-glass flex-1" data-spot>
+            <h3 class="font-display text-lg font-semibold text-foreground">{s.title}</h3>
+            <p class="mt-1 text-foreground-muted">{s.body}</p>
+          </Card>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <ClosingCta />
+</LandingLayout>
+
+<style>
+  .ab-timeline__item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .ab-timeline__year {
+    flex-shrink: 0;
+    width: 4.5rem;
+    padding-top: 18px;
+    font-family: var(--font-display, inherit);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-700);
+  }
+  :global(.dark) .ab-timeline__year {
+    color: var(--brand-300);
+  }
+</style>
