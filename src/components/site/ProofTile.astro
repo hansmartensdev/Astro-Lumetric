@@ -1,19 +1,14 @@
 ---
 /**
- * ProofTile: Astro Rocket 2.7's tile, the one card the homepage, Services
- * and About use for services, what you get, facts and steps. A brand icon (or
- * a step number) above a bold title and a short line, centred, on the
- * tertiary background with a brand border and a small lift on hover. The
- * same in dark and light mode: only the colour tokens differ. With
- * `data-spot`, fx/Spotlight adds the light that follows the pointer.
+ * ProofTile: the tile for steps, facts and values. A lime icon (or a step
+ * number in mono) above a title and a short line, left-aligned, on the
+ * card ground (`[data-spot]` in theme.css: rounded in 'stage', square in
+ * 'grid'). With `data-spot`, fx/Spotlight adds the light that follows the
+ * pointer.
  *
- * size 'md' (default): icon, title and text. 'sm': icon and one bold line.
- * Pass `href` to make the whole tile a link.
- *
- * `glass`: the same tile on the glass ground (`.rk-glass` in theme.css): a
- * see-through ground with the light blurred behind it, a faint sheen, a lit
- * top edge, a fine neutral border and a deep soft shadow, in dark and light
- * mode. Only the ground changes; the layout stays centred.
+ * size 'md' (default): icon, title and text. 'sm': icon and one line.
+ * Pass `href` to make the whole tile a link. `glass` is kept for pages
+ * written for older pages and changes nothing.
  */
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
@@ -26,12 +21,11 @@ interface Props extends HTMLAttributes<'div'> {
   titleTag?: 'h3' | 'h4' | 'p';
   href?: string;
   size?: 'sm' | 'md';
-  /** The glass ground (the default); false gives the tertiary ground and
-   *  brand border. */
+  /** No effect; kept for older pages. */
   glass?: boolean;
 }
 
-const { icon, number, title, titleTag = 'h3', href, size = 'md', glass = true, class: className, ...attrs } = Astro.props;
+const { icon, number, title, titleTag = 'h3', href, size = 'md', glass: _glass, class: className, ...attrs } = Astro.props;
 const Element = href ? 'a' : 'div';
 const TitleTag = titleTag;
 const hasBody = Astro.slots.has('default');
@@ -39,24 +33,23 @@ const hasBody = Astro.slots.has('default');
 
 <Element
   class={cn(
-    'flex h-full flex-col items-center rounded-xl text-center transition-all duration-200 hover:-translate-y-1',
-    glass ? 'rk-glass' : 'bg-background-tertiary border border-brand-500/40 shadow-lg hover:border-brand-500/80 hover:shadow-xl',
-    size === 'sm' ? 'justify-center gap-2 p-5' : 'gap-3 p-6',
-    !href && 'cursor-default',
+    'rk-tile flex h-full flex-col transition-colors duration-200',
+    size === 'sm' ? 'justify-center gap-2 p-6' : 'gap-4 p-7',
+    href ? 'hover:border-border-strong' : 'cursor-default',
     className,
   )}
   href={href}
   data-spot
   {...attrs}
 >
-  {icon && <Icon name={icon} class="h-10 w-10 text-brand-500" />}
-  {number !== undefined && <span class="font-display text-3xl leading-none font-bold text-brand-500">{number}</span>}
+  {icon && <Icon name={icon} class="h-6 w-6 text-lime" />}
+  {number !== undefined && <span class="rk-tile__num">{number}</span>}
   {
     (title || hasBody) && (
       <div>
-        {title && <TitleTag class={cn('font-semibold text-foreground', size === 'sm' ? 'text-sm' : 'text-base')}>{title}</TitleTag>}
+        {title && <TitleTag class={cn('font-medium tracking-[-0.01em] text-foreground', size === 'sm' ? 'text-sm' : 'text-lg')}>{title}</TitleTag>}
         {hasBody && (
-          <p class={cn('text-sm leading-relaxed text-foreground-muted', title && 'mt-1.5')}>
+          <p class={cn('text-[15px] leading-relaxed text-foreground-muted', title && 'mt-2')}>
             <slot />
           </p>
         )}
@@ -64,3 +57,12 @@ const hasBody = Astro.slots.has('default');
     )
   }
 </Element>
+
+<style>
+  .rk-tile__num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--lime-ink);
+  }
+</style>

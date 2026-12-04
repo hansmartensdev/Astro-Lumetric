@@ -1,7 +1,7 @@
 {
-  "name": "astro-flightdeck",
+  "name": "astro-lumetric",
   "version": "1.0.0",
-  "description": "Astro Flightdeck: a free Astro 7 theme for a software product: a homepage, pricing, docs and a blog, built on Astro Rocket and Velocity by Southwell Media",
+  "description": "Astro Lumetric: a free Astro 7 theme for a software product: a homepage, pricing, docs and a blog, built on Astro Rocket and Velocity by Southwell Media",
   "type": "module",
   "author": "Hans Martens",
   "license": "MIT",
@@ -23,11 +23,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hansmartensdev/Astro-Flightdeck.git"
+    "url": "git+https://github.com/hansmartensdev/Astro-Lumetric.git"
   },
-  "homepage": "https://github.com/hansmartensdev/Astro-Flightdeck#readme",
+  "homepage": "https://github.com/hansmartensdev/Astro-Lumetric#readme",
   "bugs": {
-    "url": "https://github.com/hansmartensdev/Astro-Flightdeck/issues"
+    "url": "https://github.com/hansmartensdev/Astro-Lumetric/issues"
   },
   "scripts": {
     "dev": "astro dev",
@@ -55,6 +55,9 @@
     "@astrojs/vercel": "11.0.22",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
     "@fontsource/geist": "^5.3.0",
     "astro": "7.4.13",
     "class-variance-authority": "^0.7.1",

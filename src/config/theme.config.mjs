@@ -1,5 +1,5 @@
 /**
- * Astro Flightdeck: the theme's own switches.
+ * Astro Lumetric: the theme's own switches.
  *
  * Plain JavaScript (like src/i18n/locales.mjs), because astro.config.mjs
  * reads it through nav.config.ts while the site builds.
@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'violet', colorSwitch: boolean, projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', design: 'stage' | 'grid', signIn: { show: boolean, action: string }, projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
 export const settings = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -22,19 +22,34 @@ export const settings = {
   language: 'en',
 
   /**
-   * The site's colour: 'blue' (the default) or 'violet'. It
-   * colours the whole site: the logo, the buttons, links, the hero, the cards'
-   * edges and the drawn covers of posts and projects. The scales are in
-   * src/styles/theme.css.
+   * The design: 'stage' (the default) or 'grid'. Both are the same site in
+   * the same colours: near-black in dark mode, near-white in light mode, and
+   * one lime accent for the buttons, badges and charts.
+   *
+   * stage  A centred hero with a soft lime glow and the product's dashboard
+   *        under it, rounded cards, Inter Tight.
+   * grid   A page ruled into four columns by fine lines, a large left-aligned
+   *        heading with one word on a lime block, numbered sections and
+   *        cards that share their borders, Space Grotesk.
+   *
+   * BaseLayout puts it on <html data-design>; src/styles/theme.css holds
+   * each design's rules, and astro.config.mjs loads only its font.
    */
-  color: 'blue',
+  design: 'stage',
 
   /**
-   * The colour switch in the footer: two dots, blue and violet, for a visitor
-   * to choose from. The browser keeps the choice, and the privacy page says
-   * so. The demo shows it (`true`); `false` keeps the one colour above.
+   * Sign in, for the people who use your product: a "Sign in" link in the
+   * header and the phone menu, and a /login page with an email and password
+   * form (views/LoginView.astro).
+   *
+   * `action` is the full address of your app's own sign-in endpoint, such as
+   * 'https://app.example.com/session'. The form posts `email` and `password`
+   * there, and the site's Content Security Policy allows that one address.
+   * The site itself never sees or keeps them. Without an address ('') the
+   * form sends nothing: its fields are switched off and a note says sign-in
+   * isn't connected yet. `show: false` removes the link and the page.
    */
-  colorSwitch: true,
+  signIn: { show: true, action: '' },
 
   /**
    * The customer stories: a /customers overview and a page per story, from
@@ -161,9 +176,9 @@ export const settings = {
     // No close button: the demo always opens with the bar, and nothing is
     // kept in the browser.
     closable: false,
-    id: 'flightdeck-demo',
+    id: 'lumetric-demo',
     items: [
-      { href: 'https://github.com/hansmartensdev/Astro-Flightdeck', key: 'announcement.first' },
+      { href: 'https://github.com/hansmartensdev/Astro-Lumetric', key: 'announcement.first' },
       { href: '/docs/', key: 'announcement.docs', icon: 'book-open' },
     ],
   },

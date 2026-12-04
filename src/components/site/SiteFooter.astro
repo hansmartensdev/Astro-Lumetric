@@ -6,7 +6,7 @@
  * own profiles (site.config.ts → socialLinks), then the groups of links
  * (Product, More, and The theme with the components page on), and underneath
  * the copyright, the privacy page and the theme's credit: "Built with Astro
- * Rocket by Hans Martens". Projects follow theme.config.mjs → projects; a
+ * Lumetric by Hans Martens". Projects follow theme.config.mjs → projects; a
  * group with no links left is dropped. Labels come from `footer` in the
  * translations.
  */
@@ -14,7 +14,6 @@ import type { ComponentProps } from 'astro/types';
 import Footer from '@/components/layout/Footer.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import BackToTop from '@/components/site/BackToTop.astro';
-import ColorSwitch from '@/components/site/ColorSwitch.astro';
 import { settings } from '@/config/theme.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
@@ -24,9 +23,9 @@ type Props = ComponentProps<typeof Footer>;
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
 // The theme on GitHub: the credit and the demo's "The theme" column.
-const repo = 'https://github.com/hansmartensdev/Astro-Flightdeck';
+const repo = 'https://github.com/hansmartensdev/Astro-Lumetric';
 // The theme's credit: names, the same in every language.
-const credit = { theme: 'Astro Flightdeck', author: 'Hans Martens' };
+const credit = { theme: 'Astro Lumetric', author: 'Hans Martens' };
 // The person's own profiles, from site.config.ts → socialLinks.
 const social = siteConfig.socialLinks.map((url) => {
   const host = new URL(url).hostname.replace(/^www\./, '');
@@ -74,7 +73,7 @@ const linkGroups = [
 
 <Footer
   {...Astro.props}
-  class="relative rk-footer dark rk-dark-scope border-t-0"
+  class="relative rk-footer"
   layout="columns"
   columns={4}
   linkGroups={linkGroups}
@@ -88,7 +87,6 @@ const linkGroups = [
       {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
       <a href={localizeRoute('privacy', locale)} class="fd-credit">{t('privacy.link')}</a>
     </p>
-    {settings.colorSwitch && <ColorSwitch />}
     <p class="text-sm text-foreground-muted">
       {t('footer.creditWith')} <a href={repo} class="fd-credit">{credit.theme}</a> {t('footer.creditBy')}{' '}
       <a href="https://hansmartens.dev" class="fd-credit">{credit.author}</a>
@@ -97,13 +95,15 @@ const linkGroups = [
 </Footer>
 
 <style>
-  /* The footer is dark in both modes: the same dark blue-grey as the page in
-     dark mode (`html.dark:root` in theme.css), so it's one footer whatever
-     the visitor picks. `dark rk-dark-scope` gives everything in it the dark
-     colours. */
-  :global(.rk-footer.rk-dark-scope) {
-    --background: oklch(17% 0.03 var(--rk-hue));
-    background-color: var(--background);
+  /* The footer follows the page's mode: the second background with a fine
+     line above it ('stage'), or the page's own ground inside the ruled
+     column ('grid'). */
+  :global(.rk-footer) {
+    background-color: var(--color-background-secondary);
+    border-top: 1px solid var(--color-border);
+  }
+  :global([data-design='grid'] .rk-footer) {
+    background-color: transparent;
   }
   /* The credit's links: underlined, so they read as links in the grey line. */
   .fd-credit {
@@ -111,11 +111,9 @@ const linkGroups = [
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+    text-decoration-color: var(--color-border-strong);
   }
   .fd-credit:hover {
-    color: var(--brand-600);
-  }
-  :global(.dark) .fd-credit:hover {
-    color: var(--brand-300);
+    text-decoration-color: currentColor;
   }
 </style>

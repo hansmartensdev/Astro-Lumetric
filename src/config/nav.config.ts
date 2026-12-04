@@ -38,7 +38,7 @@ export const routes = {
   // The customer stories, when theme.config.mjs → projects is on. The route
   // is still called `projects`; its address is /customers/.
   ...(settings.projects ? { projects: { path: 'customers', slugs: slugs({ es: 'clientes', fr: 'clients', nl: 'klanten' }) } } : {}),
-  // Astro Flightdeck: the Pricing page (views/PricingView.astro).
+  // The Pricing page (views/PricingView.astro).
   pricing: { path: 'pricing', slugs: slugs({ es: 'precios', fr: 'tarifs', nl: 'prijzen' }) },
   blog: { path: 'blog' },
   about: { path: 'about', slugs: slugs({ es: 'sobre-mi', fr: 'a-propos', nl: 'over-mij' }) },
@@ -46,6 +46,9 @@ export const routes = {
   // What the site does with personal data (views/PrivacyView.astro).
   privacy: { path: 'privacy', slugs: slugs({ es: 'privacidad', fr: 'confidentialite', nl: 'privacy' }) },
   search: { path: 'search', slugs: slugs({ es: 'buscar', fr: 'recherche' }) },
+  // The sign-in page (views/LoginView.astro), when theme.config.mjs →
+  // signIn.show is on. The header links to it beside its button.
+  ...(settings.signIn.show ? { login: { path: 'login', slugs: slugs({ es: 'acceder', fr: 'connexion', nl: 'inloggen' }) } } : {}),
   // The docs and the components page, when theme.config.mjs → docs and
   // showcase are on. English only. The docs are in the header's menu, the
   // footer and the announcement bar; the components page in the footer.
@@ -105,7 +108,7 @@ export const headerConfig: {
   actions: [
     {
       icon: 'github',
-      href: 'https://github.com/hansmartensdev/Astro-Flightdeck',
+      href: 'https://github.com/hansmartensdev/Astro-Lumetric',
       label: 'nav.github',
       iconOnly: true,
       target: '_blank',
@@ -116,7 +119,7 @@ export const headerConfig: {
   extraNav: [],
 };
 
-/** Extra links for Velocity's simple and stacked footers. Astro Flightdeck's footer
+/** Extra links for Velocity's simple and stacked footers. Astro Lumetric's footer
  *  (src/components/site/SiteFooter.astro) builds its own link groups. */
 export const footerConfig: { extraLinks: NavItem[] } = {
   extraLinks: [],

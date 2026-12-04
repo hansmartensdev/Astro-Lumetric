@@ -41,6 +41,7 @@ export interface NavItem {
 }
 
 export interface HeaderAction {
+  /** A Lucide name; '' for a text link without an icon. */
   icon: string;
   href: string;
   label: string;
@@ -273,10 +274,10 @@ const buttonId = `${menuId}-button`;
                 icon={action.iconOnly}
                 href={action.href}
                 target={action.target}
-                aria-label={t(action.label)}
+                aria-label={action.iconOnly ? t(action.label) : undefined}
                 class={[isFloating && 'hdr-invert-text', action.class].filter(Boolean).join(' ') || undefined}
               >
-                <Icon name={action.icon} size="sm" />
+                {action.icon && <Icon name={action.icon} size="sm" />}
                 {!action.iconOnly && t(action.label)}
               </Button>
             ))}
@@ -286,7 +287,7 @@ const buttonId = `${menuId}-button`;
                 size="sm"
                 href={ctaHref}
                 target={ctaTarget}
-                class={isFloating ? 'hdr-invert-cta rounded-full' : undefined}
+                class={isFloating ? 'hdr-invert-cta rounded-full' : 'hdr-cta whitespace-nowrap'}
               >
                 {ctaLabel}
               </Button>

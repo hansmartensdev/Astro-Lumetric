@@ -1,364 +1,343 @@
 ---
 /**
- * Bento: the homepage's features as a grid of cards of two sizes, three rows
- * on a desktop, each with one wide card (two columns), on the left, right and
- * left. Each card has an icon, a title, a line and a picture:
- * 90 days of uptime as a strip of bars, the three Core Web Vitals as rings,
- * an alert and the all-clear after it, the top pages with their share of
- * visitors, a status page and a monthly report. Words under `home.features`
- * and `bento` in the translations, the icons in en.ts. The pictures are the
- * demo's figures, decorative.
+ * Bento: the features on the homepage, six cards with a small picture each,
+ * drawn in HTML and CSS: Funnels, Cohorts, Live, Paths, No cookies and the
+ * weekly email. Words under `home.features.items` (titles and text) and
+ * `bento` (the pictures) in the translations; the figures are the demo's.
+ *
+ * 'stage': two rows of three rounded cards, the first and last cards a
+ * little wider. Cohorts are a grid of lime squares, Live a large count over
+ * a row of bars.
+ * 'grid': square cells on the page's rules, numbered in mono. The first row
+ * has four (Funnels, Cohorts, Paths, Live), the second two wide ones.
+ * Cohorts are rows of weeks, Live the busiest pages.
  */
-import Card from '@/components/ui/data-display/Card/Card.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import en from '@/i18n/translations/en';
+import { settings } from '@/config/theme.config.mjs';
 import { getLocale, useTranslations } from '@/i18n';
 
 const t = useTranslations(getLocale(Astro));
+const b = en.bento;
+const grid = settings.design === 'grid';
 const items = en.home.features.items.map((f, i) => ({
+  key: ['funnels', 'cohorts', 'live', 'paths', 'cookies', 'mail'][i],
   icon: f.icon,
   title: t(`home.features.items.${i}.title` as never),
   body: t(`home.features.items.${i}.body` as never),
 }));
-// 90 days of uptime: two days with a short outage, one slow.
-const days = Array.from({ length: 90 }, (_, i) => (i === 23 || i === 61 ? 'down' : i === 74 ? 'slow' : 'up'));
-const vitals = [
-  { name: 'LCP', value: '1.9 s', share: 0.86 },
-  { name: 'INP', value: '84 ms', share: 0.94 },
-  { name: 'CLS', value: '0.02', share: 0.97 },
+const list = (key: keyof typeof b) => (b[key] as string[]).map((_, i) => t(`bento.${key}.${i}` as never));
+const funnel = list('funnel').map((label, i) => ({ label, value: t(`bento.funnelValues.${i}` as never), width: [100, 64, 29][i] }));
+const weeks = list('weeks').map((label, i) => ({ label, value: t(`bento.weekValues.${i}` as never) }));
+const pages = list('pages').map((label, i) => ({ label, value: t(`bento.pageValues.${i}` as never) }));
+const paths = list('paths');
+const mail = list('mailRows').map((label, i) => ({ label, value: t(`bento.mailValues.${i}` as never) }));
+// Four sign-up weeks, eight weeks each: how many are still coming back,
+// fading week on week; the younger cohorts haven't reached the later weeks.
+const cohortRows = [
+  [1, 0.8, 0.62, 0.5, 0.42, 0.36, 0.3, 0.26],
+  [1, 0.76, 0.6, 0.48, 0.4, 0.33, 0.28, 0],
+  [1, 0.82, 0.66, 0.55, 0.46, 0, 0, 0],
+  [1, 0.85, 0.7, 0, 0, 0, 0, 0],
 ];
-const pages = [
-  { path: '/', share: 100, n: '18.4k' },
-  { path: '/pricing/', share: 46, n: '8.5k' },
-  { path: '/blog/launch-week/', share: 31, n: '5.7k' },
-  { path: '/docs/', share: 22, n: '4.1k' },
-];
-const parts = en.bento.parts.map((_, i) => t(`bento.parts.${i}` as never));
-const report = en.bento.reportRows.map((_, i) => ({ label: t(`bento.reportRows.${i}` as never), value: ['99.98%', '1.9 s', '48.2k'][i] }));
-// Wide cards: the first, the fourth and the fifth.
-const wide = [0, 3, 4];
-const R = 26;
-const C = 2 * Math.PI * R;
+const spark = [30, 42, 38, 55, 48, 62, 58, 74, 70, 86, 100];
 ---
 
-<div class="fd-bento">
-  {items.map((f, i) => (
-    <Card variant="elevated" padding="lg" class:list={['rk-glass fd-bento__card', wide.includes(i) && 'fd-bento__card--wide']} data-spot data-reveal data-reveal-delay={(i % 3) || undefined}>
-      <span class="fd-bento__icon"><Icon name={f.icon} size="md" /></span>
-      <h3 class="mt-4 font-display text-lg font-semibold text-foreground">{f.title}</h3>
-      <p class="mt-1.5 text-sm leading-relaxed text-foreground-muted">{f.body}</p>
-      {i === 0 && (
-        <div class="fd-uptime" aria-hidden="true">
-          {days.map((d) => <span class={`is-${d}`} />)}
-        </div>
-      )}
-      {i === 1 && (
-        <div class="fd-vitals" aria-hidden="true">
-          {vitals.map((v) => (
-            <div class="fd-vital">
-              <svg viewBox="0 0 64 64" width="64" height="64">
-                <circle cx="32" cy="32" r={R} class="fd-vital__track" />
-                <circle cx="32" cy="32" r={R} class="fd-vital__bar" stroke-dasharray={`${C * v.share} ${C}`} />
-              </svg>
-              <span class="fd-vital__value">{v.value}</span>
-              <span class="fd-vital__name">{v.name}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      {i === 2 && (
-        <div class="fd-alerts" aria-hidden="true">
-          <p class="fd-alert is-down"><Icon name="circle-alert" size="sm" /><span><b>{t('bento.alertDown')}</b><small>{t('bento.alertDetail')}</small></span><time>{t('bento.alertNow')}</time></p>
-          <p class="fd-alert is-up"><Icon name="circle-check" size="sm" /><span><b>{t('bento.alertUp')}</b></span></p>
-        </div>
-      )}
-      {i === 3 && (
-        <div class="fd-pages" aria-hidden="true">
-          <p class="fd-pages__head"><span>{t('bento.topPages')}</span><span>{t('bento.visitors')}</span></p>
-          {pages.map((pg) => (
-            <p class="fd-pages__row" style={`--w:${pg.share}%`}><span>{pg.path}</span><span>{pg.n}</span></p>
-          ))}
-        </div>
-      )}
-      {i === 4 && (
-        <div class="fd-status" aria-hidden="true">
-          <p class="fd-status__all"><span class="fd-dot"></span>{t('bento.statusAll')}</p>
-          {parts.map((name, k) => (
-            <div class="fd-status__row">
-              <span>{name}</span>
-              <span class="fd-status__bars">{Array.from({ length: 30 }, (_, d) => <span class:list={[k === 1 && d === 19 && 'is-slow']} />)}</span>
-              <span class="fd-status__pct">{k === 1 ? '99.95%' : '100%'}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      {i === 5 && (
-        <div class="fd-report" aria-hidden="true">
-          <p class="fd-report__head"><Icon name="file-text" size="sm" />{t('bento.reportTitle')}<span>PDF</span></p>
-          {report.map((r) => <p class="fd-report__row"><span>{r.label}</span><b>{r.value}</b></p>)}
-        </div>
-      )}
-    </Card>
+<div class:list={['bn', grid ? 'bn--grid' : 'bn--stage']}>
+  {items.map((it, i) => (
+    <article class:list={['bn__card', `bn__card--${it.key}`]} data-spot data-reveal data-reveal-delay={i % 3 || undefined}>
+      {grid ? <span class="bn__num">{`0${[1, 2, 4, 3, 5, 6][i]}`}</span> : <Icon name={it.icon} size="md" class="bn__icon" />}
+      <h3 class="bn__title">{it.title}</h3>
+      <p class="bn__body">{it.body}</p>
+      <div class="bn__pic" aria-hidden="true">
+        {it.key === 'funnels' && funnel.map((s) => (
+          <div class="bn__step">
+            <p><span>{s.label}</span><b>{s.value}</b></p>
+            <span class="bn__track"><span style={`width:${s.width}%`}></span></span>
+          </div>
+        ))}
+        {it.key === 'cohorts' && (grid ? (
+          weeks.map((w) => <p class="bn__row"><span>{w.label}</span><b>{w.value}</b></p>)
+        ) : (
+          <div class="bn__cohort">
+            {cohortRows.flat().map((o) => <span style={`opacity:${o || 0.1}`}></span>)}
+          </div>
+        ))}
+        {it.key === 'live' && (grid ? (
+          pages.map((p) => <p class="bn__row"><span>{p.label}</span><b>{p.value}</b></p>)
+        ) : (
+          <>
+            <p class="bn__live"><span class="bn__dot"></span><b>{t('bento.live')}</b></p>
+            <p class="bn__caption">{t('bento.liveLabel')}</p>
+            <div class="bn__spark">{spark.map((h) => <span style={`height:${h}%`}></span>)}</div>
+          </>
+        ))}
+        {it.key === 'paths' && (
+          <p class="bn__path">
+            {paths.map((p, j) => (
+              <>
+                {j > 0 && <Icon name="arrow-right" size="xs" class="bn__arrow" />}
+                <span class:list={[j === paths.length - 1 && 'is-end']}>{p}</span>
+              </>
+            ))}
+          </p>
+        )}
+        {it.key === 'cookies' && (
+          <>
+            <p class="bn__row"><span>{t('bento.cookies')}</span><b>0</b></p>
+            <p class="bn__row"><span>{t('bento.storage')}</span><b>{t('bento.none')}</b></p>
+            <p class="bn__row"><span>{t('bento.banner')}</span><b>{t('bento.none')}</b></p>
+          </>
+        )}
+        {it.key === 'mail' && (
+          <div class="bn__mail">
+            <p class="bn__mailhead"><Icon name="mail" size="sm" />{t('bento.mailSubject')}</p>
+            {mail.map((m) => <p class="bn__row"><span>{m.label}</span><b>{m.value}</b></p>)}
+          </div>
+        )}
+      </div>
+    </article>
   ))}
 </div>
 
 <style>
-  .fd-bento {
+  .bn {
     display: grid;
-    gap: 24px;
+    gap: 16px;
   }
-  @media (min-width: 768px) {
-    .fd-bento {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1024px) {
-    .fd-bento {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    :global(.fd-bento__card--wide) {
-      grid-column: span 2;
-    }
-  }
-  :global(.fd-bento__card) {
+  .bn__card {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    min-height: 330px;
+    padding: 26px;
   }
-  .fd-bento__icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: color-mix(in oklch, var(--brand-500) 14%, transparent);
-    color: var(--brand-600);
-    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--brand-500) 30%, transparent);
+  .bn__card :global(.bn__icon) {
+    color: var(--lime-ink);
   }
-  :global(.dark) .fd-bento__icon {
-    color: var(--brand-300);
+  .bn__num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--lime-ink);
   }
-  .fd-uptime {
-    display: flex;
-    gap: 3px;
-    height: 44px;
-    margin-top: auto;
-    padding-top: 24px;
-    box-sizing: content-box;
-  }
-  .fd-uptime span {
-    flex: 1;
-    border-radius: 2px;
-    background: var(--brand-500);
-  }
-  /* On a phone, 90 bars are hairlines: show the last 45 days, still with
-     the outage and the slow day. */
-  @media (max-width: 639px) {
-    .fd-uptime {
-      gap: 2px;
-    }
-    .fd-uptime span:nth-child(-n + 45) {
-      display: none;
-    }
-  }
-  .fd-uptime .is-down {
-    background: var(--color-error, oklch(0.63 0.2 25));
-  }
-  .fd-uptime .is-slow {
-    background: var(--color-warning, oklch(0.78 0.15 75));
-  }
-  .fd-alerts {
-    display: grid;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 24px;
-    font-size: 13px;
-  }
-  .fd-alert {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: color-mix(in oklch, var(--brand-500) 8%, transparent);
-    box-shadow: inset 3px 0 0 var(--alert-c);
+  .bn__title {
+    margin-top: 18px;
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     color: var(--color-foreground);
   }
-  .fd-alert.is-down {
-    --alert-c: var(--color-error, oklch(0.63 0.2 25));
-  }
-  .fd-alert.is-up {
-    --alert-c: var(--color-success, oklch(0.7 0.16 155));
-  }
-  .fd-alert :global(svg) {
-    flex-shrink: 0;
-    margin-top: 1px;
-    color: var(--alert-c);
-  }
-  .fd-alert span {
-    display: grid;
-    gap: 2px;
-    flex: 1;
-  }
-  .fd-alert b {
-    font-weight: 600;
-  }
-  .fd-alert small,
-  .fd-alert time {
-    font-size: 12px;
+  .bn__body {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
     color: var(--color-foreground-muted);
   }
-  .fd-report {
-    display: grid;
+  .bn__pic {
     margin-top: auto;
     padding-top: 24px;
     font-size: 13px;
+  }
+
+  /* The pictures. */
+  .bn__step + .bn__step {
+    margin-top: 14px;
+  }
+  .bn__step p,
+  .bn__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-foreground-muted);
+  }
+  .bn__step b,
+  .bn__row b {
+    font-weight: 500;
+    color: var(--color-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .bn__track {
+    display: block;
+    height: 8px;
+    margin-top: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-border);
+  }
+  .bn__track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lime);
+  }
+  .bn__row {
+    padding: 8px 0;
+    border-top: 1px dashed var(--color-border-strong);
+  }
+  .bn__cohort {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .bn__cohort span {
+    aspect-ratio: 1.6;
+    border-radius: 4px;
+    background: var(--lime);
+  }
+  .bn__live {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bn__live b {
+    font-size: 4rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
     color: var(--color-foreground);
   }
-  .fd-report__head {
+  .bn__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--lime) 25%, transparent);
+  }
+  .bn__caption {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-foreground-subtle);
+  }
+  .bn__spark {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 60px;
+    margin-top: 14px;
+  }
+  .bn__spark span {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    background: color-mix(in oklch, var(--color-foreground) 18%, transparent);
+  }
+  .bn__spark span:last-child {
+    background: var(--lime);
+  }
+  .bn__path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-foreground);
+  }
+  .bn__path span {
+    padding: 4px 8px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 6px;
+  }
+  .bn__path span.is-end {
+    border-color: transparent;
+    background: var(--lime);
+    color: var(--on-lime);
+  }
+  .bn__path :global(.bn__arrow) {
+    color: var(--color-foreground-subtle);
+  }
+  .bn__mail {
+    padding: 14px 16px 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-background);
+  }
+  .bn__mailhead {
     display: flex;
     align-items: center;
     gap: 8px;
     padding-bottom: 10px;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--color-foreground);
   }
-  .fd-report__head :global(svg) {
-    color: var(--brand-600);
+  .bn__mailhead :global(svg) {
+    color: var(--lime-ink);
   }
-  :global(.dark) .fd-report__head :global(svg) {
-    color: var(--brand-300);
+
+  /* On a phone a card is as tall as its words and picture. */
+  @media (max-width: 767px) {
+    .bn .bn__card {
+      min-height: 0;
+    }
   }
-  .fd-report__head span {
-    margin-left: auto;
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-size: 11px;
-    color: var(--color-foreground-muted);
-    box-shadow: inset 0 0 0 1px var(--color-border);
+
+  /* Stage: two rows of three. */
+  @media (min-width: 768px) {
+    .bn--stage {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
-  .fd-report__row {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 0;
+  @media (min-width: 1024px) {
+    .bn--stage {
+      grid-template-columns: 1.25fr 1fr 1fr;
+    }
+    .bn--stage .bn__card--paths {
+      grid-column: span 1;
+    }
+  }
+
+  /* Grid: square cells on the rules, four then two wide ones. */
+  .bn--grid {
+    gap: 0;
     border-top: 1px solid var(--color-border);
   }
-  .fd-report__row span {
-    color: var(--color-foreground-muted);
+  .bn--grid .bn__card {
+    min-height: 360px;
+    padding: 28px 24px 36px;
+    border-width: 0 0 1px !important;
   }
-  .fd-report__row b {
-    font-variant-numeric: tabular-nums;
+  .bn--grid .bn__card--paths {
+    order: 1;
   }
-  .fd-pages {
-    display: grid;
-    gap: 6px;
-    margin-top: auto;
-    padding-top: 24px;
-    font-size: 13px;
+  .bn--grid .bn__card--live {
+    order: 2;
   }
-  .fd-pages p {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
+  .bn--grid .bn__card--cookies,
+  .bn--grid .bn__card--mail {
+    order: 3;
+    min-height: 300px;
   }
-  .fd-pages__head {
-    color: var(--color-foreground-muted);
-    font-size: 12px;
+  @media (min-width: 768px) {
+    .bn--grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bn--grid .bn__card:nth-child(odd) {
+      border-right-width: 1px !important;
+    }
+    .bn--grid .bn__card--live {
+      border-right-width: 0 !important;
+    }
+    .bn--grid .bn__card--paths {
+      border-right-width: 1px !important;
+    }
   }
-  .fd-pages__row {
-    position: relative;
-    padding: 7px 10px;
-    border-radius: 6px;
-    color: var(--color-foreground);
-    isolation: isolate;
-  }
-  .fd-pages__row::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: var(--w);
-    border-radius: 6px;
-    background: color-mix(in oklch, var(--brand-500) 16%, transparent);
-    z-index: -1;
-  }
-  .fd-status {
-    display: grid;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 24px;
-    font-size: 13px;
-    color: var(--color-foreground);
-  }
-  .fd-status__all {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-  }
-  .fd-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-success, oklch(0.7 0.16 155));
-    box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-success, oklch(0.7 0.16 155)) 25%, transparent);
-  }
-  .fd-status__row {
-    display: grid;
-    grid-template-columns: 5.5rem 1fr auto;
-    align-items: center;
-    gap: 12px;
-  }
-  .fd-status__bars {
-    display: flex;
-    gap: 2px;
-    height: 20px;
-  }
-  .fd-status__bars span {
-    flex: 1;
-    border-radius: 2px;
-    background: var(--color-success, oklch(0.7 0.16 155));
-    opacity: 0.85;
-  }
-  .fd-status__bars .is-slow {
-    background: var(--color-warning, oklch(0.78 0.15 75));
-  }
-  .fd-status__pct {
-    color: var(--color-foreground-muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .fd-vitals {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 24px;
-  }
-  .fd-vital {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-  }
-  .fd-vital svg {
-    rotate: -90deg;
-  }
-  .fd-vital__track {
-    fill: none;
-    stroke: color-mix(in oklch, var(--brand-500) 18%, transparent);
-    stroke-width: 6;
-  }
-  .fd-vital__bar {
-    fill: none;
-    stroke: var(--brand-500);
-    stroke-width: 6;
-    stroke-linecap: round;
-  }
-  .fd-vital__value {
-    margin-top: 6px;
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--color-foreground);
-  }
-  .fd-vital__name {
-    font-size: 12px;
-    color: var(--color-foreground-muted);
+  @media (min-width: 1024px) {
+    .bn--grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .bn--grid .bn__card {
+      border-right-width: 1px !important;
+    }
+    .bn--grid .bn__card--live,
+    .bn--grid .bn__card--mail {
+      border-right-width: 0 !important;
+    }
+    .bn--grid .bn__card--cookies,
+    .bn--grid .bn__card--mail {
+      grid-column: span 2;
+    }
+    .bn--grid .bn__card--cookies .bn__pic,
+    .bn--grid .bn__card--mail .bn__pic {
+      max-width: 26rem;
+    }
   }
 </style>

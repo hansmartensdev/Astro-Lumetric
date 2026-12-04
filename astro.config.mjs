@@ -11,6 +11,11 @@ import { resolveDeployTarget } from './integrations/deploy-target.mjs';
 import { defaultLocale, locales } from './src/i18n/locales.mjs';
 import { routes } from './src/config/nav.config.ts';
 import { redirects } from './src/config/redirects.mjs';
+import { settings } from './src/config/theme.config.mjs';
+
+// Where the sign-in form posts (theme.config.mjs → signIn.action), for the
+// Content Security Policy's form-action.
+const signInOrigin = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).origin : '';
 
 /**
  * Deploy target: auto-detected from the build environment (Vercel, Netlify,
@@ -60,7 +65,7 @@ const searchPages = new Set(
 );
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://astro-flightdeck.vercel.app',
+  site: process.env.SITE_URL || 'https://astro-lumetric.vercel.app',
 
   // Old addresses sent on to current ones (src/config/redirects.mjs).
   redirects,
@@ -115,8 +120,12 @@ export default defineConfig({
   // packages (no network at build time), with preload links and
   // metric-matched fallbacks to minimise layout shift.
   fonts: [
-    fontsourceVariable({ name: 'Geist', pkg: 'geist', cssVariable: '--font-geist', weight: '100 900', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'Geist Mono', pkg: 'geist-mono', cssVariable: '--font-geist-mono', weight: '100 900', fallbacks: ['monospace'] }),
+    // The design's own face (theme.config.mjs → design): Inter Tight for
+    // 'stage', Space Grotesk for 'grid'. Only that one is loaded.
+    settings.design === 'grid'
+      ? fontsourceVariable({ name: 'Space Grotesk', pkg: 'space-grotesk', cssVariable: '--font-face', weight: '300 700', fallbacks: ['sans-serif'] })
+      : fontsourceVariable({ name: 'Inter Tight', pkg: 'inter-tight', cssVariable: '--font-face', weight: '100 900', fallbacks: ['sans-serif'] }),
+    fontsourceVariable({ name: 'JetBrains Mono', pkg: 'jetbrains-mono', cssVariable: '--font-face-mono', weight: '100 800', fallbacks: ['monospace'] }),
   ],
 
   // Route caching (stable in Astro 7). Applies to on-demand routes; prerendered
@@ -179,7 +188,9 @@ export default defineConfig({
           { resource: "'unsafe-inline'", kind: 'attribute' },
         ],
       },
-      directives: ["object-src 'none'", "base-uri 'self'", "form-action 'self'"],
+      // Forms post to the site itself, and the sign-in form to the app's
+      // sign-in address when theme.config.mjs → signIn.action names one.
+      directives: ["object-src 'none'", "base-uri 'self'", `form-action 'self'${signInOrigin ? ` ${signInOrigin}` : ''}`],
     },
   },
 

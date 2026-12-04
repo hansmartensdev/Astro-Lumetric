@@ -3,7 +3,7 @@
  * Your site's header. Every layout renders this file, so a change here reaches
  * every page, and upgrades never overwrite it.
  *
- * Astro Rocket: above the header sits the announcement bar, when
+ * Astro Lumetric: above the header sits the announcement bar, when
  * theme.config.mjs → announcement.show is on (fx/AnnounceBar; its text is
  * `announcement` in the translations). Bar and header are one sticky block
  * at the top of the page: the page scrolls, the bar goes up with it, and
@@ -35,12 +35,15 @@ const github = siteConfig.socialLinks.find((url) => new URL(url).hostname === 'g
 const actions = [
   { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true, class: 'fd-search-action' },
   ...(github ? [{ icon: 'github', href: github, label: t('contact.other.github'), iconOnly: true, target: '_blank' }] : []),
+  // Sign in, beside the button (theme.config.mjs → signIn.show). On an
+  // upright phone the phone menu has it.
+  ...(settings.signIn.show ? [{ icon: '', href: localizeRoute('login' as never, getLocale(Astro)), label: 'nav.signIn', class: 'fd-signin' }] : []),
 ];
 ---
 
 <div class="fd-top">
   {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
-  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="fd-header">
+  <Header position="static" shape="bar" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="fd-header">
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />
   </Header>
@@ -49,46 +52,30 @@ const actions = [
 <style is:global>
   /* On an upright phone the search lives in the phone menu (MobileMenu). */
   @media (max-width: 639px) {
-    .fd-header .fd-search-action {
+    .fd-header :is(.fd-search-action, .fd-signin) {
       display: none;
     }
   }
-  /* Buttons are pills (--theme-radius-button in theme.css), so the header's
-     menu links, its icon buttons and the phone menu's links are too. */
+  .fd-header .fd-signin {
+    padding-inline: 12px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-foreground);
+  }
   .fd-header .nav-link,
   .fd-header a.rounded-md,
   .fd-header button.rounded-md,
   .mm-link {
     border-radius: 9999px;
   }
-  /* Where the header is dark (dark mode, or over the hero), its light button
-     is the hero's: its flat soft silver, a thin edge and dark
-     text, the same as the hero's heading and button; lighter on hover. */
-  :is(.dark .fd-header, .fd-header.dark) .bg-primary {
-    background-color: oklch(94% 0.012 var(--rk-hue));
-    border-color: oklch(82% 0.018 var(--rk-hue));
-    color: oklch(16% 0.03 var(--rk-hue));
-  }
-  :is(.dark .fd-header, .fd-header.dark) .bg-primary:hover {
-    background-color: oklch(96.5% 0.01 var(--rk-hue));
-  }
   :root {
     --announce-h: 0px;
   }
-
-  /* The header's hover ground (the icons, the menu's links): see-through
-     white glass instead of black while the header is dark, over the hero
-     and in dark mode, as the glass buttons in the hero. */
-  .fd-top .fd-header.dark,
-  html.dark .fd-top .fd-header {
-    --color-secondary: rgb(255 255 255 / 0.12);
-  }
-
   /* The header's button shows on tablets and desktops. A phone, upright
      (narrower than 640px) or on its side (lower than 500px), leaves it out:
      the phone menu has it. */
   @media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
-    .fd-top .hdr-invert-cta {
+    .fd-top :is(.hdr-invert-cta, .hdr-cta) {
       display: none;
     }
   }
@@ -103,34 +90,32 @@ const actions = [
     top: calc(-1 * var(--announce-h));
     z-index: 50;
   }
-  /* The floating header: a capsule 12px below the bar (or the top of the
-     screen), with the page showing around it. */
-  .fd-top .fd-header {
-    margin-top: 12px;
-    width: calc(100% - 2rem);
-  }
-  /* A glass capsule, after deployvelocity.com's header, at rest and on
-     scroll, over the hero and on a dark page: dark tinted glass with a lit
-     top edge, the page (the light and the dots) blurred behind it, and a
-     soft shadow. In light mode below the hero the light capsule stays.
-     In the base layer: the header's own colours are !important Tailwind
-     utilities, and for !important rules an earlier layer wins. */
+  /* The header: a full-width bar on the page's own ground, with a fine line
+     under it. At the top of the page the ground is the page's; once the page
+     scrolls it's the page's, a little see-through, with the page blurred
+     behind it. The menu sits beside the logo. */
   @layer base {
     .fd-top .fd-header {
-      border-radius: 1rem !important;
-      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+      background: transparent !important;
+      border-bottom: 1px solid var(--color-border) !important;
+      transition: background-color 0.25s;
     }
-    .fd-top .fd-header.rk-header-rest,
-    .fd-top .fd-header.dark,
-    html.dark .fd-top .fd-header {
-      background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
-      border-color: rgb(255 255 255 / 0.12) !important;
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.12),
-        0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
-      backdrop-filter: blur(22px) saturate(1.6) !important;
+    .fd-top.is-scrolled .fd-header {
+      background: color-mix(in oklch, var(--color-background) 82%, transparent) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      backdrop-filter: blur(16px) saturate(1.4);
     }
+  }
+  .fd-header > div > nav {
+    margin-inline: 2.5rem auto;
+  }
+  /* Grid: the header sits inside the ruled column, its line drawn from edge
+     to edge of the column only. */
+  [data-design='grid'] .fd-top .fd-header {
+    border-bottom: 0 !important;
+  }
+  [data-design='grid'] .fd-header > div {
+    border-bottom: 1px solid var(--color-border);
   }
   .fd-bar[hidden] {
     display: none;
@@ -162,49 +147,34 @@ const actions = [
     }).observe(bar);
   }
 
-  /** At rest at the top of the page the header has no background at all,
-   *  the same in both modes. As soon as the page scrolls its capsule comes
-   *  in: dark over the hero in both modes; in light mode it turns light once
-   *  the hero has scrolled away under it, at the second section, as in
-   *  Astro Rocket 2.7. It only changes its colours; the browser moves it. */
-  function initHeaderFlip() {
-    const header = document.querySelector<HTMLElement>('.fd-header');
-    if (!header || header.dataset.flipInit) return;
-    header.dataset.flipInit = 'true';
+  /** Once the page has scrolled, the header takes its see-through ground.
+   *  It only toggles a class; the browser moves the header. */
+  function initScrolled() {
+    const top = document.querySelector<HTMLElement>('.fd-top');
+    if (!top || top.dataset.scrollInit) return;
+    top.dataset.scrollInit = 'true';
     let queued = false;
     const update = () => {
       queued = false;
-      // Looked up each time: this script runs before the page's content.
-      const hero = document.querySelector<HTMLElement>('.rk-hero');
-      // With the phone menu open the header follows the page's mode: in light
-      // mode the menu and the header above it are light, even over the hero.
-      const open = !!header.querySelector('[aria-controls][aria-expanded="true"]');
-      const over = !open && !!hero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
-      header.classList.toggle('dark', over);
-      header.classList.toggle('rk-dark-scope', over);
-      // At rest: the top of the page, not yet scrolled, and the menu closed.
-      header.classList.toggle('rk-header-rest', !open && !!hero && scrollY < 8);
+      top.classList.toggle('is-scrolled', scrollY > 8);
     };
-    const queue = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
-      }
-    };
-    addEventListener('scroll', queue, { passive: true });
-    // Opening or closing the phone menu flips its aria-expanded.
-    header.querySelectorAll('[aria-controls][aria-expanded]').forEach((button) =>
-      new MutationObserver(queue).observe(button, { attributes: true, attributeFilter: ['aria-expanded'] }),
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
     );
-    addEventListener('resize', queue);
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update, { once: true });
-    else update();
+    update();
   }
 
   initBarHeight();
-  initHeaderFlip();
+  initScrolled();
   document.addEventListener('astro:after-swap', () => {
     initBarHeight();
-    initHeaderFlip();
+    initScrolled();
   });
 </script>

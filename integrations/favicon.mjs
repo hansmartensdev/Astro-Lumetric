@@ -1,5 +1,5 @@
 /**
- * Astro Flightdeck: the favicon, written after every build.
+ * Astro Lumetric: the favicon, written after every build.
  *
  * The first letter of the site's name (or, while the name is still the
  * theme's own, Lucide's gauge: src/config/brand-mark.mjs), white on a
@@ -41,18 +41,16 @@ export default function favicon() {
           return;
         }
         const name = html.match(/<meta property="og:site_name" content="([^"]*)"/)?.[1] ?? '';
-        const color = html.match(/<html[^>]*\sdata-color="([a-z]+)"/)?.[1] ?? 'blue';
-        const hex = colorHex[color] ?? colorHex.blue;
         const letter = name.trim().charAt(0).toUpperCase() || 'A';
         const { buildFaviconSvg, buildFaviconIconSvg } = await import('../src/lib/favicon/svg.ts');
         if (showsThemeMark(name)) {
           const lucide = await import('lucide');
-          await writeFile(join(out, 'favicon.svg'), buildFaviconIconSvg(lucide[THEME_ICON_EXPORT], hex[600], '#ffffff', 48, hex[800]));
-          logger.info(`favicon.svg: the theme's mark in ${color}`);
+          await writeFile(join(out, 'favicon.svg'), buildFaviconIconSvg(lucide[THEME_ICON_EXPORT], colorHex.lime, colorHex.onLime, 48, colorHex.lime));
+          logger.info(`favicon.svg: the theme's mark in lime`);
           return;
         }
-        await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(letter, hex[600], '#ffffff', 48, hex[800]));
-        logger.info(`favicon.svg: "${letter}" in ${color}`);
+        await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(letter, colorHex.lime, colorHex.onLime, 48, colorHex.lime));
+        logger.info(`favicon.svg: "${letter}" in lime`);
       },
     },
   };

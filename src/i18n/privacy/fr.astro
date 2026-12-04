@@ -19,6 +19,9 @@ const mail = `mailto:${siteConfig.email}`;
 const comments = settings.comments.enabled ? settings.comments.provider : undefined;
 // The bar's close button keeps a closed bar in the browser; with closable: false
 // there's no button and nothing is kept.
+// The app's sign-in address, when the sign-in form posts there
+// (theme.config.mjs → signIn).
+const signInHost = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).host : '';
 const barClosable = settings.announcement.show && settings.announcement.closable !== false;
 ---
 
@@ -92,6 +95,15 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   l'utilise uniquement pour vous répondre.
 </p>
 
+{signInHost && (
+  <>
+    <h2>Connexion</h2>
+    <p>
+      Le formulaire de connexion envoie l'adresse e-mail et le mot de passe que vous saisissez directement au service de connexion de l'application, à {signInHost}. Ce site ne les reçoit pas et ne les conserve pas.
+    </p>
+  </>
+)}
+
 <h2>Visites</h2>
 <p>
   Ce site n'utilise pas d'outil de mesure d'audience. Il ne compte ni ne suit les visiteurs, et ne
@@ -114,11 +126,6 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   personne d'autre. Vous pouvez l'effacer en supprimant les données de ce site dans votre
   navigateur.
 </p>
-{settings.colorSwitch && (
-  <p>
-    Si vous choisissez une couleur avec les points en bas de la page, votre navigateur la retient de la même façon, pour que la page suivante s'ouvre dans cette couleur.
-  </p>
-)}
 {barClosable && (
   <p>
     Si vous fermez la barre en haut de la page, votre navigateur le retient aussi, pour qu'elle reste
