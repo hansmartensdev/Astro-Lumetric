@@ -1,6 +1,6 @@
 ---
 title: Designs and colours
-description: The two designs, the three accent colours and how to change one, the typefaces, and the letter logo or your own.
+description: The two designs, the lime accent and how to change it, the typefaces, and the letter logo or your own.
 group: Make it yours
 order: 2
 ---
@@ -26,39 +26,27 @@ Both use JetBrains Mono for small labels, figures and code.
 
 ## The colours
 
-The site is near-white in light mode and near-black in dark mode, with one accent for the buttons, badges, highlights, charts and glows. `color` in `src/config/theme.config.mjs` picks the accent:
-
-| `color` | The accent | Text on it |
-|---------|------------|------------|
-| `'lime'` (the default) | A bright lime | Dark, in both modes |
-| `'orange'` | Velocity's International Orange | Dark, in both modes |
-| `'violet'` | Astro Aurora's violet, as on Astro Rocket: a deep violet, with a lighter violet for text in dark mode | White |
-
-`BaseLayout` puts the choice on `<html data-color>`. The colours are in `src/styles/themes/`: `lime.css` holds the whole scheme (the greys, the backgrounds, the borders and the dark mode's values, under `.dark`) with the lime, and `orange.css` and `violet.css`, loaded after it, change only the accent when their colour is chosen. With `colorSwitch: true` the footer shows three dots for a visitor to try the three accents (`src/components/site/ColorSwitch.astro`): the page changes at once, and the browser keeps the choice as `color` in its local storage, which the privacy page then mentions. The favicon and the share images stay in `color`. Visitors choose light or dark with the button in the header, and the demo opens in dark mode (`defaultTheme` in `site.config.ts`). Where these docs say "lime", they mean the accent, whichever you choose.
+There's one set of colours, in `src/styles/themes/lime.css`: near-white in light mode, near-black in dark mode, and one lime accent for the buttons, badges, highlights and charts. The same lime is used in both modes, always with dark text on it. There's no colour setting and no colour switch for visitors; they choose light or dark with the button in the header, and the demo opens in dark mode (`defaultTheme` in `site.config.ts`).
 
 | Token | What it's for |
 |-------|---------------|
 | `--lime` | The accent as a fill: the primary buttons, badges, bars and dots |
-| `--lime-hover` | A primary button under the pointer |
-| `--on-lime` | Text on the fill (16:1 on the lime, 4.8:1 on the orange, 6.7:1 white on the violet) |
-| `--lime-ink` | The accent as text or a thin line, kept at 4.5:1 or more: a deeper shade on the light page (the lime and the orange are too pale to read there) and in dark mode the lime or the orange itself, or the lighter violet. `.text-lime` uses it. |
-| `--lime-bright` | The accent on the covers the theme draws, which are near-black in both modes: the fill itself, or the lighter violet |
-| `--lime-glow` | The soft glow behind the `stage` heroes and the sign-in page, and under the marked plan in `stage`, mixed from the accent |
-| `--swatch-lime`, `--swatch-orange`, `--swatch-violet` | The three accents' fills, for the dots of the colour switch |
-| `--rk-hue` | The accent's hue (122, 38 or 295), for the few places that mix their own tint |
-| `--brand-50` to `--brand-950` | The scale Velocity's components read, in the accent |
+| `--lime-hover` | A primary button under the pointer, a step deeper |
+| `--on-lime` | Text on the lime (16:1) |
+| `--lime-ink` | The accent as text or a thin line. The lime is too pale to read on the light page, so in light mode it's a deeper green (5.2:1 on the page); in dark mode it's the lime itself. `.text-lime` uses it. |
+| `--lime-glow` | The soft glow behind the `stage` heroes and the sign-in page, and under the marked plan in `stage`, mixed from the lime |
+| `--rk-hue` | The lime's hue, 122, for the few places that mix their own tint |
+| `--brand-50` to `--brand-950` | The scale Velocity's components read: the 300 to 500 are the lime, the 600 and darker run from `--lime-ink` deeper |
 
-The tokens keep the name `lime` whatever the colour, so the components read the same names for all three. A few parts are dark in both modes: the announcement bar, the dashboard picture, the `stage` closing band and the covers the theme draws. Inside the classes `dark rk-dark-scope`, anything takes the dark mode's colours.
+The same file holds the greys, the backgrounds, the borders and the dark mode's values (under `.dark`). A few parts are dark in both modes: the announcement bar, the dashboard picture, the `stage` closing band and the covers the theme draws. Inside the classes `dark rk-dark-scope`, anything takes the dark mode's colours.
 
-`src/config/colors.mjs` holds each accent and the text on it as hex, for what can't read CSS: the favicon, the browser's toolbar colour and the share images. They follow `color` too.
+### Changing the accent
 
-### Changing an accent
-
-1. In the colour's file (`lime.css`, `orange.css` or `violet.css`), change `--lime`, `--lime-hover`, `--on-lime`, `--lime-ink`, `--lime-bright`, `--rk-hue` and the `--brand-*` scale, and the dark mode's values. Keep `--on-lime` readable on `--lime` (4.5:1 at least) and `--lime-ink` at 4.5:1 on the light page and in dark mode.
-2. In `src/config/colors.mjs`, put the new fill and the text on it in as hex.
+1. In `lime.css`, change `--lime`, `--lime-hover`, `--on-lime`, `--lime-ink`, `--rk-hue` and the `--brand-*` scale to your colour. Keep `--on-lime` readable on `--lime` (4.5:1 at least) and `--lime-ink` at 4.5:1 on the light page.
+2. In `src/config/colors.mjs`, put the new `--lime` and `--on-lime` in as hex (`lime`, `onLime`). That file is for what can't read CSS: the favicon, the browser's toolbar colour and the share images.
 3. If you use your own logo files, change the colour in them too.
 
-The buttons follow: the primary is the accent's fill with its text colour; the outline buttons have a border in the stronger border colour and the page's text.
+The buttons follow: the primary is lime with dark text in both modes; the outline buttons have a border in the stronger border colour and the page's text.
 
 ## The fonts
 
@@ -70,9 +58,9 @@ The share images (`integrations/og-images.mjs`) and the favicon's letter (`src/l
 
 ## The logo and the favicon
 
-With `letter: true` under `branding.logo` in `site.config.ts`, the logo is the first letter of your `name` on a square in the accent, beside the name (`src/components/site/Monogram.astro`). While `name` is still the theme's own, "Astro Lumetric", the square shows Lucide's `chart-no-axes-column`, a small bar chart, instead (`src/config/brand-mark.mjs`); put in your own name and it shows its first letter.
+With `letter: true` under `branding.logo` in `site.config.ts`, the logo is the first letter of your `name` in dark type on a lime square, beside the name (`src/components/site/Monogram.astro`). While `name` is still the theme's own, "Astro Lumetric", the square shows Lucide's `chart-no-axes-column`, a small bar chart, instead (`src/config/brand-mark.mjs`); put in your own name and it shows its first letter.
 
-When the site builds, `integrations/favicon.mjs` writes `favicon.svg` as the same badge: the letter (or the bar chart) in the accent's text colour on a rounded square in the accent, both from `src/config/colors.mjs`. The letter is drawn as a shape, so it shows where the font isn't loaded. In `pnpm dev` the browser shows `public/favicon.svg` instead.
+When the site builds, `integrations/favicon.mjs` writes `favicon.svg` as the same badge: the letter (or the bar chart) in `onLime` on a rounded `lime` square, both from `src/config/colors.mjs`. The letter is drawn as a shape, so it shows where the font isn't loaded. In `pnpm dev` the browser shows `public/favicon.svg` instead.
 
 For your own logo, set `letter` to `false` and put your files in `src/assets/branding/`:
 
@@ -86,4 +74,4 @@ Your own favicon goes in `public/favicon.svg`; with `letter: false` the build le
 
 ## The share images
 
-Every page gets a share image, 1200 × 630, made when the site builds: a near-black card with the mark, the site's name, the page's title and description, and the address beside a short bar in the accent (`branding.colors.themeColor`). The mark comes from `logomark-dark.svg`, or `logomark.svg` without it, whichever logo the site shows, so replace those with your own mark. A `var(--logo-accent)` fill in them is drawn in the theme colour.
+Every page gets a share image, 1200 × 630, made when the site builds: a near-black card with the mark, the site's name, the page's title and description, and the address beside a short bar in the theme colour (`branding.colors.themeColor`). The mark comes from `logomark-dark.svg`, or `logomark.svg` without it, whichever logo the site shows, so replace those with your own mark. A `var(--logo-accent)` fill in them is drawn in the theme colour.

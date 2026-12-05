@@ -56,9 +56,6 @@ const fr: SiteStrings = {
     signIn: 'Connexion',
   },
   footer: {
-    /** The colour switch (site/ColorSwitch.astro). */
-    colour: 'Couleur',
-    colours: { lime: 'Vert citron', orange: 'Orange', violet: 'Violet' },
     backToTop: 'Retour en haut',
     creditWith: 'Réalisé avec',
     creditBy: 'par',

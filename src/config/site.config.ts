@@ -107,8 +107,8 @@ const siteConfig: SiteConfig = {
       svg: '/favicon.svg',
     },
     colors: {
-      // The site's accent (theme.config.mjs → color), for the browser and the share images.
-      themeColor: colorHex.accent,
+      // The site's lime, for the browser and the share images.
+      themeColor: colorHex.lime,
       backgroundColor: '#ffffff',
     },
   },
