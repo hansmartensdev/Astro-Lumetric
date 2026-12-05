@@ -2,7 +2,7 @@
 title: "Make Astro Lumetric yours"
 description: "Your product's name, your text, your logo and the parts you need: the files that turn the demo into your website."
 publishedAt: 2026-11-26
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "make it yours"
 icon: "user-pen"
@@ -20,7 +20,6 @@ The demo is called Astro Lumetric, and its product Lumetric. Put your product's 
 name: 'Your Product',
 description: 'One sentence about your product, for search engines.',
 email: 'you@example.com',
-socialLinks: ['https://github.com/you', 'https://www.linkedin.com/in/you/'],
 ```
 
 The name is the logo in the header and the footer, the favicon, the page titles and the share images. Contact messages go to `email`. The header's GitHub icon links to the first GitHub address in `socialLinks`; without one, there's no icon.
@@ -42,7 +41,7 @@ To use your own logo instead, set `letter: false` under `branding.logo` in `site
 Most software has an app to sign in to, so the header has a Sign in link beside its button, and the site has a `/login/` page with an email and password form.
 
 ```js
-signIn: { show: true, action: 'https://app.yourproduct.com/session' },
+signIn: { show: true, action: 'https://app.example.com/session' },
 ```
 
 `action` is the full address of your app's own sign-in endpoint. The form posts `email` and `password` there, and the site's Content Security Policy allows that one address. The site itself never sees them. With `action: ''`, the form's fields are switched off and a note says sign-in isn't connected yet, so the page sends nothing. `show: false` removes the link and the page.
@@ -52,7 +51,7 @@ signIn: { show: true, action: 'https://app.yourproduct.com/session' },
 The "Start free" buttons, in the header, the hero, the closing bands and on the Free and Growth plans, lead to your app's own sign-up page once you give its address:
 
 ```js
-signUp: 'https://app.yourproduct.com/signup',
+signUp: 'https://app.example.com/signup',
 ```
 
 Without one they lead to the Pricing page, as in the demo.

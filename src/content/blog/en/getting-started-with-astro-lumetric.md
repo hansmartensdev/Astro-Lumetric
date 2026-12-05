@@ -2,7 +2,7 @@
 title: "Getting started with Astro Lumetric"
 description: "Install Astro Lumetric, run it on your computer and put it online."
 publishedAt: 2026-11-27
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "get started"
 icon: "rocket"
@@ -43,7 +43,7 @@ Before you change much, `pnpm validate` is worth knowing: it runs the linter, As
 
 The contact form and the newsletter signup run on a server, so the site needs a host that runs one. Astro Lumetric works on Vercel, Netlify and Cloudflare, and on any server that runs Node. When it builds on one of those three hosts, the theme picks the right adapter by itself; anywhere else it builds Astro's Node server. To choose one yourself, set `DEPLOY_TARGET` to `vercel`, `netlify`, `cloudflare` or `node`. Cloudflare needs its adapter first: `pnpm add @astrojs/cloudflare`.
 
-On the host, set `SITE_URL` to your own address, such as `https://yourproduct.com`. The theme uses it for the canonical links, the sitemap, the share images and the link in the newsletter's confirmation email. On your computer it goes in `.env`: copy `.env.example` to `.env` and fill it in.
+On the host, set `SITE_URL` to your own address, such as `https://example.com`. The theme uses it for the canonical links, the sitemap, the share images and the link in the newsletter's confirmation email. On your computer it goes in `.env`: copy `.env.example` to `.env` and fill it in.
 
 The forms send through [Resend](https://resend.com). Set `RESEND_API_KEY` on the host, and contact messages go to the `email` in `src/config/site.config.ts`. Without it, a live site refuses a message and the form shows an error, so nothing is lost without anyone knowing.
 
