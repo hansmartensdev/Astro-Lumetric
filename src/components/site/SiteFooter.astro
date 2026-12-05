@@ -5,7 +5,8 @@
  * Velocity's columns layout: the logo with the hero's line and the person's
  * own profiles (site.config.ts → socialLinks), then the groups of links
  * (Product, More, and The theme with the components page on), and underneath
- * the copyright, the privacy page and the theme's credit: "Built with Astro
+ * the copyright, the privacy page, the colour switch (theme.config.mjs →
+ * colorSwitch) and the theme's credit: "Built with Astro
  * Lumetric by Hans Martens". Projects follow theme.config.mjs → projects; a
  * group with no links left is dropped. Labels come from `footer` in the
  * translations.
@@ -13,6 +14,7 @@
 import type { ComponentProps } from 'astro/types';
 import Footer from '@/components/layout/Footer.astro';
 import Monogram from '@/components/site/Monogram.astro';
+import ColorSwitch from '@/components/site/ColorSwitch.astro';
 import BackToTop from '@/components/site/BackToTop.astro';
 import { settings } from '@/config/theme.config.mjs';
 import siteConfig from '@/config/site.config';
@@ -87,6 +89,7 @@ const linkGroups = [
       {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
       <a href={localizeRoute('privacy', locale)} class="fd-credit">{t('privacy.link')}</a>
     </p>
+    {settings.colorSwitch && <ColorSwitch />}
     <p class="text-sm text-foreground-muted">
       {t('footer.creditWith')} <a href={repo} class="fd-credit">{credit.theme}</a> {t('footer.creditBy')}{' '}
       {credit.author}

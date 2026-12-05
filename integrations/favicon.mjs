@@ -3,9 +3,10 @@
  *
  * The first letter of the site's name (or, while the name is still the
  * theme's own, Lucide's chart-no-axes-column: src/config/brand-mark.mjs), in
- * the dark text colour on a lime square: the same badge as the logo in the
- * header (site/Monogram.astro). The name comes from the built homepage (its
- * og:site_name) and the lime from src/config/colors.mjs, so the favicon
+ * the accent's text colour on a square in the accent (theme.config.mjs →
+ * color): the same badge as the logo in the header (site/Monogram.astro). The
+ * name comes from the built homepage (its og:site_name) and the colours from
+ * src/config/colors.mjs, so the favicon
  * follows them without a setting of its own. With your own logo (site.config.ts →
  * branding.logo.letter: false) the page has no letter badge, and this leaves
  * your public/favicon.svg as it is.
@@ -20,6 +21,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { colorHex } from '../src/config/colors.mjs';
+import { settings } from '../src/config/theme.config.mjs';
 import { showsThemeMark, THEME_ICON_EXPORT } from '../src/config/brand-mark.mjs';
 
 export default function favicon() {
@@ -44,12 +46,12 @@ export default function favicon() {
         const { buildFaviconSvg, buildFaviconIconSvg } = await import('../src/lib/favicon/svg.ts');
         if (showsThemeMark(name)) {
           const lucide = await import('lucide');
-          await writeFile(join(out, 'favicon.svg'), buildFaviconIconSvg(lucide[THEME_ICON_EXPORT], colorHex.lime, colorHex.onLime, 48, colorHex.lime));
-          logger.info(`favicon.svg: the theme's mark in lime`);
+          await writeFile(join(out, 'favicon.svg'), buildFaviconIconSvg(lucide[THEME_ICON_EXPORT], colorHex.accent, colorHex.onAccent, 48, colorHex.accent));
+          logger.info(`favicon.svg: the theme's mark in ${settings.color}`);
           return;
         }
-        await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(letter, colorHex.lime, colorHex.onLime, 48, colorHex.lime));
-        logger.info(`favicon.svg: "${letter}" in lime`);
+        await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(letter, colorHex.accent, colorHex.onAccent, 48, colorHex.accent));
+        logger.info(`favicon.svg: "${letter}" in ${settings.color}`);
       },
     },
   };

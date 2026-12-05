@@ -16,7 +16,7 @@ order: 1
 - `email`: where contact messages go, shown on the contact and privacy pages. The demo's is an example; replace it with your own.
 - `socialLinks`: your profiles, such as GitHub or LinkedIn. They show in the footer and on the contact page, and a GitHub link becomes the GitHub icon in the header. Without one, there's no icon.
 - `defaultTheme`: `'dark'`, `'light'` or `'system'` for visitors who haven't used the light/dark button. The demo opens in dark mode.
-- `branding`: the logo and the favicon (see [Designs and colours](/docs/look/)), and the colour the browser's toolbar and the share images use (`colors.themeColor`, the lime from `src/config/colors.mjs`).
+- `branding`: the logo and the favicon (see [Designs and colours](/docs/look/)), and the colour the browser's toolbar and the share images use (`colors.themeColor`, the accent from `src/config/colors.mjs`).
 
 ## The menu
 
