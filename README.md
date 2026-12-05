@@ -2,7 +2,7 @@
 
 # Astro Lumetric
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with the product's dashboard under its hero, a pricing page with a Monthly / Yearly switch and a table of plans, a sign-in page, docs, customer stories, a blog, About, Contact and a privacy page. It comes in two designs, Stage and Grid, near-black in dark mode and near-white in light mode with one accent (lime, orange or violet), and in one of four languages. Put your product's name in place of "Astro Lumetric" and change the text.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with the product's dashboard under its hero, a pricing page with a Monthly / Yearly switch and a table of plans, a sign-in page, docs, customer stories, a blog, About, Contact and a privacy page. It comes in two designs, Stage and Grid, near-black in dark mode and near-white in light mode with one lime accent, and in one of four languages. Put your product's name in place of "Astro Lumetric" and change the text.
 
 **Demo:** [astro-lumetric.vercel.app](https://astro-lumetric.vercel.app). The demo's product, Lumetric, is made up, and so are its companies, people, quotes, prices and figures.
 
@@ -14,7 +14,7 @@ Astro Lumetric started from [Astro Flightdeck](https://github.com/hansmartensdev
 ## What's in it
 
 - **Two designs of one site:** `design: 'stage'` (the default) has a centred hero with a soft lime glow and the dashboard under it, and rounded cards. `design: 'grid'` rules the page into columns with fine lines, numbers its sections, sets its cards as cells that share their borders and puts a bar chart under a large left-aligned heading. Both have the same pages, words and colours.
-- **Three accent colours:** near-black in dark mode, near-white in light mode, and one accent for the buttons, badges, highlights and charts: `color: 'lime'` (the default), `'orange'` (Velocity's International Orange) or `'violet'` (Astro Aurora's violet, as on Astro Rocket). Text keeps 4.5:1 on each, in both modes. Dark mode is the default, with a light/dark button in the header.
+- **One colour scheme:** near-black in dark mode, near-white in light mode, and one lime accent for the buttons, badges, highlights and charts, with dark text on the lime in both modes. Dark mode is the default, with a light/dark button in the header.
 - **A homepage for a product:** the hero, the dashboard drawn in HTML and CSS (`AppMock`), a row of customer names, the features as six cards with a small picture each (`Bento`), a section on privacy with the one line of code to add, three steps, figures, the plans (`Plans`), quotes, questions (`Faq`) and a closing band.
 - **Pricing:** three plans with the middle one marked, a Monthly / Yearly switch, a table of what each plan includes, the questions and a closing band. Prices and features are in the translations file.
 - **Sign in and sign up:** a "Sign in" link in the header and a `/login/` page with an email and password form that posts to your app's own sign-in address. Without an address the form is switched off and sends nothing. The "Start free" buttons lead to your app's sign-up page, or to Pricing until you set one.
@@ -82,7 +82,7 @@ The rest is where Velocity puts it:
 - **The menu and the routes:** `src/config/nav.config.ts`. The header's button and icons: `src/components/site/SiteHeader.astro`.
 - **The footer:** `src/components/site/SiteFooter.astro`.
 - **Light or dark on a first visit:** `defaultTheme` in `site.config.ts`: `'dark'` (the demo), `'light'` or `'system'`.
-- **The colours:** `src/styles/themes/lime.css` (the scheme and the lime), `orange.css` and `violet.css` (the other two accents), picked by `color` in `theme.config.mjs`, with each accent and the text on it as hex in `src/config/colors.mjs` for the favicon and the share images. Each design's own rules are in `src/styles/theme.css`.
+- **The colours:** `src/styles/themes/lime.css`, with the lime and the dark text on it as hex in `src/config/colors.mjs` for the favicon and the share images. Each design's own rules are in `src/styles/theme.css`.
 
 ## Content
 

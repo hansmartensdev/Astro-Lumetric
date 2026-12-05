@@ -11,8 +11,6 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 |---------|--------------|
 | `language` | `'en'`, `'es'`, `'fr'` or `'nl'`: the language of the whole site. See [Languages](/docs/languages/). |
 | `design` | `'stage'` (the default) or `'grid'`: two designs of the same site. Restart `pnpm dev` after changing it. See [Designs and colours](/docs/look/). |
-| `color` | The accent: `'lime'` (the default), `'orange'` (Velocity's orange) or `'violet'` (Astro Aurora's violet). It colours the buttons, badges, charts and glows, the favicon and the share images. See [Designs and colours](/docs/look/#the-colours). |
-| `colorSwitch` | `true` puts three dots in the footer, one for each accent, so a visitor can try them: the page changes at once and the browser keeps the choice for the next page. The privacy page says so while it's on. The demo shows it; turn it off on your own site. |
 | `signIn` | `show` and `action`: the Sign in link and the `/login/` page. See [Sign in](#sign-in) below. |
 | `signUp` | The address of your app's sign-up page: where the "Start free" buttons lead. See [Sign up](#sign-up) below. |
 | `projects` | `false` removes the customer stories at `/customers/` and their links in the menus and the footer. See [Customer stories](/docs/projects/). |
@@ -20,13 +18,13 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 | `docsGroups` | The docs' groups, in the order the sidebar shows them. Each page in `src/content/docs/` names its group in `group`; a page with a group that isn't in the list stops the build, and a group with no pages doesn't show. |
 | `showcase` | `false` removes the [components page](/components/) and the footer's "The theme" links from the built site. `pnpm dev` still shows the page. |
 | `motion` | `false` turns the animations off. See [Effects and animations](/docs/light/). |
-| `readingProgress` | `false` removes the thin bar in the accent along the top of the window that fills as a reader goes through a blog post. |
+| `readingProgress` | `false` removes the thin lime bar along the top of the window that fills as a reader goes through a blog post. |
 | `backToTop` | `false` removes the round button in the bottom-right corner that goes back to the top. It shows once the page has scrolled 400px, with a ring that fills as the page scrolls. |
 | `newsletter` | `false` removes the newsletter signup under each blog post, and its part of the privacy page. See [Forms](/docs/forms/). |
 | `comments` | Comments under posts, from Giscus or Artalk. See [Posts](/docs/posts/). |
 | `announcement` | The bar above the header. See [The header and the bar](/docs/header-and-bar/). |
 
-`color` sets the site's accent; `colorSwitch` only lets a visitor try the others. [Designs and colours](/docs/look/) says how to change one of the three.
+There's no colour setting: the site has one set of colours, with a lime accent, in `src/styles/themes/lime.css`. [Designs and colours](/docs/look/) says how to change it.
 
 ## Sign in
 
