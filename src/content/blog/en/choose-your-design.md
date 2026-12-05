@@ -2,7 +2,7 @@
 title: "Choose your design"
 description: "Astro Lumetric draws the same pages in two designs, Stage and Grid. One setting picks one."
 publishedAt: 2026-11-28
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "your design"
 icon: "layout-template"
