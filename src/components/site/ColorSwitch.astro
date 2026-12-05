@@ -1,0 +1,121 @@
+---
+/**
+ * ColorSwitch: the theme's three accents (lime, orange, violet) as round dots
+ * in the footer, for a visitor to try (theme.config.mjs → colorSwitch; the
+ * demo shows it, a site of your own normally doesn't). After Astro Rocket's.
+ *
+ * A click puts the colour on <html data-color>, so the whole page follows at
+ * once: the buttons, badges, charts, glows, covers and the logo's badge. The
+ * browser keeps the choice in localStorage (`color`) unless it's the site's
+ * own colour, and the layout's theme script reads it before the page is
+ * drawn, so the next page opens in it without a flash. The favicon and the
+ * share images are made when the site builds and stay in `color`. The
+ * privacy page says what's kept.
+ */
+import { settings } from '@/config/theme.config.mjs';
+import { accents } from '@/config/colors.mjs';
+import { getLocale, useTranslations } from '@/i18n';
+
+const t = useTranslations(getLocale(Astro));
+const colors = Object.keys(accents) as (keyof typeof accents)[];
+---
+
+<div class="lm-colors" role="group" aria-label={t('footer.colour')} data-color-switch data-default={settings.color}>
+  <span class="lm-colors__label" aria-hidden="true">{t('footer.colour')}</span>
+  {
+    colors.map((c) => (
+      <button
+        type="button"
+        class="lm-colors__dot"
+        data-color-option={c}
+        data-theme-color={accents[c].fill}
+        aria-pressed={c === settings.color ? 'true' : 'false'}
+        aria-label={t(`footer.colours.${c}` as never)}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .lm-colors {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--color-foreground-muted);
+  }
+  .lm-colors__dot {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--swatch);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+  }
+  :global(:root:not(.dark)) .lm-colors__dot {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+  .lm-colors__dot[data-color-option='lime'] {
+    --swatch: var(--swatch-lime);
+  }
+  .lm-colors__dot[data-color-option='orange'] {
+    --swatch: var(--swatch-orange);
+  }
+  .lm-colors__dot[data-color-option='violet'] {
+    --swatch: var(--swatch-violet);
+  }
+  /* The colour in use: a ring around the dot, in its own colour. */
+  .lm-colors__dot[aria-pressed='true'],
+  :global(:root:not(.dark)) .lm-colors__dot[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--color-background),
+      0 0 0 4px var(--swatch);
+  }
+  .lm-colors__dot:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 5px;
+  }
+</style>
+
+<script>
+  const KEY = 'color';
+
+  function initColorSwitch() {
+    document.querySelectorAll<HTMLElement>('[data-color-switch]:not(html)').forEach((group) => {
+      if (group.dataset.ready) return;
+      group.dataset.ready = 'true';
+      const root = document.documentElement;
+      const fallback = group.dataset.default ?? 'lime';
+      const dots = [...group.querySelectorAll<HTMLButtonElement>('[data-color-option]')];
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+      const show = (color: string) => {
+        dots.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.colorOption === color)));
+        const dot = dots.find((d) => d.dataset.colorOption === color);
+        if (meta && dot?.dataset.themeColor) meta.content = dot.dataset.themeColor;
+      };
+      // The theme script may already have put a kept colour on <html>.
+      show(root.dataset.color ?? fallback);
+
+      dots.forEach((dot) =>
+        dot.addEventListener('click', () => {
+          const color = dot.dataset.colorOption ?? fallback;
+          root.dataset.color = color;
+          show(color);
+          try {
+            if (color === fallback) localStorage.removeItem(KEY);
+            else localStorage.setItem(KEY, color);
+          } catch {
+            // Site data blocked: the colour holds for this page only.
+          }
+        })
+      );
+    });
+  }
+
+  initColorSwitch();
+  document.addEventListener('astro:after-swap', initColorSwitch);
+</script>
