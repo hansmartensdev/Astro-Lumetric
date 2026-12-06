@@ -8,6 +8,8 @@
  * - 'stage': a rounded near-black card, inset on the page, the same in
  *   light and dark mode, with a lime glow rising from its foot. The label,
  *   the heading, a line, the two buttons and three short points, centred.
+ *   The buttons are Astro Orbit's (ArrowFillButton): a disc at the right
+ *   end grows to fill the pill on hover, with its icon sliding through.
  * - 'grid': no card. A ruled block inside the page's column: the label row
  *   with its number, the heading large on the left, the line, buttons and
  *   points on the right, and a lime square in the corner.
@@ -17,6 +19,7 @@
  * links; what it leaves out comes from the translations. `points={[]}`
  * leaves the points out.
  */
+import ArrowFillButton from '@/components/site/ArrowFillButton.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import en from '@/i18n/translations/en';
@@ -97,14 +100,11 @@ const grid = settings.design === 'grid';
         </h2>
         <p class="lm-cta__lead">{own.lead ?? tk('lead')}</p>
         <div class="lm-cta__actions">
-          <Button size="lg" href={primary.href}>
-            {primary.label}
-            <Icon name="arrow-right" size="sm" />
-          </Button>
+          <ArrowFillButton href={primary.href}>{primary.label}</ArrowFillButton>
           {secondary && (
-            <Button size="lg" variant="outline" href={secondary.href}>
+            <ArrowFillButton href={secondary.href} variant="outline">
               {secondary.label}
-            </Button>
+            </ArrowFillButton>
           )}
         </div>
         {points.length > 0 && (
@@ -212,7 +212,10 @@ const grid = settings.design === 'grid';
     margin-top: 20px;
     max-width: 36rem;
   }
+  /* The stage's buttons: the first a pill in the accent with a light disc,
+     the second a soft light edge; both fill light on hover. */
   .lm-cta--stage .lm-cta__actions {
+    --afb-outline-border: color-mix(in oklch, var(--color-foreground) 45%, transparent);
     justify-content: center;
     margin-top: 36px;
   }
