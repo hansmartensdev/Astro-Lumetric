@@ -369,8 +369,10 @@ const hasRow = Astro.slots.has('row');
     .rk-hero--stage.rk-hero--page {
       padding-block: 64px 56px;
     }
+    /* 1.1, so a descender (a g or a y) doesn't touch the ascender on
+       the line below. */
     .rk-hero__title {
-      line-height: 1.02;
+      line-height: 1.1;
     }
     .rk-hero__lead {
       font-size: 1.0625rem;
