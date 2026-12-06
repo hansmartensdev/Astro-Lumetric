@@ -5,7 +5,7 @@ group: Start
 order: 1
 ---
 
-Astro Lumetric is a free theme for Astro 7: a ready-made website for a software product. It has a homepage, a pricing page, customer stories, docs, a blog, About, Contact, a sign-in page and a privacy page, in one of four languages. It comes in two designs, `stage` and `grid`, each in light and dark mode with one lime accent. You put your product's name in place of "Astro Lumetric" and change the text.
+Astro Lumetric is a free theme for Astro 7: a ready-made website for a software product. It has a homepage, a pricing page, customer stories, docs, a blog, About, Contact, a sign-in page and a privacy page, in one of four languages. It comes in two designs, `stage` and `grid`, each in light and dark mode with one accent: lime or violet. You put your product's name in place of "Astro Lumetric" and change the text.
 
 The demo's product, Lumetric, is made up: product analytics without cookies, with funnels, cohorts, paths and live visitors. Its companies, people, quotes, prices and figures are examples. The demo runs at [astro-lumetric.vercel.app](https://astro-lumetric.vercel.app).
 
@@ -45,5 +45,5 @@ The site opens at `http://localhost:4321`.
 
 1. [Settings](/docs/settings/): the theme's switches, the design and sign-in.
 2. [Name, links and menu](/docs/site-details/): your product's name, email and profiles.
-3. [Designs and colours](/docs/look/): the two designs, the lime accent, the fonts and your own logo.
+3. [Designs and colours](/docs/look/): the two designs, the two accent colours, the fonts and your own logo.
 4. [Pages and words](/docs/pages-and-words/): where every word on the pages is, and what in the demo is an example.
