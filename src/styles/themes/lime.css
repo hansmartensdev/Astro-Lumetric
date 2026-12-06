@@ -1,7 +1,10 @@
 /* =============================================================================
-   The theme's colours: one theme, near-white in light mode and near-black in
-   dark mode, with one lime accent for the buttons, badges, highlights and
-   charts. The same lime in both modes, always with dark text on it.
+   The theme's colours: near-white in light mode and near-black in dark mode,
+   with one lime accent for the buttons, badges, highlights and charts. The
+   same lime in both modes, always with dark text on it.
+
+   This is the default, color: 'lime' in theme.config.mjs. violet.css,
+   loaded after it, changes only the accent for color: 'violet'.
 
    Imported by src/styles/theme.css, which adds each design's own rules
    (theme.config.mjs → design).
@@ -17,6 +20,14 @@
   --on-lime: oklch(18% 0.03 122);
   --lime-ink: oklch(50% 0.15 124);
   --lime-glow: color-mix(in oklch, var(--lime) 40%, transparent);
+  /* The accent on a ground that's near-black in both modes (the covers the
+     theme draws): the lime itself. A deeper accent (violet) sets a lighter
+     shade here. */
+  --lime-bright: var(--lime);
+  /* The two accents' fills, for the dots of the colour switch
+     (site/ColorSwitch.astro), which show both whichever is in use. */
+  --swatch-lime: oklch(91% 0.2 122);
+  --swatch-violet: oklch(50% 0.22 295);
   /* The hue, for the few places that mix their own tint. */
   --rk-hue: 122;
 

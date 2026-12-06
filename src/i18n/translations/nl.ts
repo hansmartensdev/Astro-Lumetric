@@ -62,6 +62,9 @@ const nl: SiteStrings & UIStrings = {
     signIn: 'Inloggen',
   },
   footer: {
+    /** The colour switch (site/ColorSwitch.astro). */
+    colour: 'Kleur',
+    colours: { lime: 'Limoengroen', violet: 'Violet' },
     backToTop: 'Terug naar boven',
     creditWith: 'Gemaakt met',
     creditBy: 'door',
