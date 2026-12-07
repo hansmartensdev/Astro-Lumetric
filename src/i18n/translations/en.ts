@@ -65,9 +65,6 @@ const en = {
   },
 
   footer: {
-    /** The colour switch (site/ColorSwitch.astro). */
-    colour: 'Colour',
-    colours: { lime: 'Lime', violet: 'Violet' },
     backToTop: 'Back to top',
     /** The credit beside the copyright: "Built with Astro Lumetric by Hans Martens".
      *  It links to the theme and to its maker; MIT lets you remove it. */

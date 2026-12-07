@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', design: 'stage' | 'grid', color: 'lime' | 'violet', colorSwitch: boolean, signIn: { show: boolean, action: string }, signUp: string, projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', design: 'stage' | 'grid', color: 'lime', signIn: { show: boolean, action: string }, signUp: string, projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
 export const settings = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -39,28 +39,15 @@ export const settings = {
 
   /**
    * The accent colour, for the buttons, badges, highlights, charts and
-   * glows, in both designs and both modes:
-   *
-   * lime    The default: a bright lime with dark text on it.
-   * violet  Astro Aurora's violet, as on Astro Rocket: a deep violet with
-   *         white text on it, and a lighter violet for text in dark mode.
+   * glows, in both designs and both modes: a bright lime with dark text on
+   * it, the theme's one colour.
    *
    * BaseLayout puts it on <html data-color>; the colours are in
-   * src/styles/themes/ (lime.css, with violet.css changing only the
-   * accent), and their hex values for the favicon, the browser's
-   * toolbar and the share images are in src/config/colors.mjs.
-   * `colorSwitch` below lets visitors try the other.
+   * src/styles/themes/lime.css, and their hex values for the favicon, the
+   * browser's toolbar and the share images are in src/config/colors.mjs.
+   * To use another accent, change it in both files.
    */
   color: 'lime',
-
-  /**
-   * Two dots in the footer for a visitor to try both colours
-   * (site/ColorSwitch.astro). The page changes at once, and the browser keeps
-   * the choice (localStorage `color`) so the next page opens in it; the
-   * privacy page says so while this is on. The favicon and the share images
-   * stay in `color`. The demo shows it; a site of your own normally doesn't.
-   */
-  colorSwitch: true,
 
   /**
    * Sign in, for the people who use your product: a "Sign in" link in the

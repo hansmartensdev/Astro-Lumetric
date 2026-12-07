@@ -19,6 +19,6 @@ The skills in `.agents/skills/` walk an assistant through common tasks; `.claude
 | `velocity-rebrand` | A new colour, font or logo |
 | `velocity-start-site` | The whole site from a brief |
 
-The skills come from Velocity. Where one differs from this theme, `AGENTS.md` and these docs describe the theme as it is: `velocity-rebrand`, for one, changes the colour through `--brand-hue`, but this theme sets its colours directly in `src/styles/themes/` and picks one with `color` (see [Designs and colours](/docs/look/#changing-an-accent)).
+The skills come from Velocity. Where one differs from this theme, `AGENTS.md` and these docs describe the theme as it is: `velocity-rebrand`, for one, changes the colour through `--brand-hue`, but this theme sets its colours directly in `src/styles/themes/lime.css` (see [Designs and colours](/docs/look/#changing-the-accent)).
 
 `pnpm validate` ends with `check:agent`, which checks the source and the build for missing words, scripts the Content Security Policy would block, broken links and more, and says for each finding what to fix.
