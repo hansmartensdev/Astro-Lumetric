@@ -39,7 +39,7 @@ Without an `image`, the theme draws a post's cover (`src/components/fx/ProjectCo
 
 The blog shows the featured posts first, then the others, twelve to a page. Each tag has its own page, `/blog/tag/<tag>/`. The blog has an RSS feed at `/rss.xml`.
 
-A post's page starts with the breadcrumbs and the cover, then the category, the date and the reading time, the title, the description and the author. Beside the text is its table of contents (above it on a narrower screen, from two headings up). Under the text come the tags, the way back to the blog, the newsletter signup, the comments, related posts (those that share a tag with it, up to three) and the closing band. A share bar floats at the bottom of the screen while a post is read: the device's own share menu, copy the link, X and LinkedIn. It stores nothing.
+A post's page starts with the breadcrumbs and the cover, then the category, the date and the reading time, the title, the description and the author. Beside the text is its table of contents (above it on a narrower screen, from two headings up). Under the text come the tags, the way back to the blog, the newsletter signup, the comments, related posts (those that share a tag with it, up to three) and the closing band. Beside the way back to the blog are the share buttons, Velocity's own (`src/components/blog/ShareButtons.astro`): X, LinkedIn and copy the link. They store nothing.
 
 The reading bar along the top of a post is `readingProgress` in the settings.
 

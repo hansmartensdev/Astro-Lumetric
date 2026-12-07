@@ -482,14 +482,6 @@ const fr: SiteStrings = {
       software: 'Logiciel',
     },
   },
-  /** The floating bar under a post (components/blog/ShareBar.astro). */
-  shareBar: {
-    label: 'Partager cet article',
-    share: 'Partager',
-    copy: 'Copier le lien',
-    copied: 'Le lien a été copié.',
-    shareOn: 'Partager sur {network}',
-  },
   docsPage: {
     allPages: 'Toutes les pages de la documentation',
     allPagesNav: 'Documentation, toutes les pages',

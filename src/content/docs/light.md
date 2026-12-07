@@ -23,11 +23,9 @@ A post's card ends in "Read the post" and a customer story's card in "Read the s
 
 `ClosingCta.astro` is the call to action at the foot of most pages. In `stage` it's a rounded near-black card, the same in light and dark mode, with a lime glow rising from its foot and everything centred. In `grid` it's a ruled block inside the page's column: the label numbered as the next section, the heading on the left, the line, the buttons and the points on the right, and a lime square in the corner. [Pages and words](/docs/pages-and-words/#the-closing-band) says where its words are.
 
-## The buttons
+## The arrows
 
-The buttons that ask a visitor to act are Astro Orbit's (`src/components/site/ArrowFillButton.astro`): a large pill with a disc at its right end. On hover or keyboard focus the disc grows to fill the pill and its icon slides through; once the pill has filled, the icon keeps a disc of its own in the other colour, so the circle stays at the right end. They're the `stage` closing band's two buttons (a pill in the accent with a light disc, and a light outline), the contact form's Send, the newsletter's Subscribe and the newsletter confirmation's Confirm, in both designs; on the page the pill is in the accent with a light disc. The `grid` closing band keeps the square buttons. Under reduced motion they swap at once.
-
-On every other button or link, a right arrow slides a little to the right on hover or focus, as the announcement bar's.
+On every button or link, a right arrow slides a little to the right on hover or focus, as the announcement bar's.
 
 ## Numbers that count up
 

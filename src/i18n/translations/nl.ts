@@ -521,14 +521,6 @@ const nl: SiteStrings & UIStrings = {
       software: 'Software',
     },
   },
-  /** The floating bar under a post (components/blog/ShareBar.astro). */
-  shareBar: {
-    label: 'Deel dit bericht',
-    share: 'Delen',
-    copy: 'Kopieer de link',
-    copied: 'De link is gekopieerd.',
-    shareOn: 'Delen op {network}',
-  },
   docsPage: {
     allPages: "Alle pagina's van de documentatie",
     allPagesNav: "Documentatie, alle pagina's",
