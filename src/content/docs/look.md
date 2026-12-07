@@ -1,6 +1,6 @@
 ---
 title: Designs and colours
-description: The two designs, the two accent colours and how to change one, the typefaces, and the letter logo or your own.
+description: The two designs, the accent colour and how to change it, the typefaces, and the letter logo or your own.
 group: Make it yours
 order: 2
 ---
@@ -26,34 +26,28 @@ Both use JetBrains Mono for small labels, figures and code.
 
 ## The colours
 
-The site is near-white in light mode and near-black in dark mode, with one accent for the buttons, badges, highlights, charts and glows. `color` in `src/config/theme.config.mjs` picks the accent:
+The site is near-white in light mode and near-black in dark mode, with one accent for the buttons, badges, highlights, charts and glows: a bright lime, with dark text on it in both modes (`color: 'lime'` in `src/config/theme.config.mjs`).
 
-| `color` | The accent | Text on it |
-|---------|------------|------------|
-| `'lime'` (the default) | A bright lime | Dark, in both modes |
-| `'violet'` | Astro Aurora's violet, as on Astro Rocket: a deep violet, with a lighter violet for text in dark mode | White |
-
-`BaseLayout` puts the choice on `<html data-color>`. The colours are in `src/styles/themes/`: `lime.css` holds the whole scheme (the greys, the backgrounds, the borders and the dark mode's values, under `.dark`) with the lime, and `violet.css`, loaded after it, changes only the accent when violet is chosen. With `colorSwitch: true` the footer shows two dots for a visitor to try both accents (`src/components/site/ColorSwitch.astro`): the page changes at once, and the browser keeps the choice as `color` in its local storage, which the privacy page then mentions. The favicon and the share images stay in `color`. Visitors choose light or dark with the button in the header, and the demo opens in dark mode (`defaultTheme` in `site.config.ts`). Where these docs say "lime", they mean the accent, whichever you choose.
+`BaseLayout` puts it on `<html data-color>`. The colours are in `src/styles/themes/lime.css`: the whole scheme (the greys, the backgrounds, the borders and the dark mode's values, under `.dark`) with the lime. Visitors choose light or dark with the button in the header, and the demo opens in dark mode (`defaultTheme` in `site.config.ts`). Where these docs say "lime", they mean the accent, also if you change it.
 
 | Token | What it's for |
 |-------|---------------|
 | `--lime` | The accent as a fill: the primary buttons, badges, bars and dots |
 | `--lime-hover` | A primary button under the pointer |
-| `--on-lime` | Text on the fill (16:1 on the lime, 6.7:1 white on the violet) |
-| `--lime-ink` | The accent as text or a thin line, kept at 4.5:1 or more: a deeper shade on the light page (the lime is too pale to read there) and in dark mode the lime itself, or the lighter violet. `.text-lime` uses it. |
-| `--lime-bright` | The accent on the covers the theme draws, which are near-black in both modes: the fill itself, or the lighter violet |
+| `--on-lime` | Text on the fill (16:1 on the lime) |
+| `--lime-ink` | The accent as text or a thin line, kept at 4.5:1 or more: a deeper shade on the light page (the lime is too pale to read there) and in dark mode the lime itself. `.text-lime` uses it. |
+| `--lime-bright` | The accent on the covers the theme draws, which are near-black in both modes: the fill itself |
 | `--lime-glow` | The soft glow behind the `stage` heroes and the sign-in page, and under the marked plan in `stage`, mixed from the accent |
-| `--swatch-lime`, `--swatch-violet` | The two accents' fills, for the dots of the colour switch |
-| `--rk-hue` | The accent's hue (122 or 295), for the few places that mix their own tint |
+| `--rk-hue` | The accent's hue (122), for the few places that mix their own tint |
 | `--brand-50` to `--brand-950` | The scale Velocity's components read, in the accent |
 
-The tokens keep the name `lime` whatever the colour, so the components read the same names for both. A few parts are dark in both modes: the announcement bar, the dashboard picture, the `stage` closing band and the covers the theme draws. Inside the classes `dark rk-dark-scope`, anything takes the dark mode's colours.
+The tokens keep the name `lime` whatever the colour, so the components read the same names if you change it. A few parts are dark in both modes: the announcement bar, the dashboard picture, the `stage` closing band and the covers the theme draws. Inside the classes `dark rk-dark-scope`, anything takes the dark mode's colours.
 
-`src/config/colors.mjs` holds each accent and the text on it as hex, for what can't read CSS: the favicon, the browser's toolbar colour and the share images. They follow `color` too.
+`src/config/colors.mjs` holds the accent and the text on it as hex, for what can't read CSS: the favicon, the browser's toolbar colour and the share images.
 
-### Changing an accent
+### Changing the accent
 
-1. In the colour's file (`lime.css` or `violet.css`), change `--lime`, `--lime-hover`, `--on-lime`, `--lime-ink`, `--lime-bright`, `--rk-hue` and the `--brand-*` scale, and the dark mode's values. Keep `--on-lime` readable on `--lime` (4.5:1 at least) and `--lime-ink` at 4.5:1 on the light page and in dark mode.
+1. In `lime.css`, change `--lime`, `--lime-hover`, `--on-lime`, `--lime-ink`, `--lime-bright`, `--rk-hue` and the `--brand-*` scale, and the dark mode's values. Keep `--on-lime` readable on `--lime` (4.5:1 at least) and `--lime-ink` at 4.5:1 on the light page and in dark mode.
 2. In `src/config/colors.mjs`, put the new fill and the text on it in as hex.
 3. If you use your own logo files, change the colour in them too.
 

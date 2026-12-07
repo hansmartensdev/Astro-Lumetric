@@ -1,15 +1,13 @@
 /* =============================================================================
    Active theme
    =============================================================================
-   The colours are in ./themes/lime.css, the default; violet.css
-   changes the accent for color: 'violet' (theme.config.mjs, on
+   The colours are in ./themes/lime.css (theme.config.mjs → color, on
    <html data-color>). Below are the rules both designs
    share, then each design's own (theme.config.mjs → design, on
    <html data-design>).
    ============================================================================= */
 
 @import './themes/lime.css';
-@import './themes/violet.css';
 
 /*
  * A dark island on any page: give an element the classes `dark rk-dark-scope`

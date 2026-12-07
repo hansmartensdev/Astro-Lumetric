@@ -21,8 +21,6 @@
  *                  ever set, this page must say so.
  *   storage        localStorage: the light/dark choice (theme), a closed
  *                  announcement bar unless announcement.closable is false,
- *                  the colour from the footer's dots with
- *                  theme.config → colorSwitch (color),
  *                  no cookies
  *   fonts          self-hosted through Astro's Fonts API
  *
@@ -143,11 +141,6 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   stays on your device and isn't sent to me or anyone else. You can delete it by clearing this
   website's data in your browser.
 </p>
-{settings.colorSwitch && (
-  <p>
-    If you choose a colour with the dots at the bottom of the page, your browser remembers it in the same way, so the next page opens in that colour.
-  </p>
-)}
 {barClosable && (
   <p>
     If you close the bar at the top of the page, your browser remembers that too, so the bar stays

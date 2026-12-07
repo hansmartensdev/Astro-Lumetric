@@ -26,7 +26,7 @@ A lockfile prevents duplicate dev servers. Use `astro dev --ignore-lock` only if
 ## Where things live
 
 - `src/components/site/`: this site's `SiteHeader` and `SiteFooter`. Every layout renders them, so change the header or footer here, never in `src/layouts/` or `src/components/layout/`.
-- `src/styles/theme.css`: imports the theme's colours (`src/styles/themes/lime.css`, with `violet.css` for the other accent, picked by `color` in `theme.config.mjs`) and holds each design's rules. Themes load last, so they can override any token. The colours are set step by step in each file, not from a hue.
+- `src/styles/theme.css`: imports the theme's colours (`src/styles/themes/lime.css`) and holds each design's rules. Themes load last, so they can override any token. The colours are set step by step in `lime.css`, not from a hue.
 - `src/views/`: page content. `src/pages/*.astro` are thin wrappers that render a view with a locale, and `src/pages/[lang]/` holds the localized wrappers. The 404 page's content is `src/views/NotFoundView.astro`, so customize it there, not in `src/pages/404.astro`.
 - `src/components/ui/`: design-system primitives, one folder per component with a `*.variants.ts` file using CVA. Read `.agents/components.md` before using or building a component: it lists every component Velocity ships with its purpose, props, variants, an example and what to use instead.
 - **Icons** are Lucide: `<Icon name="…" />` takes any name from https://lucide.dev/icons. Don't hand-draw SVGs, copy icon paths into a wrapper, or add another icon set. In a React island, import the icon from `lucide-react` by name.

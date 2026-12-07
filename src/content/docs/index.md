@@ -45,5 +45,5 @@ The site opens at `http://localhost:4321`.
 
 1. [Settings](/docs/settings/): the theme's switches, the design and sign-in.
 2. [Name, links and menu](/docs/site-details/): your product's name, email and profiles.
-3. [Designs and colours](/docs/look/): the two designs, the two accent colours, the fonts and your own logo.
+3. [Designs and colours](/docs/look/): the two designs, the accent colour, the fonts and your own logo.
 4. [Pages and words](/docs/pages-and-words/): where every word on the pages is, and what in the demo is an example.

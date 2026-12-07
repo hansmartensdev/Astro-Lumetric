@@ -11,8 +11,6 @@ import { settings } from './theme.config.mjs';
 export const accents = {
   /** lime.css: oklch(91% 0.2 122) with oklch(18% 0.03 122) on it. */
   lime: { fill: '#ccf541', on: '#0f1405' },
-  /** violet.css: oklch(50% 0.22 295) with white on it. */
-  violet: { fill: '#7235d0', on: '#ffffff' },
 };
 
 /** The site's accent (theme.config.mjs → color). */

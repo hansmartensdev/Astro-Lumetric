@@ -11,8 +11,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 |---------|--------------|
 | `language` | `'en'`, `'es'`, `'fr'` or `'nl'`: the language of the whole site. See [Languages](/docs/languages/). |
 | `design` | `'stage'` (the default) or `'grid'`: two designs of the same site. Restart `pnpm dev` after changing it. See [Designs and colours](/docs/look/). |
-| `color` | The accent: `'lime'` (the default) or `'violet'` (Astro Aurora's violet). It colours the buttons, badges, charts and glows, the favicon and the share images. See [Designs and colours](/docs/look/#the-colours). |
-| `colorSwitch` | `true` puts two dots in the footer, one for each accent, so a visitor can try both: the page changes at once and the browser keeps the choice for the next page. The privacy page says so while it's on. The demo shows it; turn it off on your own site. |
+| `color` | The accent: `'lime'`, the theme's one colour. It colours the buttons, badges, charts and glows, the favicon and the share images. See [Designs and colours](/docs/look/#the-colours). |
 | `signIn` | `show` and `action`: the Sign in link and the `/login/` page. See [Sign in](#sign-in) below. |
 | `signUp` | The address of your app's sign-up page: where the "Start free" buttons lead. See [Sign up](#sign-up) below. |
 | `projects` | `false` removes the customer stories at `/customers/` and their links in the menus and the footer. See [Customer stories](/docs/projects/). |
@@ -26,7 +25,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 | `comments` | Comments under posts, from Giscus or Artalk. See [Posts](/docs/posts/). |
 | `announcement` | The bar above the header. See [The header and the bar](/docs/header-and-bar/). |
 
-`color` sets the site's accent; `colorSwitch` only lets a visitor try the other. [Designs and colours](/docs/look/) says how to change either.
+[Designs and colours](/docs/look/) says how to change the accent.
 
 ## Sign in
 
