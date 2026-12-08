@@ -36,7 +36,7 @@ On every button or link, a right arrow slides a little to the right on hover or 
 The animations are in `Motion.astro`, with `motion` on in the settings:
 
 - when a page loads, the hero's label, heading, line and buttons slide up one after another, and the header drops in when a visitor arrives from elsewhere (not when moving between the site's own pages);
-- below the hero, every piece of a page rises into view as it's scrolled to, once: each section heading, each card and tile, each piece of a post's or story's text, and every other part of a section. Pieces that come into view together, such as cards side by side, follow one another 100ms apart. What's already on the first screen rises in just after the hero.
+- below the hero, every piece of a page rises into view as it's scrolled to, once: each section heading, each card and tile, each piece of a post's or story's text, and every other part of a section. Pieces that come into view together, such as cards side by side, follow one another 100ms apart. What's already on the top three-quarters of the first screen fades in and rises just after the hero, one piece after another.
 
 The script marks most of this itself. In your own markup:
 
