@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Cards on the first screen fade in and rise as in Astro Rocket 2.7:** on a phone a card at the foot of the first screen was drawn in place, then pulled down and risen, so it seemed to come up from deeper. The parts below the hero are now hidden from the first paint, only the top three-quarters of the screen count as the first screen, and what's there fades in and rises 250ms after load, 80ms apart.
+
 ## 1.0.0
 
 The first version of Astro Lumetric, a theme for a software product, made from Astro Flightdeck 1.0.0.
