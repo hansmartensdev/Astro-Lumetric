@@ -9,7 +9,7 @@ order: 3
 
 The header runs across the top of the page: the logo, the menu (Features, Pricing, Docs, Customers and Blog), then the light/dark button, the search icon, your GitHub icon, the "Sign in" link and the "Start free" button, which leads to your sign-up page (`signUp`, see [Settings](/docs/settings/#sign-up)) or, without one, to the pricing page. The search icon opens the search page (`/search/`), and Sign in the sign-in page (`/login/`, with `signIn.show` on; see [Settings](/docs/settings/#sign-in)).
 
-At the top of the page the header has no background of its own, only a fine line under it. As soon as the page scrolls, it takes the page's background, a little see-through, with the page blurred behind it. In the `grid` design the line runs only across the ruled column. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
+At the top of the page the header has no background of its own. As soon as the page scrolls, it takes the page's background, a little see-through, with the page blurred behind it. It has no line under it, in either design. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
 
 From 1024px wide the header shows the menu; narrower screens get a menu button. Below 640px, on an upright phone, the search icon, the Sign in link and the Start free button are hidden to give the header room, and a phone on its side (lower than 500px) leaves out the button too; the phone menu has all three.
 

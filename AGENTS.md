@@ -80,5 +80,5 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 ### The header and the announcement bar
 
 - The bar and the floating header are one sticky block: the bar scrolls away with the page, and the block sticks once the header reaches the top (`top` is minus the bar's height, `--announce-h`, which a ResizeObserver measures). Don't move the header with a script, which lags on a phone.
-- The header runs the full width of the page. At the top it has no background; once the page scrolls it takes a see-through background with a fine line under it. SiteHeader's script only toggles classes.
+- The header runs the full width of the page. At the top it has no background; once the page scrolls it takes a see-through background. It has no line under it, in either design, which Hans asked for (a transparent 1px edge, so it keeps its height). SiteHeader's script only toggles classes.
 - The header shows its menu from 1024px: Features, Pricing, Docs, Customers and Blog, without Home: the logo leads home. About and Contact are in the footer and the phone menu (`MobileMenu`). On an upright phone (below 640px) the search icon, Sign in and the header's button are hidden; the phone menu has them.
