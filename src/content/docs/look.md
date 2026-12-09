@@ -16,7 +16,7 @@ order: 2
 | Section headings | A small label in lime capitals above the heading | The label on the section's line, numbered down the page: 01, 02… |
 | Cards | Rounded, with gaps between them | Square, side by side on the lines, sharing their borders |
 | The closing band | A rounded near-black card with a lime glow at its foot, centred, the same in light and dark mode | No card: a ruled block with a numbered label, the heading on the left, the line, the buttons and the points on the right, and a lime square in the corner |
-| The header | A fine line under it, across the page | The line only across the ruled column |
+| The header | Across the page, without a line under it | Inside the ruled column, without a line under it |
 | The sign-in page | One card in the middle, over a lime glow | Two halves: the heading on the left, the form on the right |
 | Typeface | Inter Tight | Space Grotesk |
 
